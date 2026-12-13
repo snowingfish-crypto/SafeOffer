@@ -34,7 +34,7 @@ function show(r){
  const {score,info,issues,example:sample}=r
  const study=r.mode==="study"
  const level=score>=60?'高风险':score>=30?'中风险':'低风险'
- const metrics=['high','medium','low'].map((s,i)=>[['triangle-alert','search','info'][i],['高危信号','实质矛盾','一般疑点'][i],issues.filter(a=>a[3]===s).length+' 项'])
+ const metrics=['high','medium','low'].map((s,i)=>[['triangle-alert','search','info'][i],['高危信号','中等影响','一般疑点'][i],issues.filter(a=>a[3]===s).length+' 项'])
  main.innerHTML=`<div class="hero">${icon('file-text')}<div><h1>${study?'大学录取':'求职'}风险评估报告</h1>${sample?'<button onclick="examples()">示例 '+sample+' · 切换示例 ›</button>':'DeepSeek 文本分析'}</div><button class="primary" onclick="start()">${icon('plus')}新建核验</button></div>
  <div class="grid"><article class="summary" style="--tone:${score>=60?'#df3020':score>=30?'#c36a02':'#00816a'}">
  <div class="ring" style="--score:${score}%"><div><strong>${score}</strong>/100<span>${level}</span></div></div>
@@ -43,15 +43,16 @@ function show(r){
  <div class="metrics">${metrics.map(([i,t,v])=>`<div>${icon(i)}${t}<strong>${v}</strong></div>`).join('')}</div></div></article>
  <article class="facts">${title('briefcase-business','本次核验对象')}<button class="view-original" onclick="original()">查看原文 ↗</button>${[...info,r.time].map((v,i)=>`<div>${(study?['学校名称','录取项目','校区地点','联系方式','提交时间']:['公司名称','招聘岗位','工作地点','联系方式','提交时间'])[i]}<span>${['','',icon('map-pin'),icon('send'),icon('calendar')][i]}${esc(v)}</span></div>`).join('')}</article>
  <div class="stack">
+ <article>${title('scale','DeepSeek 评分依据')}<p>${esc(r.reason)}</p><small>各项权重表示证据影响力，满值 100，不相加。</small></article>
  ${r.timeline?.length?`<article>${title("calendar","时间线核对")}${r.timeline.map(t=>"<p>"+esc(t)+"</p>").join("")}</article>`:""}
- ${r.sender?`<article class="sender">${title('mail','发件人邮箱')}<b>${esc(r.sender.email||'未识别')}</b> · ${esc(r.sender.status)}${r.sender.free?'（一般疑点 +6 分）':''}</article>`:''}
+ ${r.sender?`<article class="sender">${title('mail','发件人邮箱')}<b>${esc(r.sender.email||'未识别')}</b> · ${esc(r.sender.status)}${r.sender.free?'（辅助信号）':''}</article>`:''}
  ${officialCaseSection(r.officialCases??[],r.caseCount)}
  <article>${title('search','关键核验发现','发现 '+issues.length+' 项疑点')}
- ${issues.map(([tag,t,v],i)=>`<div class="finding"><span>${icon(['map-pin','briefcase-business','coins','users'][i]||'flag')}${esc(tag)}</span>${icon('triangle-alert')}<div><b>${esc(t)}：</b>${esc(v)}</div></div>`).join('')||'未识别明显风险，仍需核实原始资料。'}</article>
+ ${issues.map(([tag,t,v,severity,weight],i)=>`<div class="finding"><span>${icon(['map-pin','briefcase-business','coins','users'][i]||'flag')}${esc(tag)}</span>${icon('triangle-alert')}<div><b>权重 ${esc(weight)} · ${esc(t)}：</b>${esc(v)}</div></div>`).join('')||'未识别明显风险，仍需核实原始资料。'}</article>
  </div>
- <div class="stack">${verification(r)}${r.context?`<article>${title("user-round","画像评分依据")}文本 ${r.baseScore} 分 · 场景匹配 +${r.context.length*6} 分（总分上限 100）<p>${r.context.map(esc).join("；")||"没有匹配的风险场景"}</p></article>`:""}<article id="detail"></article>${regionSection(r)}
+ <div class="stack">${verification(r)}${r.context?`<article>${title("user-round","画像评分依据")}基础判断 ${r.baseScore} 分 · 结合场景 ${r.score} 分<p>${r.context.map(esc).join("；")||"没有匹配的风险场景"}</p></article>`:""}<article id="detail"></article>${regionSection(r)}
  <footer><button onclick="start()">${icon('search')}继续核验</button><button onclick="window.print()">${icon('download')}导出报告</button><button onclick="share()">${icon('share-2')}分享给家人</button><button class="primary" onclick="archive()">${icon('folder')}${saved.has(r)?'移出安全档案':'加入安全档案'}</button></footer></div></div>`
- if(r.country)lookupRegion(main.querySelector(".region form"))
+ if(r.place)lookupRegion(main.querySelector(".region form"))
  document.querySelector('#detail').innerHTML=title('clipboard-check','下一步核验建议')+'<ul>'+r.checks.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'+(r.tips?.length?'<hr><h3>结合你的求职画像</h3><ul>'+r.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+refs
  lucide.createIcons()
 }
@@ -67,7 +68,7 @@ function popup(name,html){
  modal.querySelector('section').innerHTML='<h2>'+name+'</h2>'+html
  if(!modal.open)modal.showModal()
 }
-function explain(){popup('评分说明','高危信号每项 60 分，实质矛盾 18 分，一般疑点和匹配的求职场景每项 6 分，上限 100 分。30 分起中风险，60 分起高风险。分数不代表诈骗概率。')}
+function explain(){popup('评分说明','DeepSeek 综合判断金额、收款方、隐私暴露及证据关联度。单项权重表示影响强弱，不直接相加。30 分起中风险，60 分起高风险。分数不代表诈骗概率。')}
 function notice(){popup('本地会话','历史记录和安全档案仅在当前页面保留，刷新后清空。请及时导出需要的报告。')}
 function archive(){saved.has(report)?saved.delete(report):saved.add(report);show(report)}
 function records(archive){
@@ -88,32 +89,40 @@ async function share(){
 }
 function regionSection(r){
  return `<article class="region">${title('globe','目的地安全动态')}
- <small>输入英文省名或城市名，查找官方通报中的当地段落。全国警示不代表当地情况。结果不计入诈骗分。</small>
- <form onsubmit="event.preventDefault();lookupRegion(this)"><input aria-label="地区代码" placeholder="如 THA" maxlength="3" pattern="[A-Za-z]{3}" required value="${esc(r.country||'')}"><input aria-label="省或市" placeholder="如 Chicago" maxlength="60" value="${esc(r.locality||'')}"><button class="primary">查询</button></form>
- <div class="result">目的地不明确时，请手动输入代码。美国 USA、泰国 THA、中国 CHN。</div></article>`
+ <form onsubmit="event.preventDefault();lookupRegion(this)"><input aria-label="目的地" placeholder="例如：去曼谷工作，近期治安怎么样？" maxlength="100" required value="${esc(r.place||'')}"><button class="primary">查询</button></form>
+ <small>可直接用自然语言提问。DeepSeek 根据政府警示与灾害通报整理摘要。地区信息不计入风险分。</small>
+ <div class="result">未识别到明确目的地，可直接用中文或英文提问。</div></article>`
 }
+const places=new Map()
 async function lookupRegion(form){
- const box=form.nextElementSibling,code=form.elements[0].value.toUpperCase()
- form.elements[0].value=code
- box.textContent='正在查询旅行警示与灾害通报…'
- form.elements[2].disabled=true
+ const box=form.parentElement.querySelector('.result'),query=form.elements[0].value.trim()
+ if(!query)return
+ box.textContent='正在识别目的地并查询最新通报…'
+ form.elements[1].disabled=true
+ form.elements[0].readOnly=true
  try{
-   const response=await fetch('/region/'+code)
-   if(!response.ok)throw Error()
-   const {advice:a,disasters:d,areaText}=await response.json()
+   let cached=places.get(query)
+   if(!cached||cached.until<Date.now()){
+     const response=await fetch('/destination',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query})})
+     if(!response.ok)throw Error()
+     const value=await response.json()
+     if(value.error){box.textContent=value.error;return}
+     cached={value,until:Date.now()+600000}
+     if(value.advice||value.disasters)places.set(query,cached)
+   }
+   const {place,advice:a,disasters:d,local,localSummary,mentions,national,events}=cached.value
    const time=t=>esc(new Date(t).toLocaleString('zh-CN'))
-   const local=form.elements[1].value.trim()
-   const lines=[...(areaText||'').split(/(?<=[.!?])\s+/),...(d?.items||[]).map(row=>row.join(' '))].filter(l=>local&&l.toLowerCase().includes(local.toLowerCase())).slice(0,5)
-   box.innerHTML=(local?'<h3>'+esc(local)+' · 省市通报</h3>'+(lines.length?lines.map(l=>'<p>'+esc(l)+'</p>').join(''):'本次可用通报未提及该地，不代表当地安全。'):'')+'<h3>'+code+' · 旅行与治安警示</h3>'+(a?
-     `<b>${esc(a.title)}</b><p>${esc(a.summary)}</p>
-     ${a.tags?.length?'<p>警示原文涉及：'+a.tags.map(esc).join('、')+'（不代表正在发生）</p>':''}
-     <small>来源更新 ${esc(a.date?.slice(0,10))} · 获取 ${time(a.fetched)}</small>
-     <a target="_blank" rel="noreferrer" href="${esc(a.url)}">${code==='USA'?'英国政府':'美国国务院'} · 查看安保、冲突和犯罪提示 ↗</a>`:'未取得对应警示，请核对代码或稍后重试。')
-     +'<h3>自然灾害 · 近 30 天更新的橙色及红色警报</h3>'
-     +(d?((d.items.map(row=>'<p>'+row.map(esc).join(' · ')+'</p>').join('')||'本次数据未匹配到相关警报，不能据此排除风险。')+'<br><small>获取 '+time(d.fetched)+'</small>'):'灾害数据暂不可用。')
-     +'<a href="https://www.gdacs.org/" target="_blank" rel="noreferrer">GDACS 全球灾害警报 ↗</a>'
- }catch{box.textContent='暂时无法获取地区信息，请重试。'}
- finally{form.elements[2].disabled=false}
+   box.innerHTML='<h3>'+esc(place)+'</h3>'+(local?
+    (mentions.length?'<p>'+esc(localSummary||mentions[0])+'</p><details><summary>当地通报原文</summary>'+mentions.map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>':'已获取的资料未明确提到该省市，不能据此判断当地安全。'):'')
+    +'<h3>国家或地区旅行警示</h3>'+(a?
+    `<p>${esc(national||a.summary)}</p>
+    <small>来源更新 ${esc(a.date?.slice(0,10))} · 获取 ${time(a.fetched)}</small>
+    <a target="_blank" rel="noreferrer" href="${esc(a.url)}">${a.url.startsWith('https://www.gov.uk/')?'英国政府':'美国国务院'} · 核对警示原文 ↗</a>`:'暂无对应警示或来源不可用。')
+    +'<h3>全国范围 · 近 30 天更新的灾害警报</h3>'
+    +(d?((d.items.map(([date,level,name],i)=>'<p>'+esc(date)+' · '+(level.toLowerCase()==='red'?'红色':'橙色')+' · '+esc(events?.[i]||name)+'</p>').join('')||'没有匹配的红色或橙色警报，不能据此排除风险。')+'<br><small>获取 '+time(d.fetched)+'</small>'):'灾害数据暂不可用。')
+    +'<a href="https://www.gdacs.org/" target="_blank" rel="noreferrer">GDACS 全球灾害警报 ↗</a>'
+ }catch{box.textContent='地区查询未完成，请检查网络或稍后重试。'}
+ finally{form.elements[1].disabled=false;form.elements[0].readOnly=false}
 }
 const topics=[
  ['building-2','公司联网核验','在 GLEIF 查询法律实体名称和登记地区。未收录或仅同名都需要进一步核实。'],

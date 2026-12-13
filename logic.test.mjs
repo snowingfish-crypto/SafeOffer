@@ -15,8 +15,8 @@ assert.equal(run('Start date: April 1, 2027\nResponse deadline: April 4, 2027')[
 assert.equal(run('我们将先给你转账五千元。')[0][0],'预付款')
 assert.equal(run('We will send you a check.')[0][0],'预付款')
 assert.equal(run('We will never send you a check.').length,0)
-for(const [work,expected] of [['远程工作',24],['不愿透露',18]]){
- const report={issues:run('We will send you a check.'),score:18}
+for(const [work,expected] of [['远程工作',49],['不愿透露',18]]){
+ const report={issues:run('We will send you a check.'),score:18,targetedScore:49}
  applyContext(report,[null,null,null,null,null,work])
  assert.equal(report.score,expected)
 }

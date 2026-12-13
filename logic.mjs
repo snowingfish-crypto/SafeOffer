@@ -54,7 +54,6 @@ export function applyContext(data,values){
   ]
   data.baseScore=data.score
   const reasons=rules.filter(([selected,re])=>selected&&re.test(evidence)).map(r=>r[2])
-  for(const reason of reasons)data.issues.push(['画像匹配',reason,'求职阶段或工作安排与已发现的风险相符。','low'])
-  data.score=Math.min(100,data.score+6*reasons.length)
+  if(reasons.length)data.score=data.targetedScore
   data.context=reasons
 }

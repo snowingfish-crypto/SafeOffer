@@ -16,9 +16,8 @@ export function checkSender(input,manual=''){
   return {email,free,status:free?'常见免费邮箱，可信度降低':'未命中免费邮箱名单，身份未核实'}
 }
 
-export function scoreReport(issues,sender){
+export function senderFindings(issues,sender){
   const findings=issues.slice()
   if(sender.free)findings.unshift(['发件人邮箱','使用常见免费邮箱',sender.email+' 无法证明招聘方身份。请通过公司官网公布的联系方式确认。仅此一项不代表诈骗。','low'])
-  const score=Math.min(100,findings.reduce((n,a)=>n+({high:60,medium:18,low:6})[a[3]],0))
-  return {issues:findings,score,sender}
+  return {issues:findings,sender}
 }
