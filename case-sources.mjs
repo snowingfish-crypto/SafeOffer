@@ -1,6 +1,5 @@
 import {DatabaseSync} from 'node:sqlite'
 import {readFileSync} from 'node:fs'
-import {fileURLToPath} from 'node:url'
 
 const signals={
  '押金':/押金|保证金|订金|定金|refundable deposit/i,
@@ -32,7 +31,7 @@ const signals={
 const context=new Set(['远程岗位','高薪诱导','境外工作','熟人介绍','未签合同','退款争议','身份证明','银行资料','转款要求','贷款','岗位不符'])
 const weight=t=>context.has(t)?1:3
 const data=JSON.parse(readFileSync(new URL('./historical-cases.json',import.meta.url),'utf8'))
-const db=new DatabaseSync(fileURLToPath(new URL('./cases.sqlite',import.meta.url)))
+const db=new DatabaseSync(':memory:')
 db.exec('CREATE TABLE IF NOT EXISTS history (url TEXT PRIMARY KEY, metadata TEXT NOT NULL)')
 const save=db.prepare('INSERT OR REPLACE INTO history VALUES (?,?)')
 db.exec('BEGIN')

@@ -1,1 +1,1 @@
-{"name":"safeoffer","version":"1.1.0","private":true,"scripts":{"start":"node --env-file-if-exists=.env server.mjs"},"dependencies":{"lucide":"0.468.0","pdfjs-dist":"^5.4.624"}}
+{"name":"safeoffer","version":"1.1.0","private":true,"scripts":{"start":"node --env-file-if-exists=.env server.mjs"},"dependencies":{"lucide":"0.468.0","pdfjs-dist":"^5.4.624"},"engines":{"node":"22.x"}}

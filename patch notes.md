@@ -57,3 +57,9 @@
 
 - historical-cases.json 整理 10 起有出处的案件，SQLite history 表独立于旧预警索引。示例和真实报告共用匹配逻辑。展示特征相似度、案件经过、相似点与未命中特征。
 - 增加案例回归测试。支持 Render 端口及同源请求，公开分析与地区查询合计每分钟每客户端 6 次、每实例 30 次，静态页面与示例不占额度。
+
+## 2026-12-13 · Railway 部署准备
+
+- 指定 Node.js 22，配置 npm start 和 /health 案例库健康检查。Railway 环境监听平台端口，使用公网域名校验提交来源，沿用原有请求限流。
+- 继续从 historical-cases.json 重建 SQLite 案例库。密钥由服务变量 DEEPSEEK_API_KEY 提供。
+- 每个进程独立使用内存 SQLite，避免并发重建同一文件，无需持久卷。
