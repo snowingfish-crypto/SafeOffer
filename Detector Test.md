@@ -28,7 +28,7 @@ Compensation: $68,000–$74,000 per year, based on experience
 Benefits: Medical, dental, and vision insurance; 15 days PTO; 401(k) with 4% match; home-office stipend
 
 Next Steps
-This offer is contingent on successful completion of a standard background check after you accept. Please review and sign the offer letter through our secure HR portal at [secure HR portal link]. The deadline to respond is February 21, 2025.
+This offer is contingent on successful completion of a standard background check after you accept. Please review and sign the offer letter through our secure HR portal at https://www.hrportal.northwindanalytics.com/. The deadline to respond is February 21, 2025.
 
 Northwind Analytics will never ask you to pay a fee, purchase equipment with gift cards, or send bank account details by email. If you have questions, contact me directly at talent@northwindanalytics.com or call the number listed on our official careers page.
 
@@ -297,7 +297,7 @@ Dear Alan Baker,
 
 We are pleased to offer the Operations Trainee role.
 
-- Start: first 8 weeks onboarding at our [fictional country] facility
+- Start: first 8 weeks onboarding at our facility at Thailand.
 
 - After arrival, you will sign the local employment contract
 
