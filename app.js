@@ -65,6 +65,7 @@ function show(r){
  ${r.timeline?.length?`<article>${title("calendar","时间线核对")}${r.timeline.map(t=>"<p>"+esc(t)+"</p>").join("")}</article>`:""}
  ${r.sender?`<article class="sender">${title('mail','发件人邮箱')}<b>${esc(r.sender.email||'未识别')}</b> · ${esc(r.sender.status)}${r.sender.free?'（辅助信号）':''}</article>`:''}
  ${officialCaseSection(r.officialCases??[],r.caseCount)}
+ ${groupSection(r)}
  <article>${title('search','关键核验发现','发现 '+issues.length+' 项疑点')}
  ${issues.map(([tag,t,v,severity,weight],i)=>`<div class="finding"><span>${icon(['map-pin','briefcase-business','coins','users'][i]||'flag')}${esc(tag)}</span>${icon('triangle-alert')}<div><b>权重 ${esc(weight)} · ${esc(t)}：</b>${esc(v)}</div></div>`).join('')||'未识别明显风险，仍需核实原始资料。'}</article>
  </div>
@@ -134,9 +135,31 @@ async function share(){
  const preview='<pre class="original">'+esc(text)+'</pre>'
  try{await navigator.clipboard.writeText(text);popup('分享摘要已复制','请确认内容后粘贴给家人。'+preview)}catch{popup('请复制分享摘要',preview)}
 }
+function groupSection(r){
+ if(r.mode==='study'||r.example)return ''
+ const s=r.signals
+ const heading=title('network','群体异常警报','同名公司 · 近 14 天')
+ if(!s||s.unavailable||s.missing)return '<article>'+heading+'<small>'+(s?.missing?'无法从原文确认公司名，未合并统计。':'这份报告没有群体统计数据。')+'</small></article>'
+ const card=(iconName,label,alert,value,note)=>`<div class="${alert?'flagged':''}">${icon(iconName)}<span>${label}</span><strong>${value}</strong><small>${note}</small></div>`
+ const {contact,mail,pay}=s
+ const few='样本不足'
+ const number=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:2})
+ const repeat=contact>=3
+ const multiple=mail?.domains>=3
+ const variable=pay?.spread>=100
+ const channel=mail?.channels?'<b>'+mail.channels+'</b> <span>个已知渠道</span>':'渠道未知'
+ const units={month:'月',year:'年',week:'周',day:'天',hour:'小时'}
+ const [currency,period]=(pay?.unit||'').split('/')
+ return `<article class="group-report">${heading}<p>${esc(r.info[0])}</p><div class="alerts">
+ ${card('users','相同联系方式',repeat,repeat?contact:contact===null?'未识别':few,repeat?'不同浏览器查询过该联系方式':'按浏览器去重')}
+ ${card('mail','发件邮箱域名',multiple,mail?mail.domains:few,mail?channel:'仅统计可识别的发件邮箱')}
+ ${card('trending-up','同岗位薪资',variable,pay?.unit?number(pay.low)+'–'+number(pay.high)+' '+esc(currency)+' / <span>'+esc(units[period])+'</span>':pay?few:'无法比较',
+ pay?.unit?'<span>高低差幅</span> '+pay.spread+'%':'需明确岗位、币种和计薪周期')}
+ </div><small>每项至少需要 3 个浏览器。相同联系方式被查询 3 次、域名达到 3 个或最高薪资达到最低的 2 倍时标红。公司可能被冒用，统计仅供核实，不计入风险分。</small></article>`
+}
 function regionSection(r){
  return `<article class="region">${title('globe','目的地安全动态')}
- <form onsubmit="event.preventDefault();lookupRegion(this)"><input aria-label="目的地" placeholder="例如：去曼谷工作，近期治安怎么样？" maxlength="100" required value="${esc(r.place||'')}"><button class="primary">查询</button></form>
+ <form onsubmit="event.preventDefault();lookupRegion(this)"><input type="text" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="目的地" placeholder="例如：去曼谷工作，近期治安怎么样？" maxlength="100" required value="${esc(r.place||'')}"><button class="primary">查询</button></form>
  <small>可直接用自然语言提问。DeepSeek 根据政府警示与灾害通报整理摘要。地区信息不计入风险分。</small>
  <div class="result">未识别到明确目的地，可直接用中文或英文提问。</div></article>`
 }
@@ -218,8 +241,21 @@ function personalTips(){
 const email=form.querySelector('#email'),field=form.querySelector('textarea'),statusBox=form.querySelector('[role=status]')
 const controls=form.querySelector('fieldset'),back=document.querySelector('#back')
 const mode=document.querySelector('#mode'),meter=form.querySelector('progress')
+const contribute=form.querySelector('#contribute'),channel=form.querySelector('#channel')
+contribute.onchange=()=>form.querySelector('#channelField').hidden=!contribute.checked
+function contribution(){
+ if(mode.value!=='job'||!contribute.checked)return undefined
+ const key='safeoffer-group-id'
+ let browser=localStorage.getItem(key)
+ if(!browser){
+  browser=crypto.randomUUID().replaceAll('-','')
+  localStorage.setItem(key,browser)
+ }
+ return {browser,consent:true,channel:channel.value}
+}
 mode.onchange=()=>{
  const study=mode.value==='study'
+ form.querySelector('#groupOptions').hidden=study
  document.querySelector('#jobProfile').hidden=document.querySelector('#companyOption').hidden=study
  profile.querySelectorAll('select,input').forEach(el=>el.disabled=study||el.hidden)
  form.querySelector('h2').textContent=study?'大学录取信核验':'分析你的 Offer'
@@ -245,7 +281,7 @@ form.onsubmit=async e=>{
  busy(true)
  stage(1,'材料检查完成，正在分析风险')
  try{
-   const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:field.value,email:email.value,mode:mode.value,lookup:mode.value==="job"&&form.querySelector("#lookup").checked})})
+   const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:field.value,email:email.value,mode:mode.value,submission:contribution(),lookup:mode.value==="job"&&form.querySelector("#lookup").checked})})
    if(!res.ok)throw Error(await res.text())
    let data,buffer=''
    const reader=res.body.pipeThrough(new TextDecoderStream()).getReader()
@@ -271,6 +307,9 @@ form.onsubmit=async e=>{
    data.tips=mode.value==='job'?personalTips():[]
    data.time=new Date().toLocaleString('zh-CN',{hour12:false})
    reports.unshift(data)
+   contribute.checked=false
+   channel.value=''
+   contribute.onchange()
    remember(data)
    field.value=email.value=statusBox.textContent=''
    show(data)

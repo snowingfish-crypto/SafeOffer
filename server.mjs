@@ -1,5 +1,6 @@
 import {englishReport} from './translate.mjs'
 import {archiveApi} from './archive.mjs'
+import {companySignals} from './signals.mjs'
 import {destination} from './destination.mjs'
 import {analyze} from './analyze.mjs'
 import {lookupCompany} from './verification.mjs'
@@ -78,7 +79,7 @@ http.createServer(async(req,res)=>{
       result.en=await englishReport(result)
       return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(result))
     }
-    const {input,email,lookup=true,mode}=JSON.parse(body)
+    const {input,email,lookup=true,mode,submission}=JSON.parse(body)
     if(typeof input!=='string'||!input.trim()||input.length>12000)return fail(400,'请输入 1–12000 字')
     if(!process.env.DEEPSEEK_API_KEY)return fail(503,'分析服务尚未配置')
     const sender=checkSender(input,email)
@@ -90,6 +91,11 @@ http.createServer(async(req,res)=>{
       findOfficialCases(result.issues),lookupCompany(result.info[0],input,lookup===true),englishReport(result)
     ])
     Object.assign(result,{officialCases,company,en,caseCount:caseCount()})
+    if(result.mode==='job'){
+      try{result.signals=companySignals(result,input,submission??{})}
+      catch{result.signals={unavailable:true}}
+    }
+    delete result.salaryQuote
     res.end(JSON.stringify(result)+'\n')
   }catch(e){
     if(res.headersSent)return res.end(JSON.stringify({error:"资料查询失败，请重试"})+"\n")

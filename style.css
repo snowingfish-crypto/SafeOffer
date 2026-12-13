@@ -157,7 +157,17 @@ button:disabled{opacity:.6;cursor:wait}
 .facts{position:relative}
 .view-original{position:absolute;right:16px;top:10px;color:#1357bf;font-size:14px}
 .region form{display:flex;gap:12px;margin:14px 0}
-.region input{min-width:0;flex:1;border:1px solid #b8c9e3;padding:10px;border-radius:8px;text-transform:none}
+.region h2,.region form input{text-transform:none;font-variant:normal}
+.region input{min-width:0;flex:1;border:1px solid #b8c9e3;padding:10px;border-radius:8px;font:inherit}
+#groupOptions small,.group-report>small{display:block;line-height:1.55;margin-top:8px}
+.group-report p{margin:6px 0;color:#536482}
+.group-report .alerts{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+.group-report .alerts>div{background:#f3f7ff;overflow-wrap:anywhere;padding:14px;gap:4px}
+.group-report .alerts :is(svg,strong,small,b){color:#36547d}
+.group-report .alerts strong{font-size:18px;line-height:1.35}
+.group-report .alerts .flagged{background:#fff3f3}
+.group-report .flagged :is(svg,strong,small,b){color:#bc2637}
+@media(max-width:620px){.group-report .alerts{grid-template-columns:1fr}}
 .region p{margin:8px 0}
 @media print{.region form,.view-original{display:none}}
 

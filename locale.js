@@ -7,6 +7,15 @@ function addTranslations(pairs){
 }
 const han=/\p{Script=Han}/u
 Object.assign(english,{
+ '参与同名公司统计（可选）':'Contribute to company comparisons (optional)',
+ '仅统计近 14 天的记录。公司、岗位、联系方式、域名和浏览器标识经哈希处理，渠道、薪资和时间单独记录。统计库不保存原文或画像。':'Only the last 14 days count. Company, role, contact, domain and browser ID are hashed. Source, pay and time are recorded separately. No offer text or profile is stored in this index.',
+ '在哪里看到这份招聘？':'Where did you find this job?','未指定':'Unspecified','邮件直邀':'Direct email','招聘网站':'Job board','社交平台或聊天软件':'Social media or chat','校园招聘':'Campus recruitment','招聘中介':'Agency','公司官网':'Company website',
+ '群体异常警报':'Community signals','同名公司 · 近 14 天':'Same company name · Last 14 days',
+ '无法从原文确认公司名，未合并统计。':'No company name could be verified in the text.','这份报告没有群体统计数据。':'Community data is unavailable for this report.',
+ '相同联系方式':'Same contact','不同浏览器查询过该联系方式':'Distinct browsers checked this contact','按浏览器去重':'One count per browser',
+ '发件邮箱域名':'Sender domains','个已知渠道':'known channels','渠道未知':'Unknown channel','仅统计可识别的发件邮箱':'Identifiable sender addresses only',
+ '同岗位薪资':'Pay for the same role','年':'year','月':'month','周':'week','天':'day','小时':'hour','高低差幅':'Spread','样本不足':'Too few reports','无法比较':'No comparison','需明确岗位、币种和计薪周期':'Requires a role, currency and pay period',
+ '每项至少需要 3 个浏览器。相同联系方式被查询 3 次、域名达到 3 个或最高薪资达到最低的 2 倍时标红。公司可能被冒用，统计仅供核实，不计入风险分。':'Each metric needs 3 distinct browsers. Red indicates 3 checks of the same contact, 3 or more domains, or pay at least double the minimum. Names can be impersonated. These signals do not affect your score.',
  '分析你的 Offer':'Analyse your job offer',
  '加入安全档案':'Save report','移出安全档案':'Remove saved report','相似点':'Overlap','切换示例 ›':'Switch example ›',
  '仅历史案件中标记的特征':'Features unique to the historical case','辅助信号':'Supporting signal',

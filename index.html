@@ -56,6 +56,18 @@
    <input hidden type="file" id="pdf" accept=".pdf,application/pdf">
    <p>提交时原文将发送给 DeepSeek。请检查提取结果，并删除证件号码、住址和银行账号。</p>
    <label id="companyOption"><input type="checkbox" id="lookup" checked style="width:auto"> 联网查询公司（仅向 GLEIF 发送公司名）</label>
+  <div id="groupOptions">
+   <label><input type="checkbox" id="contribute" style="width:auto"> 参与同名公司统计（可选）</label>
+   <small>仅统计近 14 天的记录。公司、岗位、联系方式、域名和浏览器标识经哈希处理，渠道、薪资和时间单独记录。统计库不保存原文或画像。</small>
+   <div id="channelField" hidden>
+    <label for="channel">在哪里看到这份招聘？</label>
+    <select id="channel">
+     <option value="">未指定</option><option value="email">邮件直邀</option><option value="linkedin">LinkedIn</option>
+     <option value="board">招聘网站</option><option value="chat">社交平台或聊天软件</option>
+     <option value="campus">校园招聘</option><option value="agency">招聘中介</option><option value="website">公司官网</option>
+    </select>
+   </div>
+  </div>
    <p>本浏览器的安全档案将在本机参与评分，旧报告不会发送给 DeepSeek。移出档案后不再参与后续核验。</p>
    <progress hidden max="3" value="0" aria-label="核验进度"></progress><div role="status"></div>
    <button id="submit"><i data-lucide="search"></i>开始核验</button>
