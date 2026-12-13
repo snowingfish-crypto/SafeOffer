@@ -80,9 +80,11 @@ Please remove sensitive personal information before submission. Offer text is pr
 
 ## AI Usage
 
-We used Codex for coding and DeepSeek for generating fictional test emails and analysing documents.
+We used Codex for coding and help for website deployment and DeepSeek for generating fictional test emails and analysing documents.
 
-We identified the problem, investigated existing solutions, designed test scenarios, reviewed the results and directed development.
+We integrated Deepseek API for offer analysis.
+
+We(ourselves) identified the problem, investigated existing solutions, designed red flag conditions, designed test scenarios, designed the UI, searched for datasets, reviewed the results and directed development.
 
 ## Resources
 
