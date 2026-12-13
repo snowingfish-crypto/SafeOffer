@@ -19,8 +19,8 @@ const seed = [
     url: 'https://www.ic3.gov/PSA/2020/PSA200121',
     summary: '虚假招聘者冒充公司招聘人员，通过看似正规的流程索取敏感个人信息或钱款。',
     signals: [
-      ['冒充招聘方', /冒充|仿冒|仿造|近似域名|邮箱域名.{0,10}不符|impersonat|spoof|lookalike domain/i],
-      ['招聘中索取敏感信息', /验证码|网银密码|银行卡密码|身份证.{0,12}手持|人脸识别|社保号码|verification code|bank password|social security number/i],
+      ['冒充招聘方', /品牌仿冒|回复地址与发件域名不同|冒充|仿冒|仿造|近似域名|邮箱域名.{0,10}不符|impersonat|spoof|lookalike domain/i],
+      ['招聘中索取敏感信息', /SSN|敏感信息|直存信息|银行账号|身份证件|验证码|网银密码|银行卡密码|身份证.{0,12}手持|人脸识别|社保号码|verification code|bank password|social security number/i],
     ],
     excerpt: /request PII|impersonate personnel|false interviews/i,
   },
@@ -31,7 +31,7 @@ const seed = [
     summary: '虚假海外工作广告可能掩盖实际工作地点和内容，并伴随扣押证件、限制行动等风险。',
     signals: [
       ['可能扣押证件或限制行动', /扣留|扣押|没收.{0,8}(?:护照|证件)|限制.{0,6}(?:人身|行动)|withhold.{0,12}passport|confiscat.{0,12}passport/i],
-      ['实际出境安排异常', /临时.{0,12}(?:出境|转运|改到.{0,6}境外)|旅游签.{0,12}(?:工作|上班)|tourist visa.{0,24}work|changed.{0,24}(?:border|country)/i],
+      ['实际出境安排异常', /工作许可|跨境转运|商务签|临时.{0,12}(?:出境|转运|改到.{0,6}境外)|旅游签.{0,12}(?:工作|上班)|tourist visa.{0,24}work|changed.{0,24}(?:border|country)/i],
     ],
     excerpt: /confiscat|labor trafficking|forced to/i,
   },
@@ -43,7 +43,7 @@ const seed = [
     apiTitle: '17 Domain Names Linked to Online Scams Seized and Frozen',
     signals: [
       ['代收或转寄包裹', /(?:代收|转寄|转运).{0,12}(?:快递|包裹|货物)|(?:快递|包裹|货物).{0,12}(?:转寄|转运)|reship|repackage.{0,12}package/i],
-      ['用个人资金采购', /个人信用卡.{0,12}(?:采购|购买)|(?:采购|设备|电脑).{0,12}(?:先垫|自费|报销)|personal credit card|(?:purchase|buy).{0,24}equipment.{0,24}reimburs/i],
+      ['用个人资金采购', /设备垫付|指定商家|指定供应商|个人信用卡.{0,12}(?:采购|购买)|(?:采购|设备|电脑).{0,12}(?:先垫|自费|报销)|personal credit card|(?:purchase|buy).{0,24}equipment.{0,24}reimburs/i],
     ],
     excerpt: /reshipping those items|personal credit cards/i,
   },
@@ -132,3 +132,5 @@ export async function findOfficialCases(issues, request = fetch) {
     return {source, kind, title, date, url, summary, tags, excerpt}
   }))
 }
+
+export function caseCount(){return db.prepare('SELECT COUNT(*) AS n FROM cases').get().n}

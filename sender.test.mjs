@@ -3,7 +3,7 @@ import {checkSender,scoreReport} from './sender.mjs'
 import {readFileSync} from 'node:fs'
 
 const cases=readFileSync(new URL('Detector Test.md',import.meta.url),'utf8').split('## Offer ').slice(1)
-assert.deepEqual(cases.map(c=>checkSender(c).free),[false,true,true,false])
+assert.deepEqual(cases.map(c=>checkSender(c).free),[false,true,true,false,false,false,false,false,false,false,false,false])
 const free=checkSender('发件人：招聘组 <Test@QQ.COM>')
 assert.equal(scoreReport([],free).score,6)
 assert.equal(scoreReport([['a','','','high'],['b','','','high']],free).score,100)

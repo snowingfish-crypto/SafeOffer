@@ -148,3 +148,22 @@ fieldset{border:0;min-width:0;margin:0;padding:0}
 #analysis [role=status]:not(:empty){margin-bottom:12px;color:#903f21}
 button:disabled{opacity:.6;cursor:wait}
 @media(max-width:620px){#profile{grid-template-columns:1fr;gap:10px}.trust{width:100%;gap:8px;font-size:12px}.analyse{font-size:16px;gap:8px;padding:14px 18px}.guide h2{font-size:22px}#topics>div,.guide aside{gap:10px;padding:14px}.home #landing{padding-top:24px}}
+
+.original{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.8 "Microsoft YaHei",sans-serif;max-height:60vh;overflow:auto;background:#f5f9ff;padding:16px;border-radius:10px}
+.facts{position:relative}
+.view-original{position:absolute;right:16px;top:10px;color:#1357bf;font-size:14px}
+.region form{display:flex;gap:12px;margin:14px 0}
+.region input{min-width:0;flex:1;border:1px solid #b8c9e3;padding:10px;border-radius:8px;text-transform:uppercase}
+.region p{margin:8px 0}
+@media print{.region form,.view-original{display:none}}
+
+#analysis #mode{margin-bottom:24px}
+#analysis [hidden]{display:none}
+progress{display:block;width:100%;height:14px;margin-top:15px;accent-color:#2768e5}
+#analysis [role=status]:not(:empty){font-size:14px;color:#31558c}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.examples button{background:#f3f8ff;text-align:left;align-items:flex-start;flex-direction:column;gap:4px;padding:12px;font-size:13px;border:1px solid #dbe6fc;overflow-wrap:anywhere}
+.examples button:hover{border-color:#2865db}
+.examples b{color:#1656c6;font-size:16px}
+#jobProfile[hidden]{display:none}
+@media(max-width:500px){.region form{flex-wrap:wrap}.region input{flex-basis:36%}.examples{grid-template-columns:1fr}}
