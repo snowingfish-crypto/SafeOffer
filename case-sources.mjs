@@ -1,5 +1,7 @@
+import {DatabaseSync} from 'node:sqlite'
+import {fileURLToPath} from 'node:url'
 // 官方材料按诈骗手法索引。只向固定官方链接发请求，招聘原文和模型输出仅用于本地匹配。
-const sources = [
+const seed = [
   {
     source: 'FBI IC3', kind: '官方预警', date: '2024-06-04',
     title: '虚假远程工作与任务充值',
@@ -58,6 +60,19 @@ const sources = [
   },
 ]
 
+// 仅保存公开资料。启动时按官方 URL 更新内置条目，保留其他来源。
+const db=new DatabaseSync(fileURLToPath(new URL('./cases.sqlite',import.meta.url)))
+db.exec('CREATE TABLE IF NOT EXISTS cases (url TEXT PRIMARY KEY, metadata TEXT NOT NULL);')
+const save=db.prepare('INSERT INTO cases VALUES (?,?) ON CONFLICT(url) DO UPDATE SET metadata=excluded.metadata WHERE metadata<>excluded.metadata')
+for(const {url,...record} of seed){
+  save.run(url,JSON.stringify(record,(_,value)=>value instanceof RegExp?{pattern:value.source,flags:value.flags}:value))
+}
+const all=db.prepare('SELECT url,metadata FROM cases ORDER BY rowid')
+function readCases(){
+  return all.all().map(({url,metadata})=>({url,...JSON.parse(metadata,(_,value)=>
+    value?.pattern?new RegExp(value.pattern,value.flags):value)}))
+}
+
 // 外站取不到正文时保留已审阅的摘要，并将本次状态标为仅提供链接。
 const entities = {'&amp;':'&','&quot;':'"','&#39;':"'",'&apos;':"'",'&lt;':'<','&gt;':'>','&nbsp;':' '}
 function plainText(html) {
@@ -101,7 +116,7 @@ async function loadEvidence(item, request, signal) {
 export async function findOfficialCases(issues, request = fetch) {
   // 仅匹配分析已标出的疑点，避免把无关正文或防骗提醒当作证据。
   const findings = issues.map(([category, title, evidence]) => [category, title, evidence].join(' '))
-  const matches = sources.map(item => ({
+  const matches = readCases().map(item => ({
     item,
     tags:item.signals.filter(([, pattern]) => findings.some(finding => pattern.test(finding))).map(([tag]) => tag),
   })).filter(match => match.tags.length).sort((a, b) => b.tags.length - a.tags.length).slice(0, 3)

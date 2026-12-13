@@ -2,3 +2,6 @@
 node_modules/
 preview.png
 safeoffersmall.png
+
+cases.sqlite*
+profile-preview.png

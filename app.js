@@ -24,6 +24,15 @@ function officialCaseSection(matches){
  return `<article>${title('layers','相关官方案例与预警')}
   ${entries?`<ul class="official-cases">${entries}</ul><small>相似手法仅供参考，未用于评分或核实招聘方身份。</small>`:'<p>在当前官方来源中未匹配到相关案例。</p>'}</article>`
 }
+function verification(r){
+ if(!r.company)return ''
+ const {status,records=[]}=r.company
+ return `<article id="company">${title('building-2','公司联网核验')}<b>${esc(status)}</b>
+ ${records.map(v=>`<a target="_blank" rel="noreferrer" href="https://search.gleif.org/#/record/${encodeURIComponent(v.id)}">${esc(v.name)} · ${esc(v.country)} · ${esc(v.status)} · ${v.exact?'同名':'近似'} ${icon('external-link')}</a>`).join('')}
+ <p><small>GLEIF 仅覆盖具有法律实体识别码的机构。查不到不能说明公司不存在，同名记录也不能证明招聘方身份。</small></p></article>
+ <article id="writing">${title('spell-check','称呼与语言检查')}
+ ${r.review.map(v=>`<p><b>${esc(v.label)} · ${esc(v.state)}</b><br>${esc(v.reason)}</p>`).join('')}</article>`
+}
 function show(r){
  document.body.className=''
  scrollTo(0,0)
@@ -48,7 +57,7 @@ function show(r){
  ${issues.map(([tag,t,v],i)=>`<div class="finding"><span>${icon(['map-pin','briefcase-business','coins','users'][i]||'flag')}${esc(tag)}</span>${icon('triangle-alert')}<div><b>${esc(t)}：</b>${esc(v)}</div></div>`).join('')||'未识别明显风险，仍需核实原始资料。'}</article>
  <article>${title('network','群体异常警报',sample?'模拟群体情报 · 发现 4 项异常信号':'暂无数据')}
  ${sample?`<div class="alerts">${alerts.map(([i,v,t])=>`<div>${icon(i)}<div>${v}</div><small>${icon('chart-no-axes-column-increasing')}${t}</small></div>`).join('')}</div>`:'暂无群体举报数据。本次评分仅基于提交文本。'}</article></div>
- <div class="stack"><article id="detail"></article>
+ <div class="stack">${verification(r)}<article id="detail"></article>
  <footer><button onclick="start()">${icon('search')}继续核验</button><button onclick="window.print()">${icon('download')}导出报告</button><button onclick="share()">${icon('share-2')}分享给家人</button><button class="primary" onclick="archive()">${icon('folder')}${saved.has(r)?'移出安全档案':'加入安全档案'}</button></footer></div></div>`
  if(sample)detail(0)
  else document.querySelector('#detail').innerHTML=title('clipboard-check','下一步核验建议')+'<ul>'+r.checks.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'+(r.tips?.length?'<hr><h3>结合你的求职画像</h3><ul>'+r.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+refs
@@ -79,6 +88,8 @@ async function share(){
  try{await navigator.clipboard.writeText(text);popup('分享摘要已复制','请确认内容后粘贴给家人。<p>'+esc(text)+'</p>')}catch{popup('请复制分享摘要',esc(text))}
 }
 const topics=[
+ ['building-2','公司联网核验','在 GLEIF 查询法律实体名称和登记地区。未收录或仅同名都需要进一步核实。'],
+ ['spell-check','称呼和行文','检查正式录用信中含糊的称呼、未替换的姓名、明显不正式的措辞和反复出现的语法错误。'],
  ['mail','发件人身份','识别邮件头里的发件地址，提示常见免费邮箱及疑似仿冒域名。'],
  ['calendar-days','时间与面试流程','核对申请截止日、入职日期，以及“免面试”和面试安排是否冲突。'],
  ['map-pin','地点与职责','对比远程办公、到岗地点、临时出境要求和实际工作内容。'],
@@ -134,7 +145,7 @@ form.onsubmit=async e=>{
  busy(true)
  statusBox.textContent='DeepSeek 正在分析，请稍候…'
  try{
-   const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:field.value,email:email.value})})
+   const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:field.value,email:email.value,lookup:form.querySelector("#lookup").checked})})
    if(!res.ok)throw Error(await res.text())
    const data=await res.json()
    data.tips=personalTips()
