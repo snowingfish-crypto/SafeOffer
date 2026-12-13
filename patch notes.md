@@ -63,3 +63,9 @@
 - 指定 Node.js 22，配置 npm start 和 /health 案例库健康检查。Railway 环境监听平台端口，使用公网域名校验提交来源，沿用原有请求限流。
 - 继续从 historical-cases.json 重建 SQLite 案例库。密钥由服务变量 DEEPSEEK_API_KEY 提供。
 - 每个进程独立使用内存 SQLite，避免并发重建同一文件，无需持久卷。
+
+## 2026-12-13 · 双语界面和示例复测
+
+- 报告新增回到首页。首页圆环显示本页最近的核验分，尚无个人报告时可预览示例分数。右上角切换中英文，原文保持不变。在线报告和目的地摘要增加 DeepSeek 英译，翻译失败保留原结果。
+- 补全虚构 Offer I 的发件方名称。按 Detector Test.md 用 DeepSeek 重评 A–L 并更新示例缓存，新增原文一致性和翻译输入测试。
+- 扩充网上银行访问权限和 SSN 匹配，兼容旧记录缺失相似度。README 增加 External Sources 和数据局限。

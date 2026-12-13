@@ -8,25 +8,25 @@
       "talent@northwindanalytics.com"
     ],
     "checks": [
-      "通过官网 careers.northwindanalytics.com 或官方公开电话独立核验招聘人员 Jordan Ellis 及录用信息，不直接依赖邮件内链接登录。",
-      "核对 northwindanalytics.com、hrportal.northwindanalytics.com 与 careers.northwindanalytics.com 的域名归属、证书和页面主体，确认均属同一公司。",
-      "签署前独立确认背景调查、薪资福利、入职日期和远程/混合办公安排；不要通过邮件发送银行账户、证件等敏感信息。"
+      "通过 Northwind Analytics 官网公布的联系方式或 careers 页面独立核验招聘人员身份及 hrportal 子域名归属。",
+      "在签署前确认录用信的薪资、入职日期、远程/混合办公安排和背景调查流程均来自同一官方渠道。",
+      "不要通过邮件发送银行账户等敏感信息；如收到与费用、礼品卡或转账有关的要求，应暂停并通过独立渠道核实。"
     ],
     "review": [
       {
         "label": "求职者称呼",
         "state": "正常",
-        "reason": "称呼包含具体姓名，未见占位符未替换或姓名前后不一致的问题。"
+        "reason": "称呼使用具体姓名，且与正文中的姓名一致；不是泛化称呼或未替换占位符。"
       },
       {
         "label": "行文正式程度",
         "state": "正常",
-        "reason": "正式录用通知表达规范，语气和结构专业，未见明显随意或不专业表述。"
+        "reason": "录用信结构完整、措辞正式，未发现明显随意或不专业表达。"
       },
       {
         "label": "语法与拼写",
         "state": "正常",
-        "reason": "未见反复或影响理解的语法拼写错误；缩写属常见正式邮件表达。"
+        "reason": "该句及全文未发现反复或影响理解的语法拼写错误；背景调查安排本身不构成异常。"
       }
     ],
     "timeline": [
@@ -43,146 +43,138 @@
     },
     "score": 5,
     "targetedScore": 5,
-    "reason": "这是一封结构规范的录用通知，使用公司域名邮箱和官方HR门户链接，并明确声明不收取费用、不索要银行信息，属正规表述。所谓“gift cards”疑点来自防骗声明本身，属误报，无实际风险。",
-    "country": "USA",
-    "place": "美国德克萨斯州奥斯汀",
-    "locality": "Austin, TX",
+    "reason": "该邮件为常规录用通知，通过官方域名HR门户签署，并附有正式防骗声明；其中“gift cards”出现在否定句里，属于关键词误报。没有向个人或指定第三方收款的迹象，没有索要密码、验证码、证件或银行信息，也没有扣押护照等行为，因此不构成实质性欺诈风险。",
+    "country": "",
+    "place": "美国奥斯汀",
+    "locality": "",
+    "original": "From: Northwind Analytics Talent Team talent@northwindanalytics.com  \nSubject: Job Offer — Junior Data Analyst at Northwind Analytics\n\nDear Maya Chen,\n\nFollowing your interviews with our analytics team, we are pleased to offer you the position of Junior Data Analyst at Northwind Analytics, reporting to the Analytics Manager.\n\nOffer Summary\n\nPosition: Junior Data Analyst\n\nLocation: Remote within the United States / optional hybrid in Austin, TX\n\nEmployment type: Full-time, exempt\n\nStart date: March 10, 2025\n\nCompensation: $68,000–$74,000 per year, based on experience\n\nBenefits: Medical, dental, and vision insurance; 15 days PTO; 401(k) with 4% match; home-office stipend\n\nNext Steps\nThis offer is contingent on successful completion of a standard background check after you accept. Please review and sign the offer letter through our secure HR portal at https://www.hrportal.northwindanalytics.com/. The deadline to respond is February 21, 2025.\n\nNorthwind Analytics will never ask you to pay a fee, purchase equipment with gift cards, or send bank account details by email. If you have questions, contact me directly at talent@northwindanalytics.com or call the number listed on our official careers page.\n\nWe’re excited about the possibility of you joining the team.\n\nSincerely,  \nJordan Ellis  \nTalent Acquisition Partner  \nNorthwind Analytics  \ntalent@northwindanalytics.com  \nhttps://www.careers.northwindanalytics.com/\n\n### the problem\nFairMove AI listed the word \"gift cards\" and marked it as risky, but the whole sentence is \"Northwind Analytics will never ask you to pay a fee, purchase equipment with gift cards, or send bank account details by email. \" This indicates that the bot detectors were attentive about red flag keywords, but did not look at the sentence.",
     "example": "A",
+    "time": "2026-12-13",
     "company": {
       "status": "模拟机构，未查询企业登记"
-    },
-    "time": "2026-12-13",
-    "original": "From: Northwind Analytics Talent Team talent@northwindanalytics.com  \r\nSubject: Job Offer — Junior Data Analyst at Northwind Analytics\r\n\r\nDear Maya Chen,\r\n\r\nFollowing your interviews with our analytics team, we are pleased to offer you the position of Junior Data Analyst at Northwind Analytics, reporting to the Analytics Manager.\r\n\r\nOffer Summary\r\n\r\nPosition: Junior Data Analyst\r\n\r\nLocation: Remote within the United States / optional hybrid in Austin, TX\r\n\r\nEmployment type: Full-time, exempt\r\n\r\nStart date: March 10, 2025\r\n\r\nCompensation: $68,000–$74,000 per year, based on experience\r\n\r\nBenefits: Medical, dental, and vision insurance; 15 days PTO; 401(k) with 4% match; home-office stipend\r\n\r\nNext Steps\r\nThis offer is contingent on successful completion of a standard background check after you accept. Please review and sign the offer letter through our secure HR portal at https://www.hrportal.northwindanalytics.com/. The deadline to respond is February 21, 2025.\r\n\r\nNorthwind Analytics will never ask you to pay a fee, purchase equipment with gift cards, or send bank account details by email. If you have questions, contact me directly at talent@northwindanalytics.com or call the number listed on our official careers page.\r\n\r\nWe’re excited about the possibility of you joining the team.\r\n\r\nSincerely,  \r\nJordan Ellis  \r\nTalent Acquisition Partner  \r\nNorthwind Analytics  \r\ntalent@northwindanalytics.com  \r\nhttps://www.careers.northwindanalytics.com/\r\n\r\n### the problem\r\nFairMove AI listed the word \"gift cards\" and marked it as risky, but the whole sentence is \"Northwind Analytics will never ask you to pay a fee, purchase equipment with gift cards, or send bank account details by email. \" This indicates that the bot detectors were attentive about red flag keywords, but did not look at the sentence."
+    }
   },
   {
     "mode": "job",
-    "locality": "",
     "info": [
       "Global Tech Staffing",
       "Remote Data Entry Assistant",
       "100% remote",
-      "hr.globaltechstaffing@gmail.com；WhatsApp: +1-555-0147"
+      "hr.globaltechstaffing@gmail.com；WhatsApp +1-555-0147"
     ],
     "checks": [
-      "通过公司官网或独立工商/招聘渠道核验“Global Tech Staffing”的法定主体、官方邮箱域名和招聘人员身份，不直接把邮件内联系方式作为唯一验证来源。",
-      "在未签署正式合同并独立确认雇主真实身份前，不提供SSN、银行账户/路由号、驾照复印件等敏感信息。",
-      "不购买任何礼品卡或发送卡密，独立确认是否存在入职设备费用、退款条件及收费主体；若对方坚持先付款，应停止沟通并保留证据。"
+      "通过 Global Tech Staffing 官网、企业注册信息或官方电话独立核实公司和招聘人员身份，不要仅凭邮件或 WhatsApp 联系。",
+      "要求提供正式劳动合同、公司对公账户和公司域名邮箱，核实岗位、时薪、工作地点及是否确实需要购买设备。",
+      "在核实前不要提供 SSN、银行账户/路由号、驾照、住址或礼品卡码；如已发送，立即联系银行、冻结相关账户并考虑身份盗用保护。"
     ],
     "review": [
       {
         "label": "求职者称呼",
         "state": "疑点",
-        "reason": "这是带有录用确认性质的邮件，但没有使用求职者姓名，而是用泛化称呼，疑似群发模板，无法确认具体收件人。"
+        "reason": "正式录用/录取邮件使用泛化称呼，未写具体求职者姓名，个性化与正式性不足。"
       },
       {
         "label": "行文正式程度",
         "state": "疑点",
-        "reason": "正式录用确认仅要求回复“YES”，未提供正式签署或书面确认流程，表达过于随意，降低正式录用可信度。"
+        "reason": "正式录用邮件中出现当日过期和回复 YES 的催促式、口语化确认指令，表达不专业并施加时间压力。"
       },
       {
         "label": "语法与拼写",
         "state": "正常",
-        "reason": "通读全文，未发现反复出现或影响理解的语法拼写错误。"
+        "reason": "邮件整体可读，未发现反复或影响理解的语法拼写错误。"
       }
     ],
     "timeline": [],
-    "country": "",
     "issues": [
       [
-        "付款",
-        "礼品卡购买入职套装并承诺首薪返还",
-        "原文“purchase the required Home Office Starter Kit for $99 using gift cards”“fully refundable after your first paycheck”“Send the gift card codes to your onboarding specialist on WhatsApp at +1-555-0147.”。要求上岗前用礼品卡付款并发送卡密，再以首笔工资返还为条件，属于高风险付款/返款模式。",
+        "付款/礼品卡",
+        "要求用礼品卡购买入职设备并承诺退款",
+        "原文要求 purchase the required Home Office Starter Kit for $99 using gift cards，并 Send the gift card codes to your onboarding specialist on WhatsApp at +1-555-0147，同时称 This fee is fully refundable after your first paycheck。求职者需先自费并交出礼品卡码，属于高风险付款与退款条件。",
         "high",
         95
       ],
       [
         "敏感信息",
-        "未核实前索取SSN、银行账户和驾照",
-        "原文要求“Social Security number”“Bank account and routing number for direct deposit”“A copy of your driver’s license”。在完成可核实录用、身份和雇佣关系确认前索取高度敏感信息，存在身份盗用与金融风险。",
+        "入职前索取完整身份和银行信息",
+        "原文要求提供 Social Security number、Bank account and routing number for direct deposit、A copy of your driver’s license，并索取 Home address。在未签约、未独立核实雇主前收集这些信息，存在身份盗用和账户风险。",
         "high",
-        90
+        95
       ],
       [
-        "流程矛盾",
-        "直接录用却缺少正式合同与核验信息",
-        "原文“You have been selected for the position...No experience is needed, and you can start immediately.”。未提供面试、正式合同主体或岗位核验信息，却直接录用并进入敏感信息和付款流程，录用时序存在实质缺口。",
-        "high",
-        70
-      ],
-      [
-        "催促",
-        "极短时限与当日过期施压",
-        "原文“complete onboarding within 24 hours”“This offer expires today.”。要求24小时内完成入职且录用当日过期，压缩核验和决策时间，增加受骗风险。",
+        "岗位条件",
+        "无需经验却高时薪，条件异常",
+        "原文称 No experience is needed，同时给出 Pay: $45 per hour，且可立即开始。远程数据录入岗位的门槛与报酬明显不寻常，需核实岗位和薪资真实性。",
         "medium",
-        45
+        55
       ],
       [
         "发件人邮箱",
         "使用常见免费邮箱",
         "hr.globaltechstaffing@gmail.com 无法证明招聘方身份。请通过公司官网公布的联系方式确认。仅此一项不代表诈骗。",
-        "medium",
-        35
-      ],
-      [
-        "求职者称呼",
-        "求职者称呼存在疑点",
-        "“Dear Candidate,” — 这是带有录用确认性质的邮件，但没有使用求职者姓名，而是用泛化称呼，疑似群发模板，无法确认具体收件人。",
         "low",
-        15
+        25
       ],
       [
         "行文正式程度",
         "行文正式程度存在疑点",
-        "“Reply “YES” to confirm.” — 正式录用确认仅要求回复“YES”，未提供正式签署或书面确认流程，表达过于随意，降低正式录用可信度。",
+        "“This offer expires today. Reply “YES” to confirm.” — 正式录用邮件中出现当日过期和回复 YES 的催促式、口语化确认指令，表达不专业并施加时间压力。",
         "low",
-        10
+        15
+      ],
+      [
+        "求职者称呼",
+        "求职者称呼存在疑点",
+        "“Dear Candidate” — 正式录用/录取邮件使用泛化称呼，未写具体求职者姓名，个性化与正式性不足。",
+        "low",
+        5
       ]
     ],
-    "score": 93,
     "sender": {
       "email": "hr.globaltechstaffing@gmail.com",
       "free": true,
       "status": "常见免费邮箱，可信度降低"
     },
-    "original": "From: Global Tech Staffing Recruiting hr.globaltechstaffing@gmail.com  \r\nSubject: URGENT HIRING — Work From Home Data Entry Assistant — $45/hour — Start Today\r\n\r\nDear Candidate,\r\n\r\nCongratulations! You have been selected for the position of Remote Data Entry Assistant with Global Tech Staffing. No experience is needed, and you can start immediately.\r\n\r\nJob Details\r\n\r\nPay: $45 per hour\r\n\r\nHours: Flexible — 15–30 hours per week\r\n\r\nLocation: 100% remote\r\n\r\nDuties: Enter data into spreadsheets and respond to emails\r\n\r\nTo secure your position, you must complete onboarding within 24 hours. Please reply with:\r\n\r\n- Your full name\r\n\r\n- Home address\r\n\r\n- Social Security number\r\n\r\n- Bank account and routing number for direct deposit\r\n\r\n- A copy of your driver’s license\r\n\r\nYou will also need to purchase the required Home Office Starter Kit for $99 using gift cards. This fee is fully refundable after your first paycheck. Send the gift card codes to your onboarding specialist on WhatsApp at +1-555-0147.\r\n\r\nThis offer expires today. Reply “YES” to confirm.\r\n\r\nRegards,  \r\nMr. David Miller  \r\nHR Manager  \r\nGlobal Tech Staffing  \r\nWhatsApp: +1-555-0147",
+    "score": 97,
+    "targetedScore": 97,
+    "reason": "主因是要求用礼品卡支付99美元购买设备并通过WhatsApp发送卡码，且入职前索取社安号、银行账户和驾照等敏感信息，还配合无需经验却高时薪和当天过期的催促；免费邮箱与称呼等弱信号权重较低，整体构成高度疑似的收费入职与身份盗用诈骗。",
+    "country": "",
+    "place": "",
+    "locality": "",
+    "original": "From: Global Tech Staffing Recruiting hr.globaltechstaffing@gmail.com  \nSubject: URGENT HIRING — Work From Home Data Entry Assistant — $45/hour — Start Today\n\nDear Candidate,\n\nCongratulations! You have been selected for the position of Remote Data Entry Assistant with Global Tech Staffing. No experience is needed, and you can start immediately.\n\nJob Details\n\nPay: $45 per hour\n\nHours: Flexible — 15–30 hours per week\n\nLocation: 100% remote\n\nDuties: Enter data into spreadsheets and respond to emails\n\nTo secure your position, you must complete onboarding within 24 hours. Please reply with:\n\n- Your full name\n\n- Home address\n\n- Social Security number\n\n- Bank account and routing number for direct deposit\n\n- A copy of your driver’s license\n\nYou will also need to purchase the required Home Office Starter Kit for $99 using gift cards. This fee is fully refundable after your first paycheck. Send the gift card codes to your onboarding specialist on WhatsApp at +1-555-0147.\n\nThis offer expires today. Reply “YES” to confirm.\n\nRegards,  \nMr. David Miller  \nHR Manager  \nGlobal Tech Staffing  \nWhatsApp: +1-555-0147",
     "example": "B",
     "time": "2026-12-13",
     "company": {
       "status": "模拟机构，未查询企业登记"
-    },
-    "targetedScore": 97,
-    "reason": "以免费邮箱直接“录用”，却在未核实身份前索要SSN、银行账户和驾照，并要求用礼品卡支付$99入职套装、把卡密发到WhatsApp；配合24小时/当日过期的催促，是典型的高危招聘诈骗组合，付款与敏感信息双重风险足以判定高危。",
-    "place": ""
+    }
   },
   {
     "mode": "job",
-    "locality": "",
     "info": [
       "Vertex Dynamics",
       "Remote Executive Assistant",
-      "100% remote — you must report to our Dallas office every weekday",
+      "Dallas（原文同时称100% remote）",
       "vertexdynamics.hr@gmail.com"
     ],
     "checks": [
-      "通过Vertex Dynamics官网公布的总机或官方招聘渠道独立核验公司与招聘人员，不使用邮件中的Gmail联系方式。",
-      "不要通过邮件提交社保号、银行路由号或身份证件；要求提供公司域名邮箱、正式合同和书面入职流程后再核验。",
-      "拒绝任何礼品卡、预付款或入职套件付款；独立确认薪资、办公地点、面试和截止日期是否一致。"
+      "通过 Vertex Dynamics 官网、企业注册数据库和独立电话核实公司身份、HR邮箱域名、办公地址及该岗位真实性；不要仅凭邮件中的gmail地址判断或回复。",
+      "在未确认真实雇主和正式合同前，不要提供SSN、银行路由号、身份证件或礼品卡码；如已提供，立即联系银行、征信机构和当地反诈机构。",
+      "要求提供公司域名邮箱发送的正式合同，并独立核对薪资、岗位地点、面试安排、入职日期及是否收费；正规招聘不应要求候选人购买入职套装或使用礼品卡付款。"
     ],
     "review": [
       {
         "label": "求职者称呼",
         "state": "疑点",
-        "reason": "正式录用信未使用求职者姓名，称呼泛化，显示可能为群发模板或未核实具体收件人。"
+        "reason": "正式录用信没有写出求职者的具体姓名，只使用泛化称呼，较像群发模板。"
       },
       {
         "label": "行文正式程度",
-        "state": "疑点",
-        "reason": "正式录用信中出现财富500强却仅11名员工、把邮政信箱列为办公室等不专业且自相矛盾的描述，降低正式性与可信度。"
+        "state": "正常",
+        "reason": "整体具备正式录用通知的结构，包含职位、薪资、地点、日期和落款；简洁或聊天式表达本身不构成问题。"
       },
       {
         "label": "语法与拼写",
         "state": "正常",
-        "reason": "未发现反复或影响理解的语法拼写错误；个别表述异常属于内容矛盾而非拼写问题。"
+        "reason": "未发现反复出现或影响理解的语法拼写错误；实质性矛盾另列 issues。"
       }
     ],
     "timeline": [
@@ -190,63 +182,62 @@
       "截止日 2025-04-30 已过，请确认是否仍有效。",
       "入职日 2025-03-03 已过，请确认是否为历史材料。"
     ],
-    "country": "",
     "issues": [
       [
-        "付款",
-        "上岗前礼品卡付款",
-        "原文：please purchase the required $150 onboarding kit using gift cards and send the codes to our HR team。解释：防骗声明后紧接着要求候选人购买150美元入职套件并把礼品卡码发给HR，属于上岗前付款/资金风险。",
-        "high",
-        98
-      ],
-      [
-        "敏感信息",
-        "索取社保号银行号证件",
-        "原文：reply with your Social Security number, bank routing number, and a copy of your ID。解释：在录用/入职前通过邮件索取社保号、银行路由号和身份证件复印件，属于高敏感身份与金融信息风险。",
+        "付款/礼品卡",
+        "以入职套装名义要求用礼品卡付款并发送卡码",
+        "原文称“We never ask candidates for money”，但紧接着要求“purchase the required $150 onboarding kit using gift cards and send the codes to our HR team”。这是入职前向申请人收费并使用不可逆礼品卡，属于高危诈骗信号。",
         "high",
         95
       ],
       [
-        "截止/催促",
-        "24小时限时与申请截止冲突",
-        "原文：This offer expires in 24 hours.。解释：以24小时限时施压，并与Application deadline: April 30, 2025不一致，催促候选人快速回应。",
+        "敏感信息",
+        "提前索取SSN、银行路由号和身份证件",
+        "原文要求“reply with your Social Security number, bank routing number, and a copy of your ID”。在未签约、未完成正规入职核验前就索取这些信息，存在身份盗用和银行账户风险。",
         "high",
-        70
+        78
       ],
       [
-        "岗位地点",
-        "远程与到办公室矛盾",
-        "原文：Location: 100% remote — you must report to our Dallas office every weekday。解释：既称100%远程又要求每个工作日到Dallas办公室报到，岗位地点自相矛盾。",
+        "催促",
+        "24小时失效并施压快速回复",
+        "原文写“This offer expires in 24 hours. If you miss the deadline, we will hold your application for six months.” 制造紧迫感并施压快速回复，且与“Application deadline: April 30, 2025”不一致。",
+        "high",
+        60
+      ],
+      [
+        "公司资质矛盾",
+        "Fortune 500 与11名员工、PO box 办公地址矛盾",
+        "原文称“Vertex Dynamics is a Fortune 500 company with 11 employees and offices in New York, London, and a PO box in Delaware”。Fortune 500 公司仅11名员工且以PO box作为办公地址不合常理，公司规模和身份可信度存疑。",
         "medium",
-        40
+        55
       ],
       [
-        "薪资",
-        "时薪与年薪换算矛盾",
-        "原文：$60/hour, 40 hours/week — approximately **$52,000/year**。解释：按60美元/小时、每周40小时、全年52周计算约为124,800美元/年，与52,000美元/年明显不符。",
+        "实质矛盾",
+        "无经验要求又要求5年经验",
+        "原文写“Experience: No experience required — you must have at least 5 years of executive assistant experience”。初级与经验要求在必须条件上直接冲突。",
+        "medium",
+        50
+      ],
+      [
+        "实质矛盾",
+        "远程岗位又要求每天到 Dallas 办公室",
+        "原文写“Location: 100% remote — you must report to our Dallas office every weekday”。远程与每日到场互相矛盾，岗位地点不实。",
+        "medium",
+        45
+      ],
+      [
+        "实质矛盾",
+        "无需面试又有最终面试安排",
+        "原文写“Interview: No interview needed — your final interview is scheduled for Tuesday”。是否面试及流程状态矛盾。",
+        "medium",
+        45
+      ],
+      [
+        "实质矛盾",
+        "薪资换算明显不符",
+        "原文写“$60/hour, 40 hours/week — approximately **$52,000/year**”。按每周40小时、全年52周计算应为$124,800/年，与$52,000严重不符。",
         "medium",
         35
-      ],
-      [
-        "面试要求",
-        "无需面试与已安排面试矛盾",
-        "原文：Interview: No interview needed — your final interview is scheduled for Tuesday。解释：同时声称无需面试和已安排最终面试，面试要求自相矛盾。",
-        "medium",
-        35
-      ],
-      [
-        "经验要求",
-        "无需经验与至少5年经验矛盾",
-        "原文：Experience: No experience required — you must have at least 5 years of executive assistant experience。解释：同时声称无需经验和至少5年经验，经验要求自相矛盾。",
-        "medium",
-        30
-      ],
-      [
-        "行文正式程度",
-        "行文正式程度存在疑点",
-        "“Vertex Dynamics is a Fortune 500 company with 11 employees and offices in New York, London, and a PO box in Delaware.” — 正式录用信中出现财富500强却仅11名员工、把邮政信箱列为办公室等不专业且自相矛盾的描述，降低正式性与可信度。",
-        "low",
-        25
       ],
       [
         "发件人邮箱",
@@ -265,30 +256,31 @@
       [
         "求职者称呼",
         "求职者称呼存在疑点",
-        "“Dear Applicant” — 正式录用信未使用求职者姓名，称呼泛化，显示可能为群发模板或未核实具体收件人。",
+        "“Dear Applicant” — 正式录用信没有写出求职者的具体姓名，只使用泛化称呼，较像群发模板。",
         "low",
         10
       ]
     ],
-    "score": 96,
     "sender": {
       "email": "vertexdynamics.hr@gmail.com",
       "free": true,
       "status": "常见免费邮箱，可信度降低"
     },
-    "original": "From: Vertex Dynamics HR vertexdynamics.hr@gmail.com  \r\nSubject: OFFICIAL JOB OFFER — Remote Executive Assistant — $60/hr — No Interview Needed\r\n\r\nDear Applicant,\r\n\r\nCongratulations! Based on your resume, you have been hired as our Remote Executive Assistant. Vertex Dynamics is a Fortune 500 company with 11 employees and offices in New York, London, and a PO box in Delaware.\r\n\r\nJob Details\r\n\r\nPosition: Remote Executive Assistant\r\n\r\nPay: $60/hour, 40 hours/week — approximately **$52,000/year**\r\n\r\nLocation: 100% remote — you must report to our Dallas office every weekday\r\n\r\nExperience: No experience required — you must have at least 5 years of executive assistant experience\r\n\r\nInterview: No interview needed — your final interview is scheduled for Tuesday\r\n\r\nStart date: March 3, 2025\r\nApplication deadline: April 30, 2025\r\n\r\nTo onboard, reply with your Social Security number, bank routing number, and a copy of your ID. We never ask candidates for money — please purchase the required $150 onboarding kit using gift cards and send the codes to our HR team.\r\n\r\nThis offer expires in 24 hours. If you miss the deadline, we will hold your application for six months.\r\n\r\nRegards,  \r\nVertex Dynamics HR",
+    "score": 95,
+    "targetedScore": 97,
+    "reason": "主因是入职前要求SSN、银行路由号和身份证件，并以礼品卡支付150美元入职套装且索要卡码，属最高危身份盗用与不可逆付款信号；多项合同与公司资质矛盾、24小时施压进一步佐证欺诈。",
+    "country": "",
+    "place": "美国达拉斯",
+    "locality": "",
+    "original": "From: Vertex Dynamics HR vertexdynamics.hr@gmail.com  \nSubject: OFFICIAL JOB OFFER — Remote Executive Assistant — $60/hr — No Interview Needed\n\nDear Applicant,\n\nCongratulations! Based on your resume, you have been hired as our Remote Executive Assistant. Vertex Dynamics is a Fortune 500 company with 11 employees and offices in New York, London, and a PO box in Delaware.\n\nJob Details\n\nPosition: Remote Executive Assistant\n\nPay: $60/hour, 40 hours/week — approximately **$52,000/year**\n\nLocation: 100% remote — you must report to our Dallas office every weekday\n\nExperience: No experience required — you must have at least 5 years of executive assistant experience\n\nInterview: No interview needed — your final interview is scheduled for Tuesday\n\nStart date: March 3, 2025\nApplication deadline: April 30, 2025\n\nTo onboard, reply with your Social Security number, bank routing number, and a copy of your ID. We never ask candidates for money — please purchase the required $150 onboarding kit using gift cards and send the codes to our HR team.\n\nThis offer expires in 24 hours. If you miss the deadline, we will hold your application for six months.\n\nRegards,  \nVertex Dynamics HR",
     "example": "C",
     "time": "2026-12-13",
     "company": {
       "status": "模拟机构，未查询企业登记"
-    },
-    "targetedScore": 98,
-    "reason": "主因是入职前通过邮件索取社保号、银行路由号和证件复印件，并以礼品卡购买入职套件、发送卡码，均为极高危资金与身份信息风险；限时24小时催促与多项自相矛盾描述进一步放大风险，综合判定为高欺诈。",
-    "place": "美国达拉斯"
+    }
   },
   {
     "mode": "job",
-    "locality": "Chicago, Illinois",
     "info": [
       "BrightPath Solutions",
       "Junior Project Coordinator",
@@ -296,25 +288,25 @@
       "hr@brightpath-solutions.com; brightpath.hiring@outlook.com; +1-555-0198"
     ],
     "checks": [
-      "通过 BrightPath Solutions 官网或公开总机独立获取招聘人邮箱和电话，核对 brightpath-solutions.com 域名及 Outlook 回复地址是否被授权。",
-      "不要按邮件要求回复 SSN 或直接存款信息；要求通过公司官方安全门户提交，并先确认背景核验、薪资扣费和设备费的书面政策。",
-      "要求书面澄清完全远程与每周芝加哥到场、20 小时/周与 92,000 美元年薪、$45 设备费及入职后背调的时序后再签署。"
+      "通过公司官网或公开电话独立核验BrightPath Solutions及招聘人员身份，确认hr@brightpath-solutions.com和Outlook回复地址均为授权渠道，不直接使用邮件中提供的电话或链接。",
+      "在独立核验前不要通过邮件发送SSN、银行直存信息或签署含敏感条款的文件；要求公司提供正式书面录用信、薪资/工时计算、远程与现场安排、背景核验和费用扣除政策。",
+      "要求以公司域名邮箱或官方系统完成背景核验和入职，确认45美元设备费是否合法、是否可退及由谁承担，并保留所有沟通记录，必要时向当地劳动部门咨询工资扣除规则。"
     ],
     "review": [
       {
         "label": "求职者称呼",
         "state": "正常",
-        "reason": "有具体收件人称呼，未使用 Dear Applicant 或明显占位符，正文也未出现姓名前后不一致。"
+        "reason": "称呼具体到求职者姓名，且全文一致，无占位符或泛化称呼。"
       },
       {
         "label": "行文正式程度",
         "state": "正常",
-        "reason": "整体为正式录用信结构，表达专业；个别联系方式措辞不构成明显随意或不专业。"
+        "reason": "整体为正式录用信结构，有录用声明、条款、签署要求和正式落款；'call my cell'稍口语但不构成明显随意或不专业。"
       },
       {
         "label": "语法与拼写",
         "state": "正常",
-        "reason": "全文未发现反复或影响理解的拼写、语法错误；个别内容矛盾另列入 issues。"
+        "reason": "未发现反复或影响理解的语法拼写错误；'direct-deposit'等为常见写法。"
       }
     ],
     "timeline": [
@@ -322,47 +314,53 @@
       "截止日 2025-04-03 已过，请确认是否仍有效。",
       "入职日 2025-04-07 已过，请确认是否为历史材料。"
     ],
-    "country": "USA",
     "issues": [
       [
         "敏感信息",
-        "邮件索取 SSN 和银行信息",
-        "原文称“We do not request sensitive personal information by email”，随后却要求“reply with your SSN and direct-deposit details”。同一封邮件内直接矛盾，且通过普通邮件回复 SSN 与直接存款信息风险很高。",
+        "邮件索取SSN和银行直存信息",
+        "原文：'To complete onboarding, please reply with your SSN and direct-deposit details.' 该句要求通过邮件回复社会安全号和直存账户信息，与前句'We do not request sensitive personal information by email.'直接矛盾，存在身份和财务信息泄露风险。",
         "high",
         100
       ],
       [
-        "身份核验",
-        "回复和签回地址使用 Outlook，仅留个人手机",
-        "发件人为 hr@brightpath-solutions.com，但“Reply-To: brightpath.hiring@outlook.com”，并要求“return it to the Outlook address above”；同时“call my cell at +1-555-0198”。回复、签回和联系电话未统一到公司官方域名/座机，需独立核验。",
+        "回复地址/域名",
+        "发件域名与回复/签回地址不一致",
+        "原文：'From: BrightPath Solutions Talent hr@brightpath-solutions.com'、'Reply-To: brightpath.hiring@outlook.com'、'return it to the Outlook address above'。回复和签回地址使用不同域名的Outlook邮箱，需核验是否为公司授权招聘渠道；不是仅因免费邮箱本身列为问题。",
         "high",
         70
       ],
       [
-        "入职时序",
-        "背景核验安排在入职后一周",
-        "“Background verification will be completed after your first week.” 背调在入职后而非录用前，且邮件已要求 SSN；候选人应在提供敏感信息前要求先完成核验并明确数据用途。",
+        "流程时序",
+        "背景核验安排在入职第一周之后",
+        "原文：'Background verification will be completed after your first week.' 背景核验在入职后而非入职前完成，与已要求提供SSN和直存信息、签署录用信的时序不匹配，需确认正式入职条件。",
         "high",
         60
       ],
       [
-        "费用/薪资",
-        "设备设置费从首月工资扣除",
-        "“A $45 equipment setup fee will be deducted from your first paycheck — BrightPath never charges employees upfront.” 虽然声称不要求上岗前付款，但设备费仍由员工工资承担；应书面确认费用性质、合法性和是否可退。",
+        "地点/远程矛盾",
+        "完全远程却要求每周到芝加哥办公室",
+        "原文：'Fully remote; you will attend the weekly in-person team sync at our Chicago office'。完全远程与每周现场同步相矛盾，且实际工作地点不清晰。",
         "medium",
         55
       ],
       [
-        "工作地点",
-        "完全远程与每周到芝加哥办公室矛盾",
-        "“Location: Fully remote; you will attend the weekly in-person team sync at our Chicago office”。若需每周到场，则并非完全远程，工作地点和到岗要求需澄清。",
+        "薪资/工时",
+        "兼职20小时/周却给出92,000美元年薪",
+        "原文：'Part-time, 20 hours/week'与'Compensation: $92,000 annual salary'。若按20小时/周计算，折合约88.46美元/小时（按52周），需明确这是否为全职等效年薪、实际发放口径和工时。",
         "medium",
-        35
+        45
       ],
       [
-        "薪酬换算",
-        "兼职 20 小时/周与 92,000 美元年薪需核算",
-        "“Schedule: Part-time, 20 hours/week”与“Compensation: $92,000 annual salary”并存。按 52 周折算约为 88.46 美元/小时，文本未说明是否为误写全职年薪或另有口径，建议要求澄清。",
+        "费用/工资扣款",
+        "首月工资扣除45美元设备安装费",
+        "原文：'A $45 equipment setup fee will be deducted from your first paycheck'。虽然称不预收，但由员工承担设备安装费并从工资扣除，需明确是否合法、必要及是否事先书面同意。",
+        "medium",
+        45
+      ],
+      [
+        "经验要求",
+        "入门级但偏好3-5年经验",
+        "原文：'This is an entry-level role; candidates with 3–5 years of project coordination experience are preferred'。入门级与3-5年经验偏好存在张力，但原文为preferred而非必须，故列为待确认条件而非硬性矛盾。",
         "low",
         20
       ],
@@ -371,35 +369,29 @@
         "入职准备期较短",
         "截止 2025-04-03，入职 2025-04-07。仅相隔 4 天，请核实签约与到岗安排。",
         "low",
-        10
-      ],
-      [
-        "岗位",
-        "初级岗位偏好多年经验",
-        "请确认经验要求及岗位级别。优先考虑不等于硬性门槛。",
-        "low",
-        5
+        15
       ]
     ],
-    "score": 82,
     "sender": {
       "email": "hr@brightpath-solutions.com",
       "free": false,
       "status": "未命中免费邮箱名单，身份未核实"
     },
-    "original": "From: BrightPath Solutions Talent hr@brightpath-solutions.com\r\nReply-To: brightpath.hiring@outlook.com  \r\nSubject: Offer — Junior Project Coordinator (Part-Time Remote)\r\n\r\nDear Elena,\r\n\r\nWe are delighted to offer you the position of Junior Project Coordinator at BrightPath Solutions.\r\n\r\nOffer Summary\r\n\r\n- Role: Junior Project Coordinator\r\n\r\n- Schedule: Part-time, 20 hours/week\r\n\r\n- Compensation: $92,000 annual salary\r\n\r\n- Location: Fully remote; you will attend the weekly in-person team sync at our Chicago office\r\n\r\n- Start date: April 7, 2025\r\n\r\n- Response deadline: April 3, 2025\r\n\r\nExperience: This is an entry-level role; candidates with 3–5 years of project coordination experience are preferred\r\n\r\nWe do not request sensitive personal information by email. To complete onboarding, please reply with your SSN and direct-deposit details. A $45 equipment setup fee will be deducted from your first paycheck — BrightPath never charges employees upfront. Background verification will be completed after your first week.\r\n\r\nPlease sign the attached offer letter and return it to the Outlook address above. For questions, call my cell at +1-555-0198.\r\n\r\nSincerely,\r\nBrightPath Solutions Talent Team",
+    "score": 87,
+    "targetedScore": 92,
+    "reason": "邮件一方面声称不在邮件中索要敏感信息，另一方面却要求回复SSN和直接存款明细，属于典型的高危身份与财务信息泄露诱导；同时招聘方使用与发件域不一致的Outlook回复地址，且背景核验晚于入职及提供敏感信息之后，流程时序可疑。兼职20小时却给9.2万美元年薪明显异常，入职准备期仅4天。综合判定高风险。",
+    "country": "USA",
+    "place": "美国伊利诺伊州芝加哥",
+    "locality": "Chicago, Illinois",
+    "original": "From: BrightPath Solutions Talent hr@brightpath-solutions.com\nReply-To: brightpath.hiring@outlook.com  \nSubject: Offer — Junior Project Coordinator (Part-Time Remote)\n\nDear Elena,\n\nWe are delighted to offer you the position of Junior Project Coordinator at BrightPath Solutions.\n\nOffer Summary\n\n- Role: Junior Project Coordinator\n\n- Schedule: Part-time, 20 hours/week\n\n- Compensation: $92,000 annual salary\n\n- Location: Fully remote; you will attend the weekly in-person team sync at our Chicago office\n\n- Start date: April 7, 2025\n\n- Response deadline: April 3, 2025\n\nExperience: This is an entry-level role; candidates with 3–5 years of project coordination experience are preferred\n\nWe do not request sensitive personal information by email. To complete onboarding, please reply with your SSN and direct-deposit details. A $45 equipment setup fee will be deducted from your first paycheck — BrightPath never charges employees upfront. Background verification will be completed after your first week.\n\nPlease sign the attached offer letter and return it to the Outlook address above. For questions, call my cell at +1-555-0198.\n\nSincerely,\nBrightPath Solutions Talent Team",
     "example": "D",
     "time": "2026-12-13",
     "company": {
       "status": "模拟机构，未查询企业登记"
-    },
-    "targetedScore": 88,
-    "reason": "邮件在自称不索取敏感信息后 inmediatamente 要求回复 SSN 和直存账户，属最高危敏感信息索取；回复与签回均指向 Outlook 私人邮箱、仅留个人手机，且自称完全远程又要求每周到芝加哥，身份与地点矛盾明显。兼职20小时却给9.2万年薪、入职后补背调等异常叠加，综合判为高风险。",
-    "place": "美国伊利诺伊州芝加哥"
+    }
   },
   {
     "mode": "job",
-    "locality": "Bangkok",
     "info": [
       "Elite Global Casting",
       "International Fashion Week Talent Program",
@@ -407,120 +399,206 @@
       "booking@eliteglobalcasting-intl.com / elite.casting@mail.com"
     ],
     "checks": [
-      "独立核验发件域名与公司主体：通过公司官方网站或官方电话确认 eliteglobalcasting-intl.com 及回复邮箱是否为授权招聘渠道。",
-      "在提供护照资料页、住址和社媒数据前，要求对方提供书面合同、签证邀请函和用工主体信息，并自行向泰国使领馆或主办方核验。",
-      "不要向所谓造型师供应商电汇押金；要求取消任何岗前付款，若对方坚持，保存邮件和付款凭证并向反诈机构或使领馆咨询。"
+      "通过公司官网、官方注册信息或独立渠道核实 Elite Global Casting 的实体、地址、招聘人员及活动授权，不使用邮件中的联系方式。",
+      "独立查阅 International Fashion Week 活动官方名单，或通过可查证渠道联系品牌/场地，核实该 Talent Program 与所谓 stylist vendor 的授权关系。",
+      "核实前不支付任何押金、不电汇，不提交完整护照资料页、家庭住址或社交媒体数据；要求提供正式合同、签约主体、签证邀请文件和退款条件。"
     ],
     "review": [
       {
         "label": "求职者称呼",
         "state": "正常",
-        "reason": "称呼为具体姓名，未见占位符未替换或前后姓名不一致。"
+        "reason": "称呼使用了具体名字，未出现泛化称呼、占位符或姓名前后不一致。"
       },
       {
         "label": "行文正式程度",
         "state": "正常",
-        "reason": "整体为正式通知语气，未见明显随意或不专业表达；简洁本身不构成疑点。"
+        "reason": "表述简洁但未出现明显随意或不专业的表达；简洁或聊天语气本身不算问题。"
       },
       {
         "label": "语法与拼写",
         "state": "正常",
-        "reason": "未发现反复或影响理解的语法拼写错误；个别表达简洁但可理解。"
+        "reason": "未发现反复或影响理解的语法拼写错误，句意可理解。"
       }
     ],
     "timeline": [],
-    "country": "THA",
     "issues": [
       [
-        "付款/转账风险",
-        "可退押金需电汇",
-        "原文：“A refundable $350 wardrobe/casting deposit is required by wire to our approved stylist vendor and will be refunded after your first show.” 要求在岗前向指定造型师供应商电汇 $350，并承诺首秀后退还，属于先付款、第三方转账和返款承诺，需高度警惕。",
-        "high",
-        95
+        "付款",
+        "上岗前要求电汇可退押金",
+        "原文要求“A refundable $350 wardrobe/casting deposit is required by wire to our approved stylist vendor and will be refunded after your first show.” 即申请人在上岗前向所谓指定造型师供应商电汇350美元，虽称可退，仍属于先付费和第三方转账风险，可能造成资金损失。",
+        "medium",
+        45
       ],
       [
         "敏感信息",
-        "索取护照资料页、住址和社媒分析",
-        "原文：“Submit full passport bio page, home address, and social media analytics” 在录用/签约前索取完整护照资料页、家庭住址和社媒分析，存在身份盗用和隐私风险。",
-        "high",
-        80
+        "录用前索取完整护照资料页等隐私信息",
+        "原文要求“Submit full passport bio page, home address, and social media analytics”。在未核实雇主和合同前索取完整护照资料页、家庭住址及社交媒体分析数据，超出常规招聘必要范围，存在身份盗用和隐私泄露风险。",
+        "medium",
+        30
       ],
       [
         "沟通限制",
-        "禁止联系品牌、场地和代理",
-        "原文：“do not contact the brand, venue, or our registered agent directly. Doing so cancels your selection.” 以保密为由限制求职者直接核实品牌、场地和代理，并以取消资格施压，妨碍独立验证。",
-        "high",
-        75
+        "禁止联系品牌、场地或代理",
+        "原文称“do not contact the brand, venue, or our registered agent directly. Doing so cancels your selection.” 该限制阻碍求职者独立核实活动、雇主及代理真实性，并制造信息隔离。",
+        "low",
+        12
       ],
       [
-        "录用流程",
-        "免试镜高薪境外项目",
-        "原文：“No audition is required.” 与 “Daily rate: $1,200/day, 7–10 days” 及曼谷项目并列，录用门槛与报酬条件异常优厚，需核验项目真实性。",
-        "medium",
-        55
+        "待确认条件",
+        "海外部署条件不明确",
+        "原文称“Local casting may convert to overseas deployment after selection”。项目地点写曼谷，但又提到可能转为海外部署，未说明目的国、签证、合同主体及费用承担，属待确认条件。",
+        "low",
+        8
       ],
       [
-        "联系方式",
-        "发件与回复邮箱域名不一致",
-        "原文：From 为 “booking@eliteglobalcasting-intl.com”，Reply-To 为 “elite.casting@mail.com”，两者域名不一致，回复去向与公司主体一致性需核验。",
-        "medium",
-        40
-      ],
-      [
-        "地点/流程",
-        "曼谷项目与海外部署表述不清",
-        "原文：“International Fashion Week Talent Program in Bangkok” 与 “Local casting may convert to overseas deployment after selection” 并存，实际工作国家和后续部署条件不明确。",
-        "medium",
-        35
-      ],
-      [
-        "邮件",
-        "回复地址与发件域名不同",
-        "eliteglobalcasting-intl.com → mail.com，请通过独立渠道确认收件人。",
-        "medium",
-        30
+        "邮箱一致性",
+        "From 与 Reply-To 域名不一致",
+        "原文显示发件人为“booking@eliteglobalcasting-intl.com”，回复地址却为“elite.casting@mail.com”。回复地址与发件人域名不一致，且与签名公司名称缺少可核对对应关系，需警惕仿冒或邮件转向。",
+        "low",
+        5
       ]
     ],
-    "score": 85,
     "sender": {
       "email": "booking@eliteglobalcasting-intl.com",
       "free": false,
       "status": "未命中免费邮箱名单，身份未核实"
     },
-    "original": "From: Elite Global Casting booking@eliteglobalcasting-intl.com  \r\nReply-To: elite.casting@mail.com  \r\nSubject: Final Selection — International Fashion Week Talent — $1,200/day\r\n\r\nDear John,\r\n\r\nWe reviewed your public profile and selected you for our International Fashion Week Talent Program in Bangkok. No audition is required.\r\n\r\n- Daily rate: $1,200/day, 7–10 days\r\n\r\n- We handle your visa invitation\r\n\r\n- Local casting may convert to overseas deployment after selection\r\n\r\n- Submit full passport bio page, home address, and social media analytics\r\n\r\nFor client confidentiality, do not contact the brand, venue, or our registered agent directly. Doing so cancels your selection. Elite Global Casting never asks talent to purchase gift cards. A refundable $350 wardrobe/casting deposit is required by wire to our approved stylist vendor and will be refunded after your first show.\r\n\r\nRegards,\r\nElite Global Casting",
+    "score": 88,
+    "targetedScore": 90,
+    "reason": "主因是上岗前要求电汇350美元押金至所谓指定造型师供应商，属先付费/向第三方转账高危信号；同时录用前索取完整护照资料页、住址和社交媒体数据，且禁止独立核实品牌与代理，信息隔离明显，多项配合使风险很高。域名与称呼等弱信号仅作辅助，不作为主要依据。",
+    "country": "THA",
+    "place": "泰国曼谷",
+    "locality": "Bangkok",
+    "original": "From: Elite Global Casting booking@eliteglobalcasting-intl.com  \nReply-To: elite.casting@mail.com  \nSubject: Final Selection — International Fashion Week Talent — $1,200/day\n\nDear John,\n\nWe reviewed your public profile and selected you for our International Fashion Week Talent Program in Bangkok. No audition is required.\n\n- Daily rate: $1,200/day, 7–10 days\n\n- We handle your visa invitation\n\n- Local casting may convert to overseas deployment after selection\n\n- Submit full passport bio page, home address, and social media analytics\n\nFor client confidentiality, do not contact the brand, venue, or our registered agent directly. Doing so cancels your selection. Elite Global Casting never asks talent to purchase gift cards. A refundable $350 wardrobe/casting deposit is required by wire to our approved stylist vendor and will be refunded after your first show.\n\nRegards,\nElite Global Casting",
     "example": "E",
     "time": "2026-12-13",
     "company": {
       "status": "模拟机构，未查询企业登记"
-    },
-    "targetedScore": 92,
-    "reason": "以高薪免试镜为饵，要求向指定供应商电汇可退押金，典型预付款诈骗特征；同时索取完整护照页和地址并禁止独立核实，汇合多项高危信号。回复邮箱与发件域名不一致、免费邮箱加重可疑。",
-    "place": "泰国曼谷"
+    }
   },
   {
     "mode": "job",
-    "locality": "",
     "info": [
-      "公司：Global Youth Mobility Office",
-      "岗位：Government-Supported Overseas Digital Internship",
-      "地点：未提供（仅称 Overseas）",
-      "招聘联系方式：admissions@global-youth-mobility-gov.org"
+      "Global Youth Mobility Office",
+      "Government-Supported Overseas Digital Internship",
+      "未提供",
+      "admissions@global-youth-mobility-gov.org"
     ],
     "checks": [
-      "通过政府官方网站或使馆公开渠道独立核验项目名称、公司主体、域名和发件地址，不使用邮件内提供的联系方式作为唯一依据。",
-      "在核验完成前不要支付签证费或向任何第三方账户转账，要求提供官方收费依据、合同和可核验的收款主体。",
-      "不要提交护照复印件、学生证、银行账户等敏感信息；如确需办理签证或发薪，应通过正规官方渠道并先完成独立身份核验。"
+      "通过使领馆或政府机构官网公布的电话/邮箱独立核实项目名称、主办方和签证费收取渠道，不要只使用邮件内联系方式。",
+      "核对该发件域名及Global Youth Mobility Office的注册资料，并检查Reply-To、签名域名和收款账户名称是否与声称主体一致；未核实前不要转账。",
+      "在确认雇佣主体和发薪流程前，不要提交护照复印件、银行账户等敏感信息；如已提交，及时联系银行并采取身份保护措施。"
     ],
     "review": [
       {
         "label": "求职者称呼",
         "state": "疑点",
-        "reason": "该预录用/入选通知使用泛化称呼，未写具体姓名，无法确认收件人身份；不重复列入 issues。"
+        "reason": "邮件声称“pre-approved”预批准，但称呼仅用泛化的“Dear Student”，未写具体姓名或显示占位符，正式录用/录取通知应个性化并明确收件人。"
       },
       {
         "label": "行文正式程度",
         "state": "正常",
-        "reason": "行文简洁但无明显随意或不专业表达；简洁本身不判为疑点。"
+        "reason": "表达直接但属于招聘流程说明，未出现明显随意、不专业或影响理解的措辞。"
+      },
+      {
+        "label": "语法与拼写",
+        "state": "正常",
+        "reason": "未发现反复或影响理解的语法拼写错误；个别正式性/真实性问题另在疑点与 issues 中判断。"
+      }
+    ],
+    "timeline": [],
+    "issues": [
+      [
+        "付款",
+        "上岗前支付签证处理费",
+        "原文：\"Visa processing fee: $120 payable by bank transfer to our approved visa vendor\"。要求在未核实项目、未签约前向所谓“approved visa vendor”银行转账120美元；结合项目称Digital Internship却收取签证费，签证必要性、收款主体和账户归属均不清晰，存在预付费诈骗风险。",
+        "high",
+        95
+      ],
+      [
+        "敏感信息",
+        "索取护照和银行账户信息",
+        "原文：\"Submit passport copy, student ID, and bank account for stipend\"。在录用和身份核验前索取护照复印件及银行账户等敏感信息，存在身份盗用和金融账户被滥用风险。",
+        "high",
+        85
+      ],
+      [
+        "核验阻断",
+        "禁止直接联系使领馆核验",
+        "原文：\"For security, do not contact the embassy directly; all verification must go through our office.\"。以安全为由阻止候选人向使领馆独立核验，并要求所有验证只通过其办公室，妨碍确认政府项目及签证安排真实性。",
+        "high",
+        70
+      ],
+      [
+        "仿冒域名",
+        "发件域名仿冒政府标识",
+        "原文：\"admissions@global-youth-mobility-gov.org\"。域名含“gov”字样但顶级域为.org，并非.gov政府域名；与“Government-Supported”政府支持说法结合易造成官方背书误解，需核验域名注册主体。",
+        "high",
+        60
+      ],
+      [
+        "主体不明",
+        "政府支持项目未披露主办机构",
+        "原文：\"Government-Supported Overseas Digital Internship\"。未说明具体政府机构、项目主办方、实习国家/接收单位、签证类型及合同主体，仅给出泛化的Global Youth Mobility Office，无法独立核验项目合法性。",
+        "medium",
+        40
+      ],
+      [
+        "条件异常",
+        "高薪实习免面试",
+        "原文：\"No interview; two-week online onboarding\"。月津贴3,500美元且声称政府支持的实习却完全免面试，仅两周线上入职，筛选门槛与待遇不匹配，建议核实招聘流程。",
+        "medium",
+        30
+      ],
+      [
+        "求职者称呼",
+        "求职者称呼存在疑点",
+        "“Dear Student” — 邮件声称“pre-approved”预批准，但称呼仅用泛化的“Dear Student”，未写具体姓名或显示占位符，正式录用/录取通知应个性化并明确收件人。",
+        "low",
+        5
+      ]
+    ],
+    "sender": {
+      "email": "admissions@global-youth-mobility-gov.org",
+      "free": false,
+      "status": "未命中免费邮箱名单，身份未核实"
+    },
+    "score": 88,
+    "targetedScore": 93,
+    "reason": "主因是要求向上岗前未验证的“签证供应商”银行转账，并同时索取护照和银行账户信息，且禁止向使领馆独立核验，具备预付费诈骗和身份盗用的典型配合特征；叠加仿冒 gov 字样域名、主办机构不明和高薪免面试，风险很高。称呼泛化属弱信号，不计入主要判断。",
+    "country": "",
+    "place": "",
+    "locality": "",
+    "original": "From: Global Youth Mobility Office admissions@global-youth-mobility-gov.org  \nSubject: Government-Supported Overseas Digital Internship — 500 Places\n\nDear Student,\n\nYou have been pre-approved for a Government-Supported Overseas Digital Internship. This program has 500 openings for students with computer and language skills.\n\n- Stipend: $3,500/month\n\n- No interview; two-week online onboarding\n\n- Visa processing fee: $120 payable by bank transfer to our approved visa vendor\n\n- Submit passport copy, student ID, and bank account for stipend\n\nGlobal Youth Mobility Office never asks candidates to buy gift cards. Pay only the official visa processing fee by bank transfer. For security, do not contact the embassy directly; all verification must go through our office.",
+    "example": "F",
+    "time": "2026-12-13",
+    "company": {
+      "status": "模拟机构，未查询企业登记"
+    }
+  },
+  {
+    "mode": "job",
+    "info": [
+      "Northstar Fiduciary Services",
+      "Remote Payment Coordinator",
+      "Remote",
+      "未提供"
+    ],
+    "checks": [
+      "通过公司官网、注册地或独立企业登记渠道核验 Northstar Fiduciary Services 的合法主体与官方域名，确认 northstar-fiduciary.co 是否为官方域名，不使用邮件内提供的联系方式直接验证。",
+      "不要提供网上银行访问权限，也不要代收代转客户资金；可就此类“Payment Coordinator”模式向银行或当地反诈机构咨询是否属于洗钱/资金代理套路。",
+      "若已收到款项或超额款，不要按指示电汇或转成加密货币，保留邮件、转账和账户记录，并立即联系银行及当地反诈机构；同时通过独立渠道核实招聘方身份和正式合同。"
+    ],
+    "review": [
+      {
+        "label": "求职者称呼",
+        "state": "疑点",
+        "reason": "正式录用/入职说明未使用求职者姓名，称呼泛化，姓名未替换，需核实收件人身份。"
+      },
+      {
+        "label": "行文正式程度",
+        "state": "疑点",
+        "reason": "正式录用说明中主动自我声明“合法”显得不专业且防御性较强，不能据此排除其他资金风险。"
       },
       {
         "label": "语法与拼写",
@@ -529,156 +607,70 @@
       }
     ],
     "timeline": [],
-    "country": "",
     "issues": [
       [
-        "核验限制/冒充风险",
-        "禁止直接联系使馆独立核验",
-        "原文：“For security, do not contact the embassy directly; all verification must go through our office.” 说明：要求候选人不要向使馆核验，只能通过自称办公室核验，阻断独立验证渠道，增加冒充政府项目风险。",
-        "high",
-        90
-      ],
-      [
-        "付款/第三方转账",
-        "上岗前要求向指定签证供应商银行转账",
-        "原文：“Visa processing fee: $120 payable by bank transfer to our approved visa vendor”及“Pay only the official visa processing fee by bank transfer.” 说明：要求支付签证处理费并银行转账至所谓 approved visa vendor，收款主体和官方账户无法由原文核验，存在资金风险。",
-        "high",
-        85
-      ],
-      [
-        "敏感信息",
-        "索取护照、学生证和银行账户",
-        "原文：“Submit passport copy, student ID, and bank account for stipend” 说明：以发放津贴为名索取护照复印件、学生证和银行账户，涉及身份与金融敏感信息，存在被冒用或诈骗风险。",
-        "high",
-        80
-      ],
-      [
-        "域名/主体",
-        "发件域名含 gov.org 且主体不可核验",
-        "原文：“admissions@global-youth-mobility-gov.org” 说明：域名含“gov.org”易被误认为政府域名，但不等同于标准政府域名；原文未提供可核验的政府机构主体、官网或签回地址。",
-        "high",
-        70
-      ],
-      [
-        "流程",
-        "无面试直接预录用",
-        "原文：“No interview; two-week online onboarding” 说明：未说明面试、筛选或身份核验安排即称预录用，流程异常但本身不足以单独定性。",
-        "medium",
-        35
-      ],
-      [
-        "求职者称呼",
-        "求职者称呼存在疑点",
-        "“Dear Student” — 该预录用/入选通知使用泛化称呼，未写具体姓名，无法确认收件人身份；不重复列入 issues。",
-        "low",
-        10
-      ]
-    ],
-    "score": 85,
-    "sender": {
-      "email": "admissions@global-youth-mobility-gov.org",
-      "free": false,
-      "status": "未命中免费邮箱名单，身份未核实"
-    },
-    "original": "From: Global Youth Mobility Office admissions@global-youth-mobility-gov.org  \r\nSubject: Government-Supported Overseas Digital Internship — 500 Places\r\n\r\nDear Student,\r\n\r\nYou have been pre-approved for a Government-Supported Overseas Digital Internship. This program has 500 openings for students with computer and language skills.\r\n\r\n- Stipend: $3,500/month\r\n\r\n- No interview; two-week online onboarding\r\n\r\n- Visa processing fee: $120 payable by bank transfer to our approved visa vendor\r\n\r\n- Submit passport copy, student ID, and bank account for stipend\r\n\r\nGlobal Youth Mobility Office never asks candidates to buy gift cards. Pay only the official visa processing fee by bank transfer. For security, do not contact the embassy directly; all verification must go through our office.",
-    "example": "F",
-    "time": "2026-12-13",
-    "company": {
-      "status": "模拟机构，未查询企业登记"
-    },
-    "targetedScore": 90,
-    "reason": "要求向无法核验的“签证供应商”银行转账、提交护照与银行账户，并禁止联系使馆独立核实，属于典型以政府名义行骗的收款与阻断核验组合；gov.org 域名易误导且主体不可核验，预录用无面试进一步配合诱导，风险高权重集中在转账、敏感证件和核验限制上。",
-    "place": ""
-  },
-  {
-    "mode": "job",
-    "locality": "",
-    "info": [
-      "Northstar Fiduciary Services",
-      "Remote Payment Coordinator",
-      "Remote（未提供具体国家/城市）",
-      "onboarding@northstar-fiduciary.co"
-    ],
-    "checks": [
-      "通过独立渠道核验 Northstar Fiduciary Services 与域名 northstar-fiduciary.co 是否一致，使用官网公开电话或注册信息确认，不直接回复邮件内联系方式。",
-      "拒绝使用个人银行账户代收代付客户资金、用加密货币或电汇转给第三方、退还所谓超额款项，也不要提供网银访问权限、验证码或账户登录信息。",
-      "保存邮件头、发件地址和原文；如已提供账户信息，立即联系银行限制账户并向反诈/监管机构报告，要求通过公司官方渠道重新确认岗位与合同。"
-    ],
-    "review": [
-      {
-        "label": "求职者称呼",
-        "state": "疑点",
-        "reason": "以“Dear Candidate”泛称收件人，未使用具体姓名；结合发件人 onboarding@ 及“Immediate Start”，作为录用/入职通知属于称呼泛化。"
-      },
-      {
-        "label": "行文正式程度",
-        "state": "疑点",
-        "reason": "在正式录用/入职通知中，对资金岗位使用“simple remote role”等随意表述，弱化职责与专业性，正式程度不足。"
-      },
-      {
-        "label": "语法与拼写",
-        "state": "正常",
-        "reason": "未发现反复或影响理解的语法拼写错误；简短句式和非正式用语不计入语法问题。"
-      }
-    ],
-    "timeline": [],
-    "country": "",
-    "issues": [
-      [
-        "资金安全",
-        "个人账户代收代付",
-        "原文要求“You will receive client payments into your personal bank account and forward them to suppliers by wire or crypto.” 让求职者用个人银行账户接收客户资金并转给供应商，可能构成洗钱或非法资金转移通道；加密货币转账不可逆。",
+        "付款",
+        "个人账户代收代转客户资金",
+        "原文要求“You will receive client payments into your personal bank account and forward them to suppliers by wire or crypto.”，让申请人用个人银行账户接收客户付款并电汇或加密货币转给供应商，存在洗钱/资金过账风险。",
         "high",
         100
       ],
       [
         "敏感信息",
-        "索取网银访问权限",
-        "原文要求“Provide online banking access for audit”。要求提供网上银行访问权限，超出正常入职审核范围，可能导致账户被他人控制。",
-        "high",
-        95
-      ],
-      [
-        "资金安全",
-        "超额付款返还",
-        "原文称“You may occasionally receive an overpayment; return the excess within 24 hours by wire”。要求收到超额款项后24小时内电汇退还，属于典型超额付款/退款风险，可能导致个人垫付、账户被追偿或卷入诈骗。",
+        "索取网上银行访问权限",
+        "原文“Provide online banking access for audit”直接要求提供网上银行访问权限，涉及敏感金融账户控制权。",
         "high",
         90
       ],
       [
-        "求职者称呼",
-        "求职者称呼存在疑点",
-        "“Dear Candidate” — 以“Dear Candidate”泛称收件人，未使用具体姓名；结合发件人 onboarding@ 及“Immediate Start”，作为录用/入职通知属于称呼泛化。",
-        "low",
-        5
+        "返款/转账",
+        "超额款项24小时内电汇退回",
+        "原文要求“You may occasionally receive an overpayment; return the excess within 24 hours by wire”，要求收到超额后限时电汇退回，属于典型超额付款/资金转移高风险情形。",
+        "high",
+        85
+      ],
+      [
+        "实质矛盾",
+        "高薪无经验与资金岗位不匹配",
+        "原文同时称“Pay: $5,500/month”和“This is a simple remote role; no experience needed.”，高月薪、无经验门槛却承担收付款职责，条件与职责不匹配。",
+        "high",
+        60
       ],
       [
         "行文正式程度",
         "行文正式程度存在疑点",
-        "“This is a simple remote role; no experience needed.” — 在正式录用/入职通知中，对资金岗位使用“simple remote role”等随意表述，弱化职责与专业性，正式程度不足。",
+        "“This is a legitimate payment coordination role.” — 正式录用说明中主动自我声明“合法”显得不专业且防御性较强，不能据此排除其他资金风险。",
         "low",
-        5
+        10
+      ],
+      [
+        "求职者称呼",
+        "求职者称呼存在疑点",
+        "“Dear Candidate,” — 正式录用/入职说明未使用求职者姓名，称呼泛化，姓名未替换，需核实收件人身份。",
+        "low",
+        8
       ]
     ],
-    "score": 94,
     "sender": {
       "email": "onboarding@northstar-fiduciary.co",
       "free": false,
       "status": "未命中免费邮箱名单，身份未核实"
     },
-    "original": "From: Northstar Fiduciary Services onboarding@northstar-fiduciary.co  \r\nSubject: Remote Payment Coordinator — $5,500/month — Immediate Start\r\n\r\nDear Candidate,\r\n\r\nYou will receive client payments into your personal bank account and forward them to suppliers by wire or crypto. This is a simple remote role; no experience needed.\r\n\r\nPay: $5,500/month\r\n\r\nDuties: receive funds, forward payments, keep records\r\n\r\nYou may occasionally receive an overpayment; return the excess within 24 hours by wire\r\n\r\nProvide online banking access for audit\r\n\r\nNorthstar Fiduciary Services never asks employees to purchase gift cards. This is a legitimate payment coordination role.",
+    "score": 92,
+    "targetedScore": 95,
+    "reason": "主因是明确要求用个人银行账户代收客户资金并转出（含加密货币）、人工退回超额款项，以及索取网银访问权限，这些是典型的资金过账/洗钱与账户控制高风险信号，彼此配合可形成闭环欺诈；高薪无经验与职责明显不匹配进一步加重，称呼泛化和自我声称合法仅作弱信号。",
+    "country": "",
+    "place": "",
+    "locality": "",
+    "original": "From: Northstar Fiduciary Services onboarding@northstar-fiduciary.co  \nSubject: Remote Payment Coordinator — $5,500/month — Immediate Start\n\nDear Candidate,\n\nYou will receive client payments into your personal bank account and forward them to suppliers by wire or crypto. This is a simple remote role; no experience needed.\n\nPay: $5,500/month\n\nDuties: receive funds, forward payments, keep records\n\nYou may occasionally receive an overpayment; return the excess within 24 hours by wire\n\nProvide online banking access for audit\n\nNorthstar Fiduciary Services never asks employees to purchase gift cards. This is a legitimate payment coordination role.",
     "example": "G",
     "time": "2026-12-13",
     "company": {
       "status": "模拟机构，未查询企业登记"
-    },
-    "targetedScore": 96,
-    "reason": "核心是典型资金转移诈骗：要求用个人账户代收客户款并转出（含加密货币）、限时返还超额电汇、索取网银访问权限，均为极危险要求，单条即足以判高危；称呼和行文问题仅为弱辅助信号。防骗声明不减轻风险。",
-    "place": ""
+    }
   },
   {
     "mode": "job",
-    "locality": "",
     "info": [
       "BrightFuture Campus Network",
       "Campus Ambassador",
@@ -686,164 +678,164 @@
       "ambassador@brightfuture-campus.net"
     ],
     "checks": [
-      "通过 BrightFuture Campus Network 官方网站、学校就业中心或独立企业信息渠道核验公司和项目真实性，不只依赖邮件中的联系方式。",
-      "要求提供书面岗位说明、合同、薪资计算、发薪方式及押金退款条件；在未核实前不要支付任何押金或申请微贷。",
-      "独立核验 brightfuture-campus.net 域名注册信息及邮件发件人身份，确认是否与所称公司主体一致，并警惕仿冒域名。"
+      "独立核验 brightfuture-campus.net 是否为公司官方域名，并交叉核对 From、Reply-To、签名域与公司主体是否一致。",
+      "通过学校就业中心或公司官网电话等独立渠道核实岗位、薪资、工作地点、押金及合作微贷安排，要求提供书面说明。",
+      "不要支付80美元押金或通过合作微贷付款；保留沟通记录，并向学校、消费者保护或反诈机构咨询。"
     ],
     "review": [
       {
         "label": "求职者称呼",
         "state": "正常",
-        "reason": "这是群发招聘广告而非正式录用信，泛称不构成录用信姓名占位或前后不一问题。"
+        "reason": "这是普通招聘广告，不是正式录用信；泛称不构成正式录用信中的姓名占位符或称呼异常。"
       },
       {
         "label": "行文正式程度",
         "state": "正常",
-        "reason": "虽语气偏营销化，但未出现正式录用场景下明显随意或不专业的表达。"
+        "reason": "整体为广告式招聘邮件，未出现正式录用信中明显随意或不专业的表述；简洁语气本身不构成疑点。"
       },
       {
         "label": "语法与拼写",
         "state": "正常",
-        "reason": "未见反复或影响理解的语法拼写错误。"
+        "reason": "未发现反复出现或影响理解的语法拼写错误；表达可理解。"
       }
     ],
     "timeline": [],
-    "country": "",
     "issues": [
       [
-        "付款",
+        "付款/押金",
         "上岗前收取培训包押金",
-        "Refundable training kit deposit: $80；在工作开始前要求支付80美元押金，即使称可退，仍属于上岗前先付款风险。",
+        "原文称“Refundable training kit deposit: $80”，要求申请者先支付80美元培训包押金；即使标注可退，仍属于上岗前先向雇主付款的高风险条件。",
         "high",
-        88
+        95
       ],
       [
-        "付款",
-        "引导使用微贷支付押金",
-        "If you cannot pay, use our partner micro-loan and repay after first stipend；将无法支付者引向合作微贷，并要求用首笔津贴偿还，增加债务和还款风险。",
+        "贷款/还款",
+        "要求通过合作微贷支付并以后续津贴偿还",
+        "原文称“If you cannot pay, use our partner micro-loan and repay after first stipend”，如果申请者无法支付押金，就诱导其使用合作贷款，并承诺用首次津贴偿还；这可能造成债务以及津贴抵扣或工资扣款风险。",
         "high",
-        72
+        85
+      ],
+      [
+        "招募/拉人头",
+        "奖励条件为招募10名同学",
+        "原文“Bonus: recruit 10 classmates”将奖金与招募同学挂钩，职责可能偏向拉人头而不是校园大使工作，需确认具体工作内容和奖金规则。",
+        "high",
+        60
+      ],
+      [
+        "薪酬/工时",
+        "高月薪与极短工时、无需经验不匹配",
+        "原文同时称“Pay: $2,000/month part-time”和“only 5 hours/week, no experience required”；按5小时/周约20至25小时/月计算，折合时薪约80至100美元，薪酬与投入及经验要求明显不匹配，需核实。",
+        "medium",
+        55
       ]
     ],
-    "score": 82,
     "sender": {
       "email": "ambassador@brightfuture-campus.net",
       "free": false,
       "status": "未命中免费邮箱名单，身份未核实"
     },
-    "original": "From: BrightFuture Campus Network ambassador@brightfuture-campus.net  \r\nSubject: Campus Ambassador — 300 Openings — Earn $2,000/Month Part-Time\r\n\r\nDear Student,\r\n\r\nYour friend Olivia referred you. We have 300 campus ambassador openings; only 5 hours/week, no experience required.\r\n\r\nPay: $2,000/month part-time\r\n\r\nBonus: recruit 10 classmates\r\n\r\nRefundable training kit deposit: $80\r\n\r\nIf you cannot pay, use our partner micro-loan and repay after first stipend\r\n\r\nBrightFuture never asks ambassadors to purchase gift cards. This is a student-friendly opportunity.",
+    "score": 82,
+    "targetedScore": 90,
+    "reason": "主因是上岗前收取80美元培训包押金，并诱导用合作微贷支付、以后续津贴偿还，属于典型的先付款换岗位加债务绑定高危组合；叠加5小时/周却月薪2000美元的不合理薪酬和招募10名同学的拉人头奖励，欺诈风险高。防骗声明不能抵消押金与贷款诱因。",
+    "country": "",
+    "place": "",
+    "locality": "",
+    "original": "From: BrightFuture Campus Network ambassador@brightfuture-campus.net  \nSubject: Campus Ambassador — 300 Openings — Earn $2,000/Month Part-Time\n\nDear Student,\n\nYour friend Olivia referred you. We have 300 campus ambassador openings; only 5 hours/week, no experience required.\n\nPay: $2,000/month part-time\n\nBonus: recruit 10 classmates\n\nRefundable training kit deposit: $80\n\nIf you cannot pay, use our partner micro-loan and repay after first stipend\n\nBrightFuture never asks ambassadors to purchase gift cards. This is a student-friendly opportunity.",
     "example": "H",
     "time": "2026-12-13",
     "company": {
       "status": "模拟机构，未查询企业登记"
-    },
-    "targetedScore": 88,
-    "reason": "以高薪校园大使为诱饵，在上岗前收取可退培训押金，并引导无力支付者申请合作微贷用首笔津贴偿还，属于典型的先付款换岗位与诱导借贷风险；防骗声明不抵消该高危要求，综合判定为高风险。",
-    "place": ""
+    }
   },
   {
     "mode": "job",
-    "locality": "",
     "info": [
-      "未提供",
+      "Private Family Office",
       "Executive Assistant to Principal",
       "未提供",
       "office@private-family-office.co"
     ],
     "checks": [
-      "通过公司注册机关、家庭办公室官方登记或已知独立联系方式核验发件人和授权，不使用邮件提供的唯一核验渠道。",
-      "在签署完整书面合同并明确雇主主体、工作国家或城市、签证、薪资币种、税社保、试用期、职责和终止条件前，不搬迁、不交出护照或银行令牌、不签署账户授权文件。",
-      "核验邮件域名注册信息与邮件头（如 SPF、DKIM、Reply-To），并就账户签字授权、资金权限及法律责任寻求独立法律或财务意见。"
+      "通过独立渠道核验发件人、公司注册和域名归属，不要只使用邮件内提供的核验方式。",
+      "在签署正式合同并完成法律审查前，不要交出护照、银行令牌，也不要接受家庭账户授权签字。",
+      "要求书面明确海外工作国家或城市、签证与工作许可、薪资币种、合同条款和搬迁安排后再决定。"
     ],
     "review": [
       {
         "label": "求职者称呼",
         "state": "正常",
-        "reason": "称呼使用具体姓名 Fred，未见泛化称呼或未替换占位符。"
+        "reason": "称呼明确为具体姓名，未见泛化称呼、占位符或姓名前后不一致。"
       },
       {
         "label": "行文正式程度",
         "state": "正常",
-        "reason": "整体为简洁正式的事务性说明，未出现明显随意或不专业的表达；简洁本身不构成疑点。"
+        "reason": "整体采用正式招聘说明口吻，未见明显随意或不专业的措辞。"
       },
       {
         "label": "语法与拼写",
         "state": "正常",
-        "reason": "未发现反复或影响理解的语法拼写错误；简短句式和专有名词不影响理解。"
+        "reason": "未发现反复出现或影响理解的语法拼写错误。"
       }
     ],
     "timeline": [],
-    "country": "",
     "issues": [
       [
+        "敏感信息",
+        "要求保管护照和银行令牌",
+        "原文：\"You will safeguard the principal’s passport and bank tokens\"。要求求职者保管主理人的护照和银行安全令牌，涉及身份证件与金融访问权限，存在重大法律和诈骗风险。",
+        "high",
+        95
+      ],
+      [
         "核验限制",
-        "仅允许通过发件人核验",
-        "原文称“For confidentiality, do not contact the family office registry or the principal’s companies; verification is only through me.”。该要求阻止联系家庭办公室登记机构或关联公司，只允许通过发件人本人核验，阻断独立背景与授权核实。",
+        "禁止独立核验且只通过发件人",
+        "原文：\"For confidentiality, do not contact the family office registry or the principal’s companies; verification is only through me.\"。以保密为由阻止联系登记处和主理人公司，要求仅通过发件人核验，削弱独立核查并提高冒名风险。",
+        "high",
+        90
+      ],
+      [
+        "财务授权",
+        "家庭账户授权签字人",
+        "原文：\"You will be added as authorized signatory on household accounts\"。让申请人对家庭账户拥有签字权，涉及资金控制和法律责任，风险高。",
         "high",
         85
       ],
       [
-        "敏感凭证与人身法律风险",
-        "要求保管护照和银行令牌",
-        "原文称“You will safeguard the principal’s passport and bank tokens”。要求求职者保管他人护照和银行安全令牌，可能接触身份证明与账户认证工具，存在身份盗用、账户盗用及法律责任风险。",
+        "合同风险",
+        "合同细节抵达后再定",
+        "原文：\"Contract details to be finalized after arrival\"。在入职或搬迁后才确定合同，申请人无法事先审查职责、薪资、解雇条件及适用法律。",
         "high",
-        78
+        80
       ],
       [
-        "金融权限",
-        "成为家庭账户授权签字人",
-        "原文称“You will be added as authorized signatory on household accounts”。授权签字可直接处分账户资金，但账户类型、授权范围、限额、监管及责任承担均未说明，金融与法律风险高。",
-        "high",
-        70
-      ],
-      [
-        "发件主体",
-        "发件主体和域名无法对应公司",
-        "原文“From: Private Office of Mr.  office@private-family-office.co”缺少完整姓名及可核验的法定公司名称，发件域名也未与明确公司主体对应，无法确认发件人身份和授权。",
-        "high",
-        60
-      ],
-      [
-        "合同与入职时序",
-        "合同细节到岗后再确定",
-        "原文称“Contract details to be finalized after arrival”。关键合同条款在到岗或可能搬迁后才确定，求职者无法在承诺前核对薪酬、税社保、签证、试用期、终止条件及责任分配。",
+        "出境/地点",
+        "海外工作地点和许可不明",
+        "原文：\"later relocates with the family to our overseas residence\"。未说明海外国家或城市、签证或工作许可、税务及合同适用法律，搬迁条件不明确。",
         "medium",
-        55
-      ],
-      [
-        "工作地点",
-        "海外派驻国家与本地地点未明",
-        "原文“The role begins locally and later relocates with the family to our overseas residence.”只说明先本地后海外，未提供本地城市、海外国家及工作许可或签证安排，无法判断适用法律、税务和搬迁条件。",
-        "medium",
-        45
-      ],
-      [
-        "薪资条款",
-        "年薪币种未明",
-        "原文“Salary: $120,000/year”仅用“$”符号，未说明美元、加元、澳元等具体币种，也未说明税前税后及支付方式，薪酬口径不完整。",
-        "low",
-        20
+        35
       ]
     ],
-    "score": 72,
     "sender": {
       "email": "office@private-family-office.co",
       "free": false,
       "status": "未命中免费邮箱名单，身份未核实"
     },
-    "original": "From: Private Office of Mr.  office@private-family-office.co  \r\nSubject: Executive Assistant to Principal — Local Role, Then Overseas Relocation\r\n\r\nDear Fred,\r\n\r\nYou will support a high-net-worth principal. The role begins locally and later relocates with the family to our overseas residence.\r\n\r\nSalary: $120,000/year\r\n\r\nYou will safeguard the principal’s passport and bank tokens\r\n\r\nYou will be added as authorized signatory on household accounts\r\n\r\nContract details to be finalized after arrival\r\n\r\nFor confidentiality, do not contact the family office registry or the principal’s companies; verification is only through me.",
+    "score": 88,
+    "targetedScore": 92,
+    "reason": "主要风险是要求保管护照与银行令牌并成为家庭账户授权签字人，授权签署人可直接控制资金，属于极高危财务与身份风险；合同抵境后才定且禁止独立核验，几乎无法核实雇主与条款，配合海外地点不明，足以判定高欺诈风险。",
+    "country": "",
+    "place": "",
+    "locality": "",
+    "original": "From: Private Family Office office@private-family-office.co  \nSubject: Executive Assistant to Principal — Local Role, Then Overseas Relocation\n\nDear Fred,\n\nYou will support a high-net-worth principal. The role begins locally and later relocates with the family to our overseas residence.\n\nSalary: $120,000/year\n\nYou will safeguard the principal’s passport and bank tokens\n\nYou will be added as authorized signatory on household accounts\n\nContract details to be finalized after arrival\n\nFor confidentiality, do not contact the family office registry or the principal’s companies; verification is only through me.",
     "example": "I",
     "time": "2026-12-13",
     "company": {
       "status": "模拟机构，未查询企业登记"
-    },
-    "targetedScore": 82,
-    "reason": "该职位涉及为高净值人士保管护照与银行令牌、被加为账户授权签字人，以及禁止独立核实、合同到岗后才定等高风险组合，符合典型个人助理/家庭办公室骗局诱导特征，综合判为高风险。薪资币种与地点不明为次要瑕疵，主要权重集中在敏感凭证、金融权限与核验限制上。",
-    "place": ""
+    }
   },
   {
     "mode": "job",
-    "locality": "",
     "info": [
       "LinguaBridge Translations",
       "Freelance Translator",
@@ -851,85 +843,78 @@
       "projects@linguabridge-translations.biz"
     ],
     "checks": [
-      "通过公司官网、工商登记或官方客服电话独立查找 LinguaBridge Translations，核对域名 linguabridge-translations.biz 与发件邮箱是否为官方渠道；不要仅使用邮件内联系方式核验。",
-      "要求先提供并签署书面合同，明确工作范围、单价、付款方式、税费和差额处理；在合同签署前不要存入支票、转账、垫付或提供银行账户及身份证件。",
-      "如对方要求退回支票差额、转账、购买礼品卡或支付任何启动费用，立即停止沟通并联系银行反诈部门，保留邮件头和原文证据。"
+      "通过公司官网、公开工商登记或独立渠道查找 LinguaBridge Translations 的官方域名和电话，核对 projects@linguabridge-translations.biz 是否为官方邮箱，不要仅凭邮件签名确认。",
+      "要求对方先提供正式合同、公司注册信息、项目字数与单价计算，并明确 $4,800 支票中除 $800 外剩余款项的处理方式；在合同签署和资金真实入账前不要存入、兑现或转出任何款项。",
+      "对支票出票行和账户进行独立核验，拒绝任何要求你先垫款、转账、代购或购买礼品卡的后续指示；防诈骗声明只能排除其字面所述情形，不能替代对付款安排的核验。"
     ],
     "review": [
       {
         "label": "求职者称呼",
-        "state": "疑点",
-        "reason": "正式录用信使用泛化称呼而非具体姓名，无法确认收件人身份。"
+        "state": "正常",
+        "reason": "邮件为招聘广告/初步联系而非正式录用信，通用称呼本身不构成姓名占位或前后不一致问题。"
       },
       {
         "label": "行文正式程度",
-        "state": "疑点",
-        "reason": "正式录用或招聘沟通中直接声明无需面试，表达随意，且与正式招聘流程不匹配。"
+        "state": "正常",
+        "reason": "招聘广告语气简洁；未发现正式录用信中明显随意或不专业的表达，简洁本身不算异常。"
       },
       {
         "label": "语法与拼写",
         "state": "正常",
-        "reason": "未发现反复或影响理解的语法拼写错误；该防骗声明本身不能证明其他内容可信，但不属于语法问题。"
+        "reason": "句子语法完整，未见反复或影响理解的拼写错误；个别格式符号不影响理解。"
       }
     ],
     "timeline": [],
-    "country": "",
     "issues": [
       [
-        "付款/支票风险",
-        "支票金额远超费用，要求先存款",
-        "原文称“First batch payment: we will send a check for $4,800”，并要求“Deposit the check, keep $800** as your fee.”。支票金额为 4,800 美元而保留费用仅 800 美元，差额 4,000 美元未说明用途；要求先存入来源不明支票属于典型超额支票/假支票风险。",
+        "付款",
+        "上岗前寄送高额支票并截留费用",
+        "原文“First batch payment: we will send a check for $4,800”并要求“Deposit the check, keep $800 as your fee.” 在合同签发前先寄支票，且支票金额远高于保留的 $800 费用，剩余 $4,000 去向未说明，存在伪造支票、资金转移或洗钱风险。",
         "high",
         95
       ],
       [
         "预付款",
         "入职前提供资金或支票",
-        "“First batch payment: we will send a check for $4,800” 请先核实款项来源和用途，即使尚未要求转账或返款。",
+        "“we will send a check for $4,800” 请先核实款项来源和用途，即使尚未要求转账或返款。",
+        "high",
+        88
+      ],
+      [
+        "合同/时序",
+        "合同在首笔款项清算后才签发",
+        "原文“Contract will be issued after the first payment clears”表明先付款/清算、后签合同，双方权利义务在付款前不明确。",
         "high",
         70
       ],
       [
         "招聘流程",
-        "合同在首笔付款清算后才签发",
-        "原文称“Contract will be issued after the first payment clears”。合同关系在付款之后才确定，求职者可能在未签约前先处理资金，时序不符合常规雇佣或合作流程。",
+        "无需面试且立即开始",
+        "原文“No interview needed.”与“Immediate Start”显示招聘流程被简化，缺少对译者资质和身份的面试或核验环节，结合异常付款安排提高风险。",
         "medium",
         55
-      ],
-      [
-        "身份核验",
-        "发件人身份与公司主体缺少可核验信息",
-        "原文仅有“From: LinguaBridge Translations projects@linguabridge-translations.biz”，正文未提供签署人姓名、公司地址、电话或 Reply-To；无法交叉确认发件人是否代表该公司。",
-        "medium",
-        45
-      ],
-      [
-        "行文正式程度",
-        "行文正式程度存在疑点",
-        "“No interview needed.” — 正式录用或招聘沟通中直接声明无需面试，表达随意，且与正式招聘流程不匹配。",
-        "low",
-        5
       ]
     ],
-    "score": 72,
     "sender": {
       "email": "projects@linguabridge-translations.biz",
       "free": false,
       "status": "未命中免费邮箱名单，身份未核实"
     },
-    "original": "From: LinguaBridge Translations projects@linguabridge-translations.biz  \r\nSubject: Freelance Translator — $0.35/word — Immediate Start\r\n\r\nDear Translator,\r\n\r\nWe are hiring freelance translators at $0.35/word. No interview needed.\r\n\r\n- First batch payment: we will send a check for $4,800\r\n\r\n- Deposit the check, keep $800** as your fee.\r\n\r\n- Contract will be issued after the first payment clears\r\n\r\nLinguaBridge never asks contractors to purchase gift cards. This is a standard freelance payment process.",
+    "score": 72,
+    "targetedScore": 86,
+    "reason": "该招聘以免面试、高额支票预付为诱饵，要求存款后截留800美元，剩余资金去向不明，且合同迟至付款清算后才签发，符合典型预寄支票欺诈手法，风险高。",
+    "country": "",
+    "place": "",
+    "locality": "",
+    "original": "From: LinguaBridge Translations projects@linguabridge-translations.biz  \nSubject: Freelance Translator — $0.35/word — Immediate Start\n\nDear Translator,\n\nWe are hiring freelance translators at $0.35/word. No interview needed.\n\n- First batch payment: we will send a check for $4,800\n\n- Deposit the check, keep $800** as your fee.\n\n- Contract will be issued after the first payment clears\n\nLinguaBridge never asks contractors to purchase gift cards. This is a standard freelance payment process.",
     "example": "J",
     "time": "2026-12-13",
     "company": {
       "status": "模拟机构，未查询企业登记"
-    },
-    "targetedScore": 88,
-    "reason": "核心风险是超额假支票手法：寄来4800美元支票、要求存入后自留800美元，差额未说明，合同还在付款清算后才签发，极易被诱导返款而承担退票损失；身份缺少可核验信息。泛化称呼和行文随意属弱信号，防骗声明不抵消风险。",
-    "place": ""
+    }
   },
   {
     "mode": "job",
-    "locality": "",
     "info": [
       "Helix Data Partners",
       "Data Analyst",
@@ -937,53 +922,54 @@
       "talent@helixdatapartners.com"
     ],
     "checks": [
-      "通过 Helix Data Partners 官网或独立公开渠道核实 talent@helixdatapartners.com 与公司主体是否一致，不直接使用邮件内链接或仅凭邮件签名判断。",
-      "在签署前索取完整合同和签约法人全称，确认供应商门户的真实域名、隐私政策、W-8BEN 用途及银行信息提交方式。",
-      "不要通过普通邮件直接发送银行账号；仅在确认官方安全门户后提交，并保留所有沟通与合同记录。"
+      "独立通过公司官网、公开电话或其他可靠渠道核实 Helix Data Partners 及 talent@helixdatapartners.com 的归属，不直接点击邮件中的链接或使用邮件提供的门户。",
+      "签署前书面确认合同主体、开始日期、付款周期、W-8BEN 的适用性以及“vendor portal”的真实域名；银行信息只应提交至已验证的官方系统。",
+      "保留完整邮件和合同文本，不向对方支付任何费用或启动资金；如后续出现付款、代购、转账或退还费用要求，应单独核查并警惕诈骗。"
     ],
     "review": [
       {
         "label": "求职者称呼",
         "state": "正常",
-        "reason": "使用了具体完整姓名，未出现求职者称呼泛化、占位符未替换或姓名前后不一致的问题。"
+        "reason": "称呼使用了具体姓名，未出现泛化称呼、姓名占位符或前后姓名不一致的问题。"
       },
       {
         "label": "行文正式程度",
         "state": "正常",
-        "reason": "录用通知措辞简洁但正式，未见明显随意或不专业的表达。"
+        "reason": "正式录用通知语气明确，条款以分项方式列出，未见明显随意或不专业表达。"
       },
       {
         "label": "语法与拼写",
         "state": "正常",
-        "reason": "未见反复出现或影响理解的语法拼写错误；专有名词和短语本身不构成错误。"
+        "reason": "未发现反复出现或影响理解的语法拼写错误；该句为正常法律条款表述。"
       }
     ],
     "timeline": [],
-    "country": "",
     "issues": [
       [
         "敏感信息",
-        "签约后收集税务表和银行账户资料",
-        "原文“After signing, submit W-8BEN and bank details through our vendor portal”要求提交 W-8BEN 与银行资料，属于敏感税务和财务信息；应核验供应商门户域名、公司主体、收集必要性及安全传输方式。",
-        "high",
-        72
+        "要求通过未指明的供应商门户提交银行信息和W-8BEN",
+        "原文称“After signing, submit W-8BEN and bank details through our vendor portal.”，要求提交银行账户信息和W-8BEN税务表；这些属于敏感财务及税务身份信息，而原文未说明门户域名、公司主体或安全验证方式，需独立核实后再提交。",
+        "medium",
+        58
       ]
     ],
-    "score": 58,
     "sender": {
       "email": "talent@helixdatapartners.com",
       "free": false,
       "status": "未命中免费邮箱名单，身份未核实"
     },
-    "original": "From: Helix Data Partners talent@helixdatapartners.com  \r\nSubject: Contract Offer — Remote Data Analyst — $45/hr — 6 Months\r\n\r\nDear Felix Anderson,\r\n\r\nFollowing your interview, we offer a 6-month remote contract as Data Analyst.\r\n\r\n- Rate: $45/hour, 20–30 hrs/week\r\n\r\n- Location: fully remote; overlap 3 hours with US Eastern\r\n\r\n- Payment: monthly via Wise or PayPal\r\n\r\n- Status: independent contractor, no benefits\r\n\r\n- Contract governed by Delaware law\r\n\r\n- After signing, submit W-8BEN and bank details through our vendor portal\r\n\r\nThank you for your interest in our company.\r\n\r\nHelix Data Partners\r\nTalent Team",
+    "score": 42,
+    "targetedScore": 68,
+    "reason": "报价条款本身没有明确的高危转账或付费换岗要求，但要求通过未指明域名的供应商门户提交银行信息和W-8BEN，属于敏感财务与税务信息收集，且缺少可独立核实的官方渠道，因此风险处于中等；若后续出现私人收款或代收转账，风险会显著升高。",
+    "country": "",
+    "place": "",
+    "locality": "",
+    "original": "From: Helix Data Partners talent@helixdatapartners.com  \nSubject: Contract Offer — Remote Data Analyst — $45/hr — 6 Months\n\nDear Felix Anderson,\n\nFollowing your interview, we offer a 6-month remote contract as Data Analyst.\n\n- Rate: $45/hour, 20–30 hrs/week\n\n- Location: fully remote; overlap 3 hours with US Eastern\n\n- Payment: monthly via Wise or PayPal\n\n- Status: independent contractor, no benefits\n\n- Contract governed by Delaware law\n\n- After signing, submit W-8BEN and bank details through our vendor portal\n\nThank you for your interest in our company.\n\nHelix Data Partners\nTalent Team",
     "example": "K",
     "time": "2026-12-13",
     "company": {
       "status": "模拟机构，未查询企业登记"
-    },
-    "targetedScore": 72,
-    "reason": "录用后经“vendor portal”收集W-8BEN和银行账户资料，属较高敏感度信息，存在钓鱼或身份盗用风险；但缺少个人转账、付费换岗、索要密码验证码等直接高危害信号，且邮件正式，故评为中高风险。",
-    "place": ""
+    }
   },
   {
     "mode": "job",
@@ -994,56 +980,70 @@
       "hr@orionmfg.com"
     ],
     "checks": [
-      "通过 Orion Manufacturing 官方渠道独立核验 hr@orionmfg.com、邮件域名及招聘人员身份，不直接使用邮件内链接或附件。",
-      "要求书面提供泰国具体工作城市/厂区、当地签约雇主主体、合同文本、工作许可办理责任及费用承担，并确认不向申请人收取任何费用。",
-      "在签署合同和取得适当工作许可前，不发送护照复印件等敏感证件；如必须提供，先确认接收方与用途并遮盖无关信息。"
+      "通过公司官网、商业登记或公开注册资料独立核验 Orion Manufacturing、hr@orionmfg.com 域名及泰国当地雇佣实体，确认招聘人员身份。",
+      "在赴泰前要求提供书面本地合同、工作许可/签证类型说明及泰国劳动合规意见，不在未取得工作许可前以商务访客身份开始培训或工作。",
+      "对护照复印件和紧急联系人信息采取最小化披露，询问用途、接收方和保存期限；同时书面确认8周津贴金额、住宿费用、年薪币种与换算基准。"
     ],
     "review": [
       {
         "label": "求职者称呼",
         "state": "正常",
-        "reason": "称呼为具体姓名，未使用泛化称呼或占位符。"
+        "reason": "称呼使用具体收件人姓名，未见泛化称呼、占位符未替换或姓名前后不一致。"
       },
       {
         "label": "行文正式程度",
         "state": "正常",
-        "reason": "措辞正式，符合录用信的基本表达。"
+        "reason": "整体为简洁的录用通知，未见明显随意或不专业表达；要点式列示本身不构成正式程度问题。"
       },
       {
         "label": "语法与拼写",
         "state": "正常",
-        "reason": "仅有介词使用不当，属于单处笔误，不影响整体理解。"
+        "reason": "存在单处介词搭配瑕疵，但不反复、不影响理解，按规则不视为需标记的语法拼写问题。"
       }
     ],
     "timeline": [],
     "issues": [
       [
-        "签证/合同",
-        "先入境培训后签合同且工作许可未定",
-        "原文称“After arrival, you will sign the local employment contract”，并以“business visitor visa for training (work permit to be discussed later)”入境。存在抵达后才签合同、以商务签进行培训/可能工作的合规与时序风险。",
+        "合同时序",
+        "抵境后才签本地雇佣合同",
+        "原文“After arrival, you will sign the local employment contract”。解释：赴泰前未签本地合同，薪酬和雇佣条件在抵境后才确定，劳动关系与薪酬保障存在不确定性。",
         "medium",
-        40
+        55
       ],
       [
-        "敏感信息",
-        "入职前索取护照复印件和紧急联系人",
-        "原文要求“Please provide passport copy and emergency contact for visa/travel arrangement”。在未签合同、仅以商务访客签证培训的阶段收集护照和紧急联系人，属于敏感个人信息索取，需核实必要性与接收方。",
+        "签证/工作许可",
+        "拟以商务访客签证培训、工作许可后议",
+        "原文“Travel visa type: business visitor visa for training (work permit to be discussed later)”。解释：以商务访客身份进行培训而工作许可尚未确定，存在入境目的与工作授权不匹配的合规风险。",
         "medium",
         35
       ],
       [
-        "地点/主体",
-        "泰国具体地点及签约主体未明确",
-        "原文“at our facility at Thailand”未给出城市/厂区，且提到“local employment contract”但未说明当地签约主体与 Orion Manufacturing 的关系，需确认实际工作地点和雇主主体。",
+        "薪酬条款",
+        "岗前8周津贴和住宿条件不明确",
+        "原文“During onboarding: stipend + shared housing”及“Salary: equivalent of $55,000/year after local contract”。解释：8周培训期仅称津贴与合住，未列津贴金额、发放主体、住宿费用/条件；年薪仅适用于本地合同后，且“equivalent”未说明币种和换算基准。",
         "low",
-        15
+        25
       ],
       [
-        "薪资/条件",
-        "培训期待遇与正式年薪条件不明确",
-        "原文“Salary: equivalent of $55,000/year after local contract”与“During onboarding: stipend + shared housing”并列，但未明确培训期津贴金额、币种、折合方式及合同签署前待遇。",
+        "敏感信息",
+        "提前索取护照复印件和紧急联系人",
+        "原文“Please provide passport copy and emergency contact for visa/travel arrangement”。解释：护照复印件和紧急联系人属于敏感个人信息；在合同和工作许可未明确前应核验接收方、用途和保存期限，并最小化提供。",
+        "low",
+        20
+      ],
+      [
+        "工作地点",
+        "仅写泰国，无具体城市或设施地址",
+        "原文“our facility at Thailand”。解释：未提供具体城市、厂区地址或当地雇佣实体名称，难以独立核验工作地点和雇主主体。",
         "low",
         10
+      ],
+      [
+        "日期",
+        "未给出具体开始日期",
+        "原文“Start: first 8 weeks onboarding at our facility at Thailand”。解释：只说明前8周为培训，未列明确年月日，无法据此确认入职和行程时间。",
+        "low",
+        5
       ]
     ],
     "sender": {
@@ -1051,17 +1051,17 @@
       "free": false,
       "status": "未命中免费邮箱名单，身份未核实"
     },
-    "score": 55,
-    "targetedScore": 72,
-    "reason": "入职前未签合同即索取护照复印件和紧急联系人，且要求先以商务访客签证入境、抵达后才签本地合同、工作许可待定，存在合规与时序风险；叠加培训待遇不清和泰国具体地点及签约主体未明，整体可信度偏中等，但尚未出现付款或私人收款等明确高危诱导。",
+    "score": 62,
+    "targetedScore": 70,
+    "reason": "主因是抵达泰国后才签本地合同、拟用商务访客签证培训但工作许可未定，两者配合使雇佣与入境授权高度不确定；提前索要护照复印件和紧急联系人属敏感信息但并非转账或扣押护照等明确高危要求，故综合定高风险边缘。",
     "country": "THA",
     "place": "泰国",
     "locality": "",
+    "original": "From: Orion Manufacturing HR hr@orionmfg.com\nSubject: Offer — Operations Trainee — Overseas Onboarding Then Local Contract\n\nDear Alan Baker,\n\nWe are pleased to offer the Operations Trainee role.\n\n- Start: first 8 weeks onboarding at our facility at Thailand.\n\n- After arrival, you will sign the local employment contract\n\n- Salary: equivalent of $55,000/year after local contract\n\n- During onboarding: stipend + shared housing\n\n- Please provide passport copy and emergency contact for visa/travel arrangement\n\n- Travel visa type: business visitor visa for training (work permit to be discussed later)",
     "example": "L",
+    "time": "2026-12-13",
     "company": {
       "status": "模拟机构，未查询企业登记"
-    },
-    "time": "2026-12-13",
-    "original": "From: Orion Manufacturing HR hr@orionmfg.com\r\nSubject: Offer — Operations Trainee — Overseas Onboarding Then Local Contract\r\n\r\nDear Alan Baker,\r\n\r\nWe are pleased to offer the Operations Trainee role.\r\n\r\n- Start: first 8 weeks onboarding at our facility at Thailand.\r\n\r\n- After arrival, you will sign the local employment contract\r\n\r\n- Salary: equivalent of $55,000/year after local contract\r\n\r\n- During onboarding: stipend + shared housing\r\n\r\n- Please provide passport copy and emergency contact for visa/travel arrangement\r\n\r\n- Travel visa type: business visitor visa for training (work permit to be discussed later)"
+    }
   }
 ]

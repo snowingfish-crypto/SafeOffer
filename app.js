@@ -5,8 +5,11 @@ const title=(name,label,sub='')=>`<h2>${icon(name)}${label}<small>${sub}</small>
 const refs=`<h3>${icon('link')}参考来源</h3><a target="_blank" rel="noreferrer" href="https://www.ic3.gov/PSA/2023/psa230522">FBI 2023 安全警示 · 虚假招聘与强迫劳动 ${icon('external-link')}</a><a target="_blank" rel="noreferrer" href="https://www.ic3.gov/PSA/2020/PSA200121">FBI 2020 安全警示 · 招聘与身份信息 ${icon('external-link')}</a>`
 const reports=[], saved=new Set()
 let report
+function similarity(m){
+ return Number.isFinite(m.similarity)&&m.similarity>=0&&m.similarity<=100?m.similarity+'%':'—'
+}
 function officialCaseSection(matches,count){
- const rows=matches.map((m,i)=>`<tr><td>${i+1}</td><th scope="row">${esc(m.title)}</th><td><strong>${m.similarity}%</strong></td>
+ const rows=matches.map((m,i)=>`<tr><td>${i+1}</td><th scope="row">${esc(m.title)}</th><td><strong>${similarity(m)}</strong></td>
  <td>${m.tags.slice(0,3).map(t=>'<span>'+esc(t)+'</span>').join('')}</td>
  <td><button onclick="caseDetail(${i})" aria-label="查看案例 ${esc(m.title)}">查看案例 ›</button></td></tr>`).join('')
  return `<article class="history">${title('layers','相似诈骗案例','历史库共 '+count+' 起 · 匹配 '+matches.length+' 起')}
@@ -15,8 +18,8 @@ function officialCaseSection(matches,count){
 function caseDetail(i){
  const m=report.officialCases[i]
  popup(esc(m.title),`<small>${esc(m.source)} · ${esc(m.date)}</small><h3>案件经过</h3><p>${esc(m.summary)}</p>
- <h3>相似点 · ${m.similarity}%</h3><ul>${m.tags.map((tag,k)=>'<li><b>'+esc(tag)+'</b> — '+esc(m.evidence[k])+'</li>').join('')}</ul>
- ${m.other.length?'<p>仅历史案件中标记的特征：'+m.other.map(esc).join('、')+'</p>':''}
+ <h3>相似点 · ${similarity(m)}</h3><ul>${m.tags.map((tag,k)=>'<li><b>'+esc(tag)+'</b> — '+esc(m.evidence?.[k]??"—")+'</li>').join('')}</ul>
+ ${m.other?.length?'<p>仅历史案件中标记的特征：'+m.other.map(esc).join('、')+'</p>':''}
  <small>核心手法权重 3，背景特征权重 1。两倍共有权重除以两边特征总权重，四舍五入到百分比。案例名为简述。</small>
  <a target="_blank" rel="noreferrer" href="${esc(m.url)}">查看官方原文 ↗</a>`)
 }
@@ -33,12 +36,13 @@ function show(r){
  document.body.className=''
  scrollTo(0,0)
  report=r
+ addTranslations(r.en)
  modal.close()
  const {score,info,issues,example:sample}=r
  const study=r.mode==="study"
  const level=score>=60?'高风险':score>=30?'中风险':'低风险'
  const metrics=['high','medium','low'].map((s,i)=>[['triangle-alert','search','info'][i],['高危信号','中等影响','一般疑点'][i],issues.filter(a=>a[3]===s).length+' 项'])
- main.innerHTML=`<div class="hero">${icon('file-text')}<div><h1>${study?'大学录取':'求职'}风险评估报告</h1>${sample?'<button onclick="examples()">示例 '+sample+' · 切换示例 ›</button>':'DeepSeek 文本分析'}</div><button class="primary" onclick="start()">${icon('plus')}新建核验</button></div>
+ main.innerHTML=`<div class="hero">${icon('file-text')}<div><h1>${study?'大学录取':'求职'}风险评估报告</h1>${sample?'<button onclick="examples()">示例 '+sample+' · 切换示例 ›</button>':'DeepSeek 文本分析'}</div><button class="return" onclick="home()">${icon("house")}回到首页</button><button class="primary" onclick="start()">${icon('plus')}新建核验</button></div>
  <div class="grid"><article class="summary" style="--tone:${score>=60?'#df3020':score>=30?'#c36a02':'#00816a'}">
  <div class="ring" style="--score:${score}%"><div><strong>${score}</strong>/100<span>${level}</span></div></div>
  <div class="grow"><h2>综合风险分<button aria-label="评分说明" onclick="explain()">${icon('info')}</button></h2>
@@ -64,7 +68,7 @@ async function examples(){
  try{
   const list=await (await fetch('/examples')).json()
   modal.querySelector('section').innerHTML='<h2>选择示例报告</h2><small>Detector Test · 12 封虚构招聘信，预先分析，点击查看原文与报告。</small><div class="examples">'+list.map(r=>'<button><b>Offer '+esc(r.example)+'</b>'+esc(r.info[0])+'</button>').join('')+'</div>'
-  modal.querySelectorAll('.examples button').forEach((btn,i)=>btn.onclick=()=>show(list[i]))
+  modal.querySelectorAll('.examples button').forEach((btn,i)=>btn.onclick=()=>{if(!reports.length)remember(list[i]);show(list[i])})
  }catch{modal.querySelector('section').textContent='示例加载失败，请刷新重试。'}
 }
 function popup(name,html){
@@ -86,7 +90,8 @@ function original(){
 async function share(){
  const lines=[(report.example?'【模拟示例】':'')+'SafeOffer 录取核验',report.info[0]+' · '+report.info[1],'风险分 '+report.score+'/100','','重点核实',...report.issues.map((a,i)=>(i+1)+'. '+a[1])]
  if(!report.issues.length)lines.push('未发现明显疑点，仍需核实。')
- const text=lines.join('\n')+'\n\n请和我一起核实发件方身份。'
+ const summary=lines.join('\n')+'\n\n请和我一起核实发件方身份。'
+ const text=isEnglish()?summary.split('\n').map(translate).join('\n'):summary
  const preview='<pre class="original">'+esc(text)+'</pre>'
  try{await navigator.clipboard.writeText(text);popup('分享摘要已复制','请确认内容后粘贴给家人。'+preview)}catch{popup('请复制分享摘要',preview)}
 }
@@ -109,6 +114,7 @@ async function lookupRegion(form){
      const response=await fetch('/destination',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query})})
      if(!response.ok)throw Error()
      const value=await response.json()
+     addTranslations(value.en)
      if(value.error){box.textContent=value.error;return}
      cached={value,until:Date.now()+600000}
      if(value.advice||value.disasters)places.set(query,cached)
@@ -150,7 +156,7 @@ const questions=[
 const form=document.querySelector('#analysis')
 const profile=document.querySelector('#profile')
 profile.innerHTML=questions.map(([label,...options],i)=>`<div><label for="q${i}">${label}</label>
- <select id="q${i}">${['不愿透露',...options,'其他'].map(s=>'<option>'+s+'</option>').join('')}</select>
+ <select id="q${i}">${['不愿透露',...options,'其他'].map(s=>'<option value="'+s+'">'+s+'</option>').join('')}</select>
  <input hidden disabled maxlength="60" required pattern=".*\\S.*" aria-label="其他${label}" placeholder="请填写${label}"></div>`).join('')
 const choices=[...profile.querySelectorAll('select')]
 for(const select of choices)select.onchange=()=>{
@@ -226,9 +232,16 @@ form.onsubmit=async e=>{
    data.tips=mode.value==='job'?personalTips():[]
    data.time=new Date().toLocaleString('zh-CN',{hour12:false})
    reports.unshift(data)
+   remember(data)
    field.value=email.value=statusBox.textContent=''
    show(data)
  }catch(e){statusBox.textContent=e.message}finally{meter.hidden=true;busy(false)}
+}
+function remember(r){
+ const gauge=document.querySelector('.gauge')
+ gauge.style.setProperty('--last',r.score+'%')
+ gauge.querySelector('b').textContent=r.score
+ gauge.nextElementSibling.textContent=r.example?'示例 '+r.example:'最近核验'
 }
 function home(){
  document.body.className='home'

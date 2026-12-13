@@ -10,9 +10,13 @@ async function worker(){
   for(let n=0;n<3;n++){
    try{
     output[i]={...await analyze(original,checkSender(original)),original,example:String.fromCharCode(65+i),time:new Date().toISOString().slice(0,10),company:{status:'模拟机构，未查询企业登记'}}
+    if(!output[i].info[0]?.trim()||output[i].info[0]==='未提供'){
+      const name=original.match(/^From:\s*(.+?)\s+\S+@/im)?.[1]
+      if(name)output[i].info[0]=name
+    }
     console.log(i,output[i].score)
     break
-   }catch{console.warn('retry',i)}
+   }catch(e){console.warn('retry',i,e.message?.slice(0,15))}
   }
  }
 }

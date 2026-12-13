@@ -99,7 +99,7 @@ textarea{width:100%;height:230px;border:1px solid #abc1e0;border-radius:8px;padd
 #landing p{color:#506886;margin:10px auto 22px}
 .scan,.guide details,#topics>div{background:white;border:1px solid #d8e8f9;box-shadow:0 3px 8px #2549860a;border-radius:14px}
 .scan{display:flex;align-items:center;flex-direction:column;padding:32px 12px 22px;border-radius:24px;box-shadow:0 12px 42px #265baa17}
-.gauge{display:grid;align-content:center;background:radial-gradient(white 59%,transparent 60%),conic-gradient(#4b99ff 0 1%,#e4f1ff 1%);border-radius:50%;width:162px;height:162px}
+.gauge{display:grid;align-content:center;background:radial-gradient(white 59%,transparent 60%),conic-gradient(#4b99ff 0 var(--last,0%),#e4f1ff var(--last,0%));border-radius:50%;width:162px;height:162px}
 .gauge b{font:bold 42px/1 Georgia}
 .gauge small{font:16px monospace;color:#68819e}
 .scan strong{font-size:14px;background:#f0f7ff;border:1px solid #daeaff;border-radius:24px;padding:4px 16px;margin:14px 0 22px}
@@ -189,3 +189,12 @@ progress{display:block;width:100%;height:14px;margin-top:15px;accent-color:#2768
 .history td:nth-child(4){grid-column:1/3}
 .history tbody th{min-width:0}
 }
+
+#language{position:absolute;right:12px;top:12px;padding:7px 13px;background:white;color:#1553b9;border:1px solid #c5dafa;font:600 14px/1.4 Arial;z-index:2}
+nav{padding-right:115px}
+.hero .return{margin-left:auto;color:var(--blue)}
+.hero .primary{margin-left:0}
+:lang(en) .finding span{overflow-wrap:anywhere}
+@media(max-width:850px){nav .bell,nav button:last-child{display:none}nav{font-size:12px}nav button{padding:5px}.hero{flex-wrap:wrap}}
+@media(max-width:600px){nav .brand{display:none}nav{padding-right:90px}#language{padding:6px 8px}.hero>div{width:100%}.hero .return{margin-left:0}.hero .primary{margin-left:auto}.metrics>div{min-width:0;overflow-wrap:anywhere}}
+@media print{#language{display:none}}

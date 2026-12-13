@@ -229,7 +229,7 @@ If you cannot pay, use our partner micro-loan and repay after first stipend
 BrightFuture never asks ambassadors to purchase gift cards. This is a student-friendly opportunity.
 
 ## Offer I
-From: Private Office of Mr.  office@private-family-office.co  
+From: Private Family Office office@private-family-office.co  
 Subject: Executive Assistant to Principal — Local Role, Then Overseas Relocation
 
 Dear Fred,
@@ -308,4 +308,3 @@ We are pleased to offer the Operations Trainee role.
 - Please provide passport copy and emergency contact for visa/travel arrangement
 
 - Travel visa type: business visitor visa for training (work permit to be discussed later)
-

@@ -1,3 +1,4 @@
+import {englishReport} from './translate.mjs'
 import {destination} from './destination.mjs'
 import {analyze} from './analyze.mjs'
 import {lookupCompany} from './verification.mjs'
@@ -7,6 +8,8 @@ import {readFile} from 'node:fs/promises'
 import {findOfficialCases,caseCount} from './case-sources.mjs'
 
 const files = new Map([['/','index.html'],['/style.css','style.css'],['/app.js','app.js'],['/icons.js','node_modules/lucide/dist/umd/lucide.min.js']])
+files.set('/en.js','en.js')
+files.set('/locale.js','locale.js')
 files.set('/logic.mjs','logic.mjs')
 files.set('/pdf.mjs','node_modules/pdfjs-dist/build/pdf.min.mjs')
 files.set('/pdf.worker.mjs','node_modules/pdfjs-dist/build/pdf.worker.min.mjs')
@@ -65,6 +68,7 @@ http.createServer(async(req,res)=>{
       const {query}=JSON.parse(body)
       if(typeof query!=='string'||!query.trim()||query.length>100)return fail(400,'请输入地名')
       const result=await destination(query.trim())
+      result.en=await englishReport(result)
       return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(result))
     }
     const {input,email,lookup=true,mode}=JSON.parse(body)
@@ -75,10 +79,10 @@ http.createServer(async(req,res)=>{
     const result=await analyze(input,sender,mode==='study'?'study':'job')
     res.writeHead(200,{'Content-Type':'application/x-ndjson'})
     res.write(JSON.stringify({stage:2})+'\n')
-    const [officialCases,company]=await Promise.all([
-      findOfficialCases(result.issues),lookupCompany(result.info[0],input,lookup===true)
+    const [officialCases,company,en]=await Promise.all([
+      findOfficialCases(result.issues),lookupCompany(result.info[0],input,lookup===true),englishReport(result)
     ])
-    Object.assign(result,{officialCases,company,caseCount:caseCount()})
+    Object.assign(result,{officialCases,company,en,caseCount:caseCount()})
     res.end(JSON.stringify(result)+'\n')
   }catch(e){
     if(res.headersSent)return res.end(JSON.stringify({error:"资料查询失败，请重试"})+"\n")
