@@ -1,80 +1,109 @@
-# README
+# SafeOffer
 
 ### After the Headlines
 
-When we read about the crackdown on scam compounds in northern Myanmar, We started wondering how people ended up there in the first place.
-
-Sometimes, it starts with a job offer.
-
-And long after the headlines disappear, suspicious offers can still arrive in anyone's inbox.
-
-That's why we built SafeOffer.
+*Helping people pursue opportunities abroad with confidence.*
 
 ## Why does this matter?
 
-A fraudulent offer can cost someone their money, identity, or even personal freedom.
+When the crackdown on scam compounds in northern Myanmar made international headlines, it exposed an industry built partly on fraudulent promises of well-paid jobs abroad.
 
-SafeOffer helps job seekers and university applicants identify suspicious requests, compare them with documented cases, and decide what to verify before accepting an offer.
+The scale was staggering.
+
+- **120,000 people** were estimated to be trapped in forced online scamming operations in Myanmar in 2023. [United Nations](https://digitallibrary.un.org/record/4020504)
+- **14 Chinese citizens** died as a result of criminal activities associated with the Ming family's operations in northern Myanmar. [Supreme People's Procuratorate](https://www.spp.gov.cn/zdgz/202601/t20260129_717209.shtml)
+- **$501 million** in losses from job and employment agency scams were reported to the US FTC in 2024. [Federal Trade Commission](https://consumer.ftc.gov/consumer-alerts/2025/03/top-scams-2024)
+
+### The other cost of fraud
+
+Fraud also affects people who never become victims.
+
+Following a widely reported trafficking incident in January 2025, Thai Lion Air reported cancellations affecting [20% of its Chinese New Year charter flights from China](https://www.nationthailand.com/business/corporate/40045228).
+
+Fear can discourage people from travelling, studying or working abroad, even when genuine opportunities exist.
+
+For someone receiving their first overseas job or university offer, two mistakes can be costly.
+
+**Trusting a fraudulent opportunity could change their life. Rejecting a genuine one could change it too.**
+
+## Where SafeOffer fits in
+
+Governments dismantle criminal networks. Public awareness campaigns teach people to recognise common scams.
+
+Yet after the headlines disappear, individuals still have to make decisions about their own futures.
+
+SafeOffer is a bilingual verification tool for job seekers and university applicants, designed to help them answer three questions.
+
+| Question | How SafeOffer helps |
+| --- | --- |
+| Can I trust this offer? | Examines inconsistencies, suspicious requests and the surrounding context. |
+| What risks might I face? | Connects findings with documented fraud cases and destination safety information. |
+| What should I do next? | Provides specific verification steps before applicants commit money, share documents or travel. |
+
+As students ourselves, we understand how much an admission letter or a first job offer can mean.
+
+We want people to have the confidence to pursue genuine opportunities and the evidence to question suspicious ones.
 
 ## Who else is working on it?
 
-We tested existing tools, including FairMove AI and Job Scam Detector, using fictional recruitment emails.
+Existing tools such as FairMove AI and Job Scam Detector already help applicants identify suspicious recruitment messages.
 
-One example particularly surprised us.
+Our experiments revealed cases where misleading reassurances and contradictory instructions were overlooked, while legitimate warnings triggered false alarms.
 
-> We do not request sensitive personal information by email.  
-> To complete onboarding, please reply with your SSN and direct-deposit details.
+SafeOffer explores how contextual analysis, historical evidence and practical verification guidance can address these gaps.
 
-FairMove AI gave this offer a **100% trust score**.
-
-In another test, it flagged an employer's warning **against** purchasing gift cards simply because it mentioned gift cards.
-
-We wanted to see whether a detector could understand the context and catch both mistakes.
-
-[Read our experiments and testing notes](Detector%20Test.md)
+[Read our testing notes and experiments](Detector%20Test.md)
 
 ## Why is 24 hours enough?
 
-Using existing language models and public data sources, we focused on one complete workflow:
+Existing language models, public records and government advisories allowed us to build a working prototype within the hackathon.
 
-Paste an offer → Examine the evidence → Compare historical cases → Decide what to verify next.
+We focused on the moment when an applicant receives an offer and still has time to question it.
 
-SafeOffer also provides company lookups and destination safety updates, with support for English and Chinese.
+That is an opportunity to intervene before money is transferred, personal information is disclosed or a journey begins.
 
-## Try it yourself
+## Beyond the hackathon
 
-Explore the 12 built-in fictional offers. We recommend starting with Offers A, B and D.
+We envision SafeOffer supporting applicants throughout their journey.
 
-Would you have accepted them?
+**Offer verification → Community support → Overseas safety monitoring → Incident reporting → Improved risk detection**
+
+With appropriate privacy protections, future incident reports could help others recognise emerging recruitment schemes.
 
 ## Limitations
 
-SafeOffer cannot guarantee authenticity. Its ten historical cases and twelve fictional examples are insufficient to establish real-world accuracy.
+SafeOffer cannot guarantee authenticity. Its risk score is not a probability of fraud.
 
-My next step is to evaluate it using independently labelled recruitment emails.
+Our current evaluation covers twelve fictional offers and ten documented historical cases. Further testing with independently labelled, real-world offers is needed.
 
-Please remove sensitive information before submitting documents. Offer text is processed through DeepSeek.
+Please remove sensitive personal information before submission. Offer text is processed through DeepSeek.
 
 ## AI Usage
 
-We used Codex for coding and DeepSeek for test email generation and document analysis.
+We used Codex for coding and DeepSeek for generating fictional test emails and analysing documents.
 
-We defined the problem, tested existing solutions, designed the scenarios, reviewed the results and directed development.
-
-## External References
-
-| Source | How SafeOffer uses it | Limits |
-| --- | --- | --- |
-| [Historical case records](historical-cases.json) | Ten summaries drawn from public reports by Chinese authorities, Hong Kong Police, Singapore Police and the US Department of Justice. Each record links to its source and includes a date and tags. | A charge is an allegation. A similar pattern does not identify the sender. |
-| [FBI IC3 recruitment advisory](https://www.ic3.gov/PSA/2023/psa230522) and [identity theft advisory](https://www.ic3.gov/PSA/2020/PSA200121) | Further reading in the report. | Advisories stay outside the case index. |
-| [GLEIF](https://api.gleif.org/api/v1/lei-records) | Optional company lookup by legal name. | Coverage is limited to entities with an LEI. A matching name does not authenticate an email. |
-| [US State Department](https://cadataapi.state.gov/api/TravelAdvisories), [UK travel advice for the US](https://www.gov.uk/foreign-travel-advice/usa/safety-and-security) and [GDACS](https://www.gdacs.org/) | Destination advisories and orange or red disaster alerts. Local coverage depends on explicit mentions. | Countrywide alerts can miss local events. Destination information does not affect the score. |
-| [DeepSeek](https://api-docs.deepseek.com/) | Extracts evidence, evaluates risk, translates findings and summarizes destination information. | Model output can vary. Remove private details before submission. |
-
+We identified the problem, investigated existing solutions, designed test scenarios, reviewed the results and directed development.
 
 ## Resources
 
-- [Testing notes](Detector%20Test.md)
+- [Testing notes and fictional offers](Detector%20Test.md)
 - [Historical cases and original sources](historical-cases.json)
 - [Example reports](examples.json)
 - [Development history](patch%20notes.md)
+
+<details>
+<summary>External References</summary>
+
+| Source | Purpose |
+| --- | --- |
+| [FBI Recruitment Advisory](https://www.ic3.gov/PSA/2023/psa230522) | Recruitment fraud awareness |
+| [FBI Identity Theft Advisory](https://www.ic3.gov/PSA/2020/PSA200121) | Personal information protection |
+| [GLEIF](https://api.gleif.org/api/v1/lei-records) | Legal entity lookup |
+| [US State Department](https://cadataapi.state.gov/api/TravelAdvisories) | Travel advisories |
+| [UK Foreign Office](https://www.gov.uk/foreign-travel-advice/usa/safety-and-security) | Destination safety information |
+| [GDACS](https://www.gdacs.org/) | Disaster alerts |
+| [DeepSeek](https://api-docs.deepseek.com/) | Document analysis and translation |
+
+Public records may have incomplete coverage. A registered organisation can still be impersonated. Destination safety information does not affect the fraud risk score.
+
+</details>
