@@ -1,6 +1,6 @@
 const modal=document.querySelector('dialog'), main=document.querySelector('main')
 const icon=name=>'<i data-lucide="'+name+'"></i>'
-const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const title=(name,label,sub='')=>`<h2>${icon(name)}${label}<small>${sub}</small></h2>`
 const demo={demo:true,score:82,time:'2026-12-13 01:42',info:['Golden Future HR','海外客服专员','泰国 / 边境区域','Telegram: @hr_linda88'],
  issues:[['地点','工作地点前后不一致','招聘广告写“曼谷”，Offer 附件显示“湄索周边园区”。'],['岗位','岗位职责异常','职位名为“客服”，面试沟通中多次出现“话术脚本”与“转化率考核”。'],['薪酬','薪资承诺缺乏依据','月薪 28,000 RMB，未说明底薪、绩效占比及发放条件。'],['录用标准','录用门槛过低','无相关经验、无语言要求，却承诺快速入职与包食宿。']]}
@@ -12,6 +12,18 @@ const alerts=[['users','近14天内，相同联系方式关联 <b>17</b> 次独�
 const refs=`<h3>${icon('link')}参考来源</h3><a target="_blank" rel="noreferrer" href="https://www.ic3.gov/PSA/2023/psa230522">FBI 2023 安全警示 · 虚假招聘与强迫劳动 ${icon('external-link')}</a><a target="_blank" rel="noreferrer" href="https://www.ic3.gov/PSA/2020/PSA200121">FBI 2020 安全警示 · 招聘与身份信息 ${icon('external-link')}</a>`
 const reports=[], saved=new Set()
 let report
+function officialCaseSection(matches){
+ const entries=matches.map(({source,kind,title:name,date,url,summary,tags,excerpt})=>`
+  <li>
+   <a href="${esc(url)}" target="_blank" rel="noreferrer">${esc(name)}${icon('external-link')}</a>
+   <small>${esc(source)} · ${esc(kind)} · ${esc(date)}</small>
+   <p>${esc(summary)}</p>
+   <p>与本次疑点匹配 · ${tags.map(esc).join('、')}</p>
+   ${excerpt?`<blockquote lang="${source==='中国就业网'?'zh-CN':'en'}">${esc(excerpt)}</blockquote>`:'<small>本次未取到原文片段，可点击标题查看来源。</small>'}
+  </li>`).join('')
+ return `<article>${title('layers','相关官方案例与预警')}
+  ${entries?`<ul class="official-cases">${entries}</ul><small>相似手法仅供参考，未用于评分或核实招聘方身份。</small>`:'<p>在当前官方来源中未匹配到相关案例。</p>'}</article>`
+}
 function show(r){
  report=r
  modal.close()
@@ -28,11 +40,11 @@ function show(r){
  <div class="stack">
  ${sample?`<article>${title('layers','相似诈骗案例','3 个模拟案例 · 点击查看对比')}
  <div class="row head"><span>#</span><span>案例名称</span><span>相似度</span><span>关键特征</span></div>
- ${cases.map(([name,num,tags],i)=>`<button class="row" onclick="detail(${i},true)"><em>${i+1}</em><b>${name}</b><strong>${num}%</strong><span>${tags.map(t=>'<label>'+t+'</label>').join('')}</span><span>查看案例 ›</span></button>`).join('')}</article>`:''}
+ ${cases.map(([name,num,tags],i)=>`<button class="row" onclick="detail(${i},true)"><em>${i+1}</em><b>${name}</b><strong>${num}%</strong><span>${tags.map(t=>'<label>'+t+'</label>').join('')}</span><span>查看案例 ›</span></button>`).join('')}</article>`:officialCaseSection(r.officialCases??[])}
  <article>${title('search','关键核验发现','发现 '+issues.length+' 项疑点')}
  ${issues.map(([tag,t,v],i)=>`<div class="finding"><span>${icon(['map-pin','briefcase-business','coins','users'][i]||'flag')}${esc(tag)}</span>${icon('triangle-alert')}<div><b>${esc(t)}：</b>${esc(v)}</div></div>`).join('')||'未识别明显风险，仍需核实原始资料。'}</article>
  <article>${title('network','群体异常警报',sample?'模拟群体情报 · 发现 4 项异常信号':'暂无数据')}
- ${sample?`<div class="alerts">${alerts.map(([i,v,t])=>`<div>${icon(i)}<div>${v}</div><small>${icon('chart-no-axes-column-increasing')}${t}</small></div>`).join('')}</div>`:'未接入历史案例库与群体举报数据，本次评分仅基于提交文本。'}</article></div>
+ ${sample?`<div class="alerts">${alerts.map(([i,v,t])=>`<div>${icon(i)}<div>${v}</div><small>${icon('chart-no-axes-column-increasing')}${t}</small></div>`).join('')}</div>`:'暂无群体举报数据。本次评分仅基于提交文本。'}</article></div>
  <div class="stack"><article id="detail"></article>
  <footer><button onclick="start()">${icon('search')}继续核验</button><button onclick="window.print()">${icon('download')}导出报告</button><button onclick="share()">${icon('share-2')}分享给家人</button><button class="primary" onclick="archive()">${icon('folder')}${saved.has(r)?'移出安全档案':'加入安全档案'}</button></footer></div></div>`
  if(sample)detail(0)
