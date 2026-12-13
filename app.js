@@ -211,7 +211,7 @@ mode.onchange=()=>{
  const study=mode.value==='study'
  document.querySelector('#jobProfile').hidden=document.querySelector('#companyOption').hidden=study
  profile.querySelectorAll('select,input').forEach(el=>el.disabled=study||el.hidden)
- form.querySelector('h2').textContent=study?'大学录取信核验':'Analyse your job offer'
+ form.querySelector('h2').textContent=study?'大学录取信核验':'分析你的 Offer'
  form.querySelector('h2+p').textContent=study?'检查录取条件、奖学金、学费、签证和报到安排。':'粘贴中英文招聘原文，或从 PDF 提取文字。'
  form.querySelector('[for=offer]').textContent=study?'录取信原文':'招聘原文'
  field.placeholder=study?'粘贴大学录取邮件、缴费通知或入学条件…':'粘贴招聘原文…'

@@ -7,6 +7,7 @@ function addTranslations(pairs){
 }
 const han=/\p{Script=Han}/u
 Object.assign(english,{
+ '分析你的 Offer':'Analyse your job offer',
  '加入安全档案':'Save report','移出安全档案':'Remove saved report','相似点':'Overlap','切换示例 ›':'Switch example ›',
  '仅历史案件中标记的特征':'Features unique to the historical case','辅助信号':'Supporting signal',
  '起诉书第 7 页':'Indictment, page 7','祁阳市政府':'Qiyang Municipal Government','祁阳融媒体中心':'Qiyang Media Center',
