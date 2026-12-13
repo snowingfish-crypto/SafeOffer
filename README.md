@@ -84,6 +84,8 @@ We used Codex for coding and help for website deployment and DeepSeek for genera
 
 We integrated Deepseek API for offer analysis.
 
+We used ChatGPT for proofreading and polishing our first hand-written README.md file, video transcripts, and response on background research.
+
 We(ourselves) identified the problem, investigated existing solutions, designed red flag conditions, designed test scenarios, designed the UI, searched for datasets, reviewed the results and directed development.
 
 ## Resources
