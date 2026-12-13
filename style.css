@@ -68,6 +68,10 @@ h3{font-size:17px;margin:10px 0 5px}
 hr{border:none;border-top:1px solid var(--line)}
 ul{padding-left:24px;margin:4px 0}
 li::marker{color:var(--blue)}
+.official-cases{list-style:none;padding:0}
+.official-cases li{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.official-cases p{margin:5px 0}
+.official-cases blockquote{margin:8px 0 0;padding:5px 9px;border-left:3px solid var(--line);color:#42516b}
 a,.record{display:flex;justify-content:space-between;padding:6px 10px;border:1px solid var(--line);margin:6px 0;font-size:14px;width:100%}
 footer{display:flex;gap:8px;margin:auto 0 0}
 footer button,.primary{background:white;color:#174fae;padding:10px;border:1px solid #a7bee1;font-size:15px;flex:auto}
