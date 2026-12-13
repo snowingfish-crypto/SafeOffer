@@ -76,11 +76,39 @@ function popup(name,html){
  if(!modal.open)modal.showModal()
 }
 function explain(){popup('评分说明','DeepSeek 综合判断金额、收款方、隐私暴露及证据关联度。单项权重表示影响强弱，不直接相加。30 分起中风险，60 分起高风险。分数不代表诈骗概率。')}
-function notice(){popup('本地会话','历史记录和安全档案仅在当前页面保留，刷新后清空。请及时导出需要的报告。')}
-function archive(){saved.has(report)?saved.delete(report):saved.add(report);show(report)}
-function records(archive){
+const storageNotice='历史记录仅在本页保留。加入安全档案后，报告和原文会加密存到服务器。密钥仅存于此浏览器，清除网站数据后无法恢复。请勿在公用设备保存。'
+function notice(){popup('安全档案',storageNotice)}
+let archiveBusy=false
+async function archive(){
+ if(archiveBusy)return
+ const current=report,remove=saved.has(current)
+ const message=remove?'确定从服务器删除这份报告？':storageNotice
+ if(!confirm(isEnglish()?translate(message):message))return
+ archiveBusy=true
+ try{
+   await vault.change(current,remove)
+   if(remove)saved.delete(current)
+   else saved.add(current)
+   if(report===current)show(current)
+ }catch(e){
+   popup('安全档案',e.message==='503'?'服务器尚未挂载持久存储，请先导出报告。':e.message==='409'?'已达到 200 份上限，请先移出一份报告。':'未能更新档案，请检查网络和浏览器存储后重试。')
+ }finally{archiveBusy=false}
+}
+async function records(archive){
+ if(archive){
+   popup('安全档案','正在加载…')
+   try{
+     const rows=await vault.load()
+     saved.clear()
+     for(const row of rows){
+       addTranslations(row.en)
+       saved.add([report,...reports].find(r=>r?.archiveId===row.archiveId)||row)
+     }
+   }catch{return popup('安全档案','无法读取档案，请检查网络和浏览器存储后重试。')}
+   if(!modal.open)return
+ }
  const list=archive?[...saved]:reports
- popup(archive?'安全档案':'历史记录',(list.map((r,i)=>`<button class="record" data-id="${i}">${esc(r.info[0])} · ${r.score} 分 · ${r.time}</button>`).join('')||'暂无记录')+'<p>仅本次会话有效，刷新即清空。</p>')
+ popup(archive?'安全档案':'历史记录',(list.map((r,i)=>`<button class="record" data-id="${i}">${esc(r.info[0])} · ${esc(r.score)} 分 · ${esc(r.time)}</button>`).join('')||'暂无记录')+'<p>'+storageNotice+'</p>')
  modal.querySelectorAll('.record').forEach(b=>b.onclick=()=>show(list[b.dataset.id]))
 }
 function original(){
@@ -91,7 +119,7 @@ async function share(){
  const lines=[(report.example?'【模拟示例】':'')+'SafeOffer 录取核验',report.info[0]+' · '+report.info[1],'风险分 '+report.score+'/100','','重点核实',...report.issues.map((a,i)=>(i+1)+'. '+a[1])]
  if(!report.issues.length)lines.push('未发现明显疑点，仍需核实。')
  const summary=lines.join('\n')+'\n\n请和我一起核实发件方身份。'
- const text=isEnglish()?summary.split('\n').map(translate).join('\n'):summary
+ const text=isEnglish()?[report.example?'SafeOffer sample':'SafeOffer check',report.info.slice(0,2).map(translate).join(' · '),'Risk score '+report.score+'/100','','What to verify',...(report.issues.length?report.issues.map((a,i)=>(i+1)+'. '+translate(a[1])):['No obvious concerns found. Independent verification is still needed.']),'','Please help me verify the sender.'].join('\n'):summary
  const preview='<pre class="original">'+esc(text)+'</pre>'
  try{await navigator.clipboard.writeText(text);popup('分享摘要已复制','请确认内容后粘贴给家人。'+preview)}catch{popup('请复制分享摘要',preview)}
 }
@@ -120,7 +148,7 @@ async function lookupRegion(form){
      if(value.advice||value.disasters)places.set(query,cached)
    }
    const {place,advice:a,disasters:d,local,localSummary,mentions,national,events}=cached.value
-   const time=t=>esc(new Date(t).toLocaleString('zh-CN'))
+   const time=t=>esc(new Date(t).toLocaleString('en-GB',{hour12:false}))
    box.innerHTML='<h3>'+esc(place)+'</h3>'+(local?
     (mentions.length?'<p>'+esc(localSummary||mentions[0])+'</p><details><summary>当地通报原文</summary>'+mentions.map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>':'已获取的资料未明确提到该省市，不能据此判断当地安全。'):'')
     +'<h3>国家或地区旅行警示</h3>'+(a?

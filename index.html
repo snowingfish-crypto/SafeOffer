@@ -10,8 +10,8 @@
 </nav></header>
 <section id="landing">
  <div class="wordmark"><i data-lucide="shield-check"></i> SafeOffer</div>
- <h1>Is your job offer <em>safe?</em></h1>
- <p>One step closer to your dream job.</p>
+ <h1>你的 Offer <em>安全吗？</em></h1>
+ <p>避开陷阱，离梦想更近一步。</p>
  <div class="scan">
   <div class="gauge"><b>—</b><small>/ 100</small></div>
   <strong>等待核验</strong>
@@ -31,7 +31,7 @@
   <details><summary>需要提供个人信息吗？</summary>每项画像都可选“不愿透露”。画像仅在浏览器内处理。求职阶段或工作安排与已发现的风险相符时，在本机采用模型给出的场景风险分。</details>
   <details><summary>扫描版合同能识别吗？</summary>目前支持 10 MB、30 页以内的文字版 PDF。图片或扫描件请先转成文字，再粘贴需要核验的段落。</details>
   <details><summary>低分代表公司真实可靠吗？</summary>不能据此确认。系统无法验证发件人是否为公司员工，建议通过独立找到的官方招聘渠道确认职位和联系人。</details>
-  <details><summary>报告和原文保存在哪里？</summary>原文、历史记录与安全档案只在当前页面保留。刷新前可通过“导出报告”打印或保存 PDF。</details>
+  <details><summary>报告和原文保存在哪里？</summary>历史记录仅在本页保留。加入安全档案后，报告和原文会加密存到服务器。密钥仅存于此浏览器，清除网站数据后无法恢复。请勿在公用设备保存。</details>
   <aside><i data-lucide="lock-keyhole"></i><div><b>提交前请先脱敏</b><br>PDF 在浏览器中提取文字。点击开始核验后，文本框中的内容会发送给 DeepSeek。如识别到目的地，DeepSeek 将处理地名和公开安全通报。默认向 GLEIF 查询提取到的公司名称，可关闭。请删除证件号码、住址、银行账号等私人信息。</div></aside>
   <button class="analyse" onclick="start()">开始核验 <i data-lucide="arrow-right"></i></button>
  </section>
@@ -64,4 +64,4 @@
 </section>
 <main></main>
 <dialog><button aria-label="关闭" class="close" onclick="modal.close()"><i data-lucide="x"></i></button><section></section></dialog>
-<script src="/icons.js"></script><script src="/en.js"></script><script src="/locale.js"></script><script src="/app.js"></script></html>
+<script src="/icons.js"></script><script src="/en.js"></script><script src="/locale.js"></script><script src="/vault.js"></script><script src="/app.js"></script></html>

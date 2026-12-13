@@ -153,7 +153,7 @@ button:disabled{opacity:.6;cursor:wait}
 .facts{position:relative}
 .view-original{position:absolute;right:16px;top:10px;color:#1357bf;font-size:14px}
 .region form{display:flex;gap:12px;margin:14px 0}
-.region input{min-width:0;flex:1;border:1px solid #b8c9e3;padding:10px;border-radius:8px;text-transform:uppercase}
+.region input{min-width:0;flex:1;border:1px solid #b8c9e3;padding:10px;border-radius:8px;text-transform:none}
 .region p{margin:8px 0}
 @media print{.region form,.view-original{display:none}}
 

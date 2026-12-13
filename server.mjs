@@ -1,4 +1,5 @@
 import {englishReport} from './translate.mjs'
+import {archiveApi} from './archive.mjs'
 import {destination} from './destination.mjs'
 import {analyze} from './analyze.mjs'
 import {lookupCompany} from './verification.mjs'
@@ -10,6 +11,7 @@ import {findOfficialCases,caseCount} from './case-sources.mjs'
 const files = new Map([['/','index.html'],['/style.css','style.css'],['/app.js','app.js'],['/icons.js','node_modules/lucide/dist/umd/lucide.min.js']])
 files.set('/en.js','en.js')
 files.set('/locale.js','locale.js')
+files.set('/vault.js','vault.js')
 files.set('/logic.mjs','logic.mjs')
 files.set('/pdf.mjs','node_modules/pdfjs-dist/build/pdf.min.mjs')
 files.set('/pdf.worker.mjs','node_modules/pdfjs-dist/build/pdf.worker.min.mjs')
@@ -58,12 +60,13 @@ http.createServer(async(req,res)=>{
       res.writeHead(200,{'Content-Type':({'html':'text/html','js':'text/javascript','mjs':'text/javascript','css':'text/css'})[file.split('.').pop()]+';charset=utf-8'})
       return res.end(data)
     }
-    if(req.method!=='POST'||!['/analyze','/destination'].includes(req.url))return fail(404,'Not found')
+    if(req.method!=='POST'||!['/analyze','/destination','/archive'].includes(req.url))return fail(404,'Not found')
     // A Railway domain can be assigned after this process starts.
     const {origin,host}=req.headers
     const railwaySameOrigin=RAILWAY_ENVIRONMENT_ID && host && origin==='https://'+host
     if(!railwaySameOrigin && !origins.includes(origin))return fail(403,'无法确认提交来源，请在浏览器中重新打开 SafeOffer 后重试')
     if(req.headers['content-type']?.split(';')[0].trim().toLowerCase()!=='application/json')return fail(415,'提交格式应为 JSON')
+    if(req.url==='/archive')return await archiveApi(req,res,fail)
     if(!allowRequest(req))return fail(429,'查询过于频繁，请一分钟后再试')
     let body=''
     req.setEncoding('utf8')
