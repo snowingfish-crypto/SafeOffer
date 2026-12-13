@@ -13,6 +13,7 @@ const refs=`<h3>${icon('link')}参考来源</h3><a target="_blank" rel="noreferr
 const reports=[], saved=new Set()
 let report
 function show(r){
+ document.body.classList.remove('home')
  report=r
  modal.close()
  const {score,info,issues,demo:sample}=r
@@ -26,6 +27,7 @@ function show(r){
  <div class="metrics">${metrics.map(([i,t,v])=>`<div>${icon(i)}${t}<strong>${v}</strong></div>`).join('')}</div></div></article>
  <article class="facts">${title('briefcase-business','本次核验对象')}${[...info,r.time].map((v,i)=>`<div>${['公司名称','招聘岗位','工作地点','联系方式','提交时间'][i]}<span>${['','',icon('map-pin'),icon('send'),icon('calendar')][i]}${esc(v)}</span></div>`).join('')}</article>
  <div class="stack">
+ ${r.sender?`<article class="sender">${title('mail','发件人邮箱')}<b>${esc(r.sender.email||'未识别')}</b> · ${esc(r.sender.status)}${r.sender.free?'（一般疑点 +6 分）':''}</article>`:''}
  ${sample?`<article>${title('layers','相似诈骗案例','3 个模拟案例 · 点击查看对比')}
  <div class="row head"><span>#</span><span>案例名称</span><span>相似度</span><span>关键特征</span></div>
  ${cases.map(([name,num,tags],i)=>`<button class="row" onclick="detail(${i},true)"><em>${i+1}</em><b>${name}</b><strong>${num}%</strong><span>${tags.map(t=>'<label>'+t+'</label>').join('')}</span><span>查看案例 ›</span></button>`).join('')}</article>`:''}
@@ -64,21 +66,56 @@ async function share(){
  try{await navigator.clipboard.writeText(text);popup('分享摘要已复制','请确认内容后粘贴给家人。<p>'+esc(text)+'</p>')}catch{popup('请复制分享摘要',esc(text))}
 }
 function start(){
- popup('新建风险核验','<p>粘贴中英文招聘信息或 Offer。文本将发送至 DeepSeek，请先隐去姓名、证件号码和银行账号。</p><textarea maxlength="12000" placeholder="在此粘贴招聘原文…"></textarea><p role="status"></p><button class="primary" id="submit">开始核验</button>')
+ popup('新建风险核验','<p>招聘原文将发送至 DeepSeek，请先隐去证件号和银行账号。PDF 仅在本机提取文字。</p><label for="email">发件人邮箱（选填）</label><input type="email" id="email" maxlength="254" placeholder="留空则从 From / 发件人字段识别"><textarea maxlength="12000" placeholder="在此粘贴中英文招聘原文…"></textarea><p role="status"></p><button class="primary" id="submit">开始核验</button>')
+ const email=modal.querySelector('#email')
  const field=modal.querySelector('textarea'),status=modal.querySelector('[role=status]')
  field.focus()
  modal.querySelector('#submit').onclick=async function(){
    if(!field.value.trim()){status.textContent='请输入招聘信息';return}
-   this.disabled=field.disabled=true
+   if(!email.reportValidity())return
+   if(field.value.length>12000){status.textContent='请将原文精简至 12000 字以内';return}
+   this.disabled=field.disabled=email.disabled=true
    status.textContent='DeepSeek 正在分析，请稍候…'
    try{
-     const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:field.value})})
+     const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:field.value,email:email.value})})
      if(!res.ok)throw Error(await res.text())
      const data=await res.json()
      data.time=new Date().toLocaleString('zh-CN',{hour12:false})
      reports.unshift(data)
      if(modal.open&&field.isConnected){show(data);scrollTo(0,0)}
-   }catch(e){status.textContent=e.message}finally{this.disabled=field.disabled=false}
+   }catch(e){status.textContent=e.message}finally{this.disabled=field.disabled=email.disabled=false}
  }
 }
-show(demo)
+function home(){
+ document.body.classList.add('home')
+ lucide.createIcons()
+ scrollTo(0,0)
+}
+document.querySelector('#pdf').onchange=async function(){
+ const file=this.files[0]
+ if(!file)return
+ this.value=''
+ start()
+ const field=modal.querySelector('textarea'),status=modal.querySelector('[role=status]'),submit=modal.querySelector('#submit')
+ if(file.size>10485760){status.textContent='请选择小于 10 MB 的 PDF';return}
+ submit.disabled=field.disabled=true
+ status.textContent='正在本机读取 PDF…'
+ let task
+ try{
+   const pdf=await import('/pdf.mjs')
+   pdf.GlobalWorkerOptions.workerSrc='/pdf.worker.mjs'
+   task=pdf.getDocument({data:await file.arrayBuffer(),cMapUrl:'/cmaps/',cMapPacked:true,isEvalSupported:false})
+   const doc=await task.promise
+   if(doc.numPages>30){status.textContent='超过 30 页，请手动粘贴相关内容';return}
+   const pages=[]
+   for(let i=1;i<=doc.numPages;i++){
+     const page=await doc.getPage(i)
+     const {items}=await page.getTextContent()
+     pages.push(items.map(t=>t.str+(t.hasEOL?'\n':'')).join(''))
+   }
+   field.value=pages.join('\n').trim()
+   status.textContent=field.value?'已提取 '+field.value.length+' 字，请检查原文和发件人后提交。':'未提取到文字，扫描件请手动粘贴。'
+ }catch{status.textContent='PDF 无法读取，请使用未加密的文字版 PDF 或直接粘贴。'}
+ finally{submit.disabled=field.disabled=false;await task?.destroy()}
+}
+home()

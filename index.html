@@ -1,12 +1,36 @@
 <!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SafeOffer · 求职风险核验</title><link rel="stylesheet" href="/style.css">
 <header><nav>
-<button onclick="show(demo)" class="brand"><i data-lucide="shield-check"></i>SafeOffer</button>
+<button onclick="home()" class="brand"><i data-lucide="shield-check"></i>SafeOffer</button>
 <button class="current" onclick="start()"><i data-lucide="shield-check"></i>风险核验</button>
 <button onclick="records(false)"><i data-lucide="history"></i>历史记录</button>
 <button onclick="records(true)"><i data-lucide="folder-open"></i>安全档案</button>
 <button class="bell" aria-label="通知" onclick="notice()"><i data-lucide="bell"></i></button>
 <button aria-label="本地会话" onclick="notice()"><span class="avatar">S</span><i data-lucide="chevron-down"></i></button>
 </nav></header>
+<section id="landing">
+  <p>One step closer to your dream job.</p>
+  <h1>SafeOffer</h1>
+  <svg class="crest" viewBox="0 0 320 240" aria-hidden="true">
+    <defs>
+      <linearGradient id="rim" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#9ecbff"/><stop offset="1" stop-color="#5969ef"/></linearGradient>
+      <linearGradient id="face" x2=".35" y2="1"><stop stop-color="#58bdff"/><stop offset=".48" stop-color="#356dff"/><stop offset="1" stop-color="#4432cf"/></linearGradient>
+      <path id="shield" d="M160 14 Q198 44 253 52 Q254 181 160 222 Q66 181 67 52 Q122 44 160 14Z"/>
+      <path id="star" d="M0 -16 Q2 -2 14 0 Q2 2 0 16 Q-2 2 -14 0 Q-2 -2 0 -16"/>
+    </defs>
+    <ellipse cx="160" cy="121" rx="151" ry="49" transform="rotate(-16 160 121)" fill="none" stroke="#9dcaff" stroke-width="1.6"/>
+    <use href="#shield" fill="url(#rim)" stroke="white" stroke-width="3"/>
+    <use href="#shield" fill="url(#face)" transform="translate(16 12) scale(.9)" stroke="#4365eb" stroke-width="2"/>
+    <path d="M160 28 Q130 51 80 62 Q82 165 160 206Z" fill="#fff" opacity=".13"/>
+    <path d="M120 116 L148 144 202 87" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#star" fill="#598dff" x="274" y="44"/><use href="#star" fill="#64c8fc" x="37" y="101"/>
+    <circle cx="273" cy="136" r="6" fill="#6dafff"/><circle cx="66" cy="183" r="4" fill="#7c91ff"/>
+  </svg>
+  <button class="analyse" onclick="start()"><i data-lucide="search"></i>Analyse your job offer<i data-lucide="arrow-right"></i></button>
+  <div class="divider">or</div>
+  <button class="upload" onclick="document.querySelector('#pdf').click()"><i data-lucide="file-text"></i>Upload PDF<i data-lucide="upload"></i></button>
+  <button class="example" onclick="show(demo)">查看示例报告 <i data-lucide="chevron-right"></i></button>
+</section>
+<input hidden type="file" id="pdf" accept=".pdf,application/pdf">
 <main></main>
 <dialog><button aria-label="关闭" class="close" onclick="modal.close()"><i data-lucide="x"></i></button><section></section></dialog>
 <script src="/icons.js"></script><script src="/app.js"></script></html>
