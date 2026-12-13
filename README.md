@@ -4,6 +4,10 @@
 
 (?)
 
+## External Resources
+
+Used Render for free Web Services.
+
 ## AI usage declaration
 
 Used Deepseek to generate the example tests in Detection Test.md.
