@@ -13,7 +13,6 @@ nav button{padding:9px 16px}
 .current,.selected{background:#eaf1ff;color:var(--blue)}
 .bell{margin-left:auto;position:relative;border-right:1px solid var(--line)}
 .bell:after{content:'';position:absolute;background:#ec273c;right:14px;top:8px;width:8px;height:8px;border-radius:50%}
-.avatar{background:linear-gradient(150deg,#daeaff,#99bfff);color:#154ea0;width:38px;line-height:38px;border-radius:50%}
 .hero{display:flex;align-items:center;gap:18px;padding:21px 1%;font-size:17px;color:#42516b}
 .hero>svg{color:var(--blue);width:56px;height:56px;background:#e0ecff;border-radius:13px;padding:10px}
 h1,h2,h3{margin:0;color:#0b1426}
@@ -89,7 +88,12 @@ textarea{width:100%;height:230px;border:1px solid #abc1e0;border-radius:8px;padd
 
 
 
-#landing,#workspace,.home main,.home header,.editing main,.editing header{display:none}
+#landing,#workspace,.home main,.home nav :is(.brand,.current,.bell),.editing main,.editing header{display:none}
+.home header{background:transparent;border:0}
+.home nav{justify-content:flex-end;gap:6px;height:60px;color:#1553b9;font-size:14px}
+.home nav button{min-height:36px;padding:5px 12px;background:white;border:1px solid #c5dafa}
+.home nav button:hover{background:#edf4ff}
+@media(max-width:600px){.home nav button{padding:5px 8px;font-size:13px}}
 .home{background:linear-gradient(#deefff,#f5faff 50%,#eaf5ff);color:#142d51}
 .home #landing,.editing #workspace{display:block;width:min(92%,940px);margin:auto;padding:44px 0 70px;font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif}
 #landing{text-align:center}
