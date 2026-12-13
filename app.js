@@ -1,0 +1,84 @@
+const modal=document.querySelector('dialog'), main=document.querySelector('main')
+const icon=name=>'<i data-lucide="'+name+'"></i>'
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const title=(name,label,sub='')=>`<h2>${icon(name)}${label}<small>${sub}</small></h2>`
+const demo={demo:true,score:82,time:'2026-12-13 01:42',info:['Golden Future HR','海外客服专员','泰国 / 边境区域','Telegram: @hr_linda88'],
+ issues:[['地点','工作地点前后不一致','招聘广告写“曼谷”，Offer 附件显示“湄索周边园区”。'],['岗位','岗位职责异常','职位名为“客服”，面试沟通中多次出现“话术脚本”与“转化率考核”。'],['薪酬','薪资承诺缺乏依据','月薪 28,000 RMB，未说明底薪、绩效占比及发放条件。'],['录用标准','录用门槛过低','无相关经验、无语言要求，却承诺快速入职与包食宿。']]}
+const cases=[
+ ['柬埔寨客服高薪招聘案',86,['高薪诱导','出境后转岗','扣留证件'],'以“海外客服、高薪包食宿”为诱饵，招聘人员通过 Telegram 等渠道联系求职者，安排前往柬埔寨。到达后被要求从事与承诺不符的工作，并被扣留护照、限制人身自由。',['招聘岗位均为“客服”，承诺高薪。','以出境工作、包机票、包食宿为卖点快速推进入职。','岗位涉及话术、转化类工作，实际职责需要核实。','招聘与沟通主要通过 Telegram 等即时通讯工具。']],
+ ['缅甸技术支持岗诈骗案',79,['免经验','包机票','边境转运'],'招聘人员以零经验技术支持岗位吸引毕业生，承诺报销机票。抵达后临时变更接送地点，要求乘车前往边境。',['录用门槛低，承诺承担差旅。','工作地点靠近边境，具体地址不明确。']],
+ ['泰国电商运营 Offer 案',68,['面试草率','合同模糊','实际地点不符'],'求职者通过聊天软件完成简短面试，合同未注明办公地址。出发前，对方临时通知将从曼谷转往其他园区。',['招聘地点与最终安排不同。','工作职责不清，录用流程过快。']]]
+const alerts=[['users','近14天内，相同联系方式关联 <b>17</b> 次独立查询','较上周 +183% ↗'],['mail','同一企业在 <b>3</b> 个渠道使用 <b>4</b> 种不同邮箱域名','较上月 +100% ↗'],['trending-up','同岗位薪资承诺在 8,000–30,000 RMB 间剧烈波动','薪资波动幅度 +275% ↗'],['message-square-more','<b>2</b> 名历史用户反馈：到达后与原承诺岗位不符','相关反馈累计 2 条']]
+const refs=`<h3>${icon('link')}参考来源</h3><a target="_blank" rel="noreferrer" href="https://www.ic3.gov/PSA/2023/psa230522">FBI 2023 安全警示 · 虚假招聘与强迫劳动 ${icon('external-link')}</a><a target="_blank" rel="noreferrer" href="https://www.ic3.gov/PSA/2020/PSA200121">FBI 2020 安全警示 · 招聘与身份信息 ${icon('external-link')}</a>`
+const reports=[], saved=new Set()
+let report
+function show(r){
+ report=r
+ modal.close()
+ const {score,info,issues,demo:sample}=r
+ const level=score>=60?'高风险':score>=30?'中风险':'低风险'
+ const metrics=sample?[['layers','案例匹配','86%'],['shield-check','信息核验','78%'],['users','群体异常','91%']]:['high','medium','low'].map((s,i)=>[['triangle-alert','search','info'][i],['高危信号','实质矛盾','一般疑点'][i],issues.filter(a=>a[3]===s).length+' 项'])
+ main.innerHTML=`<div class="hero">${icon('file-text')}<div><h1>求职风险评估报告</h1>${sample?'示例报告 · 案例、评分与群体数据均为模拟':'DeepSeek 文本分析 · 未联网核实企业身份'}</div><button class="primary" onclick="start()">${icon('plus')}新建核验</button></div>
+ <div class="grid"><article class="summary" style="--tone:${score>=60?'#df3020':score>=30?'#c36a02':'#00816a'}">
+ <div class="ring" style="--score:${score}%"><div><strong>${score}</strong>/100<span>${level}</span></div></div>
+ <div class="grow"><h2>综合风险分<button aria-label="评分说明" onclick="explain()">${icon('info')}</button></h2>
+ <div class="warning">${icon('triangle-alert')}${score>=60?'建议暂停赴约、进一步核实企业与联系人身份':score>=30?'请先核实以下疑点，再决定是否接受录用':'文本风险较低，仍需独立核实招聘方身份'}</div>
+ <div class="metrics">${metrics.map(([i,t,v])=>`<div>${icon(i)}${t}<strong>${v}</strong></div>`).join('')}</div></div></article>
+ <article class="facts">${title('briefcase-business','本次核验对象')}${[...info,r.time].map((v,i)=>`<div>${['公司名称','招聘岗位','工作地点','联系方式','提交时间'][i]}<span>${['','',icon('map-pin'),icon('send'),icon('calendar')][i]}${esc(v)}</span></div>`).join('')}</article>
+ <div class="stack">
+ ${sample?`<article>${title('layers','相似诈骗案例','3 个模拟案例 · 点击查看对比')}
+ <div class="row head"><span>#</span><span>案例名称</span><span>相似度</span><span>关键特征</span></div>
+ ${cases.map(([name,num,tags],i)=>`<button class="row" onclick="detail(${i},true)"><em>${i+1}</em><b>${name}</b><strong>${num}%</strong><span>${tags.map(t=>'<label>'+t+'</label>').join('')}</span><span>查看案例 ›</span></button>`).join('')}</article>`:''}
+ <article>${title('search','关键核验发现','发现 '+issues.length+' 项疑点')}
+ ${issues.map(([tag,t,v],i)=>`<div class="finding"><span>${icon(['map-pin','briefcase-business','coins','users'][i]||'flag')}${esc(tag)}</span>${icon('triangle-alert')}<div><b>${esc(t)}：</b>${esc(v)}</div></div>`).join('')||'未识别明显风险，仍需核实原始资料。'}</article>
+ <article>${title('network','群体异常警报',sample?'模拟群体情报 · 发现 4 项异常信号':'暂无数据')}
+ ${sample?`<div class="alerts">${alerts.map(([i,v,t])=>`<div>${icon(i)}<div>${v}</div><small>${icon('chart-no-axes-column-increasing')}${t}</small></div>`).join('')}</div>`:'未接入历史案例库与群体举报数据，本次评分仅基于提交文本。'}</article></div>
+ <div class="stack"><article id="detail"></article>
+ <footer><button onclick="start()">${icon('search')}继续核验</button><button onclick="window.print()">${icon('download')}导出报告</button><button onclick="share()">${icon('share-2')}分享给家人</button><button class="primary" onclick="archive()">${icon('folder')}${saved.has(r)?'移出安全档案':'加入安全档案'}</button></footer></div></div>`
+ if(sample)detail(0)
+ else document.querySelector('#detail').innerHTML=title('clipboard-check','下一步核验建议')+'<ul>'+r.checks.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'+refs
+ lucide.createIcons()
+}
+function detail(i,jump=false){
+ const [name,n,,desc,points]=cases[i]
+ document.querySelectorAll('button.row').forEach((b,j)=>b.classList.toggle('selected',i===j))
+ const box=document.querySelector('#detail')
+ box.innerHTML=title('file-text','案例详情')+`<h2>${name}<label>相似度 ${n}%</label></h2><h3>${icon('file-text')}案例简介</h3>${desc}<hr><h3>${icon('target')}相似点（与本次招聘信息对比）</h3><ul>${points.map(p=>'<li>'+p+'</li>').join('')}</ul><hr>${refs}<small>模拟情境，仅供演示。链接为相关风险预警。</small>`
+ lucide.createIcons()
+ if(jump&&innerWidth<980)box.scrollIntoView({behavior:'smooth'})
+}
+function popup(name,html){
+ modal.querySelector('section').innerHTML='<h2>'+name+'</h2>'+html
+ if(!modal.open)modal.showModal()
+}
+function explain(){popup('评分说明',report.demo?'当前为设计示例，分数与百分比均为模拟。':'高危信号每项 60 分，实质矛盾 18 分，一般疑点 6 分，上限 100 分。30 分起中风险，60 分起高风险。分数不代表诈骗概率。')}
+function notice(){popup('本地会话','历史记录和安全档案仅在当前页面保留，刷新后清空。请及时导出需要的报告。')}
+function archive(){saved.has(report)?saved.delete(report):saved.add(report);show(report)}
+function records(archive){
+ const list=archive?[...saved]:reports
+ popup(archive?'安全档案':'历史记录',(list.map((r,i)=>`<button class="record" data-id="${i}">${esc(r.info[0])} · ${r.score} 分 · ${r.time}</button>`).join('')||'暂无记录')+'<p>仅本次会话有效，刷新即清空。</p>')
+ modal.querySelectorAll('.record').forEach(b=>b.onclick=()=>show(list[b.dataset.id]))
+}
+async function share(){
+ const text=(report.demo?'【模拟示例】':'')+'SafeOffer 求职核验 · '+report.score+'/100\n'+report.issues.map(a=>a[1]).join('、')+'\n请一起核实招聘方身份。'
+ try{await navigator.clipboard.writeText(text);popup('分享摘要已复制','请确认内容后粘贴给家人。<p>'+esc(text)+'</p>')}catch{popup('请复制分享摘要',esc(text))}
+}
+function start(){
+ popup('新建风险核验','<p>粘贴中英文招聘信息或 Offer。文本将发送至 DeepSeek，请先隐去姓名、证件号码和银行账号。</p><textarea maxlength="12000" placeholder="在此粘贴招聘原文…"></textarea><p role="status"></p><button class="primary" id="submit">开始核验</button>')
+ const field=modal.querySelector('textarea'),status=modal.querySelector('[role=status]')
+ field.focus()
+ modal.querySelector('#submit').onclick=async function(){
+   if(!field.value.trim()){status.textContent='请输入招聘信息';return}
+   this.disabled=field.disabled=true
+   status.textContent='DeepSeek 正在分析，请稍候…'
+   try{
+     const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:field.value})})
+     if(!res.ok)throw Error(await res.text())
+     const data=await res.json()
+     data.time=new Date().toLocaleString('zh-CN',{hour12:false})
+     reports.unshift(data)
+     if(modal.open&&field.isConnected){show(data);scrollTo(0,0)}
+   }catch(e){status.textContent=e.message}finally{this.disabled=field.disabled=false}
+ }
+}
+show(demo)
