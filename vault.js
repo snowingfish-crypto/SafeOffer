@@ -17,7 +17,7 @@ const vault=(()=>{
    return {key,token}
  }
  async function request(token,data){
-   const response=await fetch('/archive',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(data)})
+   const response=await fetch('/archive',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(data),signal:data.action==='list'?AbortSignal.timeout(15000):undefined})
    if(!response.ok)throw Error(String(response.status))
    return response.json()
  }

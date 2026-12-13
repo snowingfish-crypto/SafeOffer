@@ -16,7 +16,7 @@ test('encrypted archive survives a new browser context and database connection',
  await once(server,'listening')
  t.after(()=>server.close())
  const client=(storage=new Map())=>runInNewContext(readFileSync('vault.js','utf8')+';vault',{
-   crypto,TextEncoder,TextDecoder,btoa,atob,
+   crypto,TextEncoder,TextDecoder,btoa,atob,AbortSignal,
    localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
    fetch:(url,opts)=>fetch('http://127.0.0.1:'+server.address().port+url,opts)
  })

@@ -56,6 +56,7 @@
    <input hidden type="file" id="pdf" accept=".pdf,application/pdf">
    <p>提交时原文将发送给 DeepSeek。请检查提取结果，并删除证件号码、住址和银行账号。</p>
    <label id="companyOption"><input type="checkbox" id="lookup" checked style="width:auto"> 联网查询公司（仅向 GLEIF 发送公司名）</label>
+   <p>本浏览器的安全档案将在本机参与评分，旧报告不会发送给 DeepSeek。移出档案后不再参与后续核验。</p>
    <progress hidden max="3" value="0" aria-label="核验进度"></progress><div role="status"></div>
    <button id="submit"><i data-lucide="search"></i>开始核验</button>
   </fieldset>

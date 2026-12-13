@@ -57,3 +57,47 @@ export function applyContext(data,values){
   if(reasons.length)data.score=data.targetedScore
   data.context=reasons
 }
+
+// Compare reviewed findings, not arbitrary words in offer text or previous adjustments.
+const repeatedRisks=[
+ ['礼品卡付款',/礼品卡|gift card/i],
+ ['押金或保证金',/押金|保证金|security deposit/i],
+ ['支票或设备垫款',/支票|设备垫付|垫付设备|advance check/i],
+ ['代收转款',/代收代付|代收转|转汇|代为转账|转寄款|money mule/i],
+ ['向私人账户付款',/私人(?:账户|收款|转账)|个人(?:账户|收款|转账)|personal account/i],
+ ['索取登录凭据',/验证码|登录密码|网银密码|one.time password|\bOTP\b/i],
+ ['索取敏感证件',/身份证|社保号|社会安全号|\bSSN\b|护照(?:照片|扫描|复印)/i],
+ ['扣留证件',/扣[押留]?(?:护照|证件)|上交护照|保管护照/],
+ ['培训贷款',/培训贷|培训贷款|training loan/i]
+]
+function risks(report){
+ const labels=new Set()
+ for(const [type,title,,severity,weight] of report.issues||[]){
+   if(!['medium','high'].includes(severity)||weight===0)continue
+   for(const [label,pattern] of repeatedRisks)if(pattern.test(type+' '+title))labels.add(label)
+ }
+ return labels
+}
+const canonical=text=>String(text||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+const senderOf=r=>String(r.sender?.email||'').trim().toLowerCase()
+export function applyArchive(report,rows){
+ if(report.example)return
+ const before=report.archiveReview?.before??report.score
+ report.score=before
+ const review=report.archiveReview={before,status:'empty'}
+ if(!rows){review.status='unavailable';return}
+ const sender=senderOf(report),original=canonical(report.original),current=risks(report)
+ for(const prior of rows){
+   if(prior.example||prior.mode!==report.mode||!canonical(prior.original))continue
+   review.status='none'
+   const previousScore=prior.archiveReview?.before??prior.score
+   if(!sender||sender!==senderOf(prior)||!original||original===canonical(prior.original)||
+      !Number.isInteger(previousScore)||previousScore<60||previousScore>100)continue
+   const previous=risks(prior)
+   const category=[...current].find(label=>previous.has(label))
+   if(!category)continue
+   report.score=Math.min(100,before+5)
+   Object.assign(review,{status:'matched',category,time:prior.time,previousScore})
+   return
+ }
+}

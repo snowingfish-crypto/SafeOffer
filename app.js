@@ -32,6 +32,17 @@ function verification(r){
  <article id="writing">${title('spell-check','称呼与语言检查')}
  ${r.review.map(v=>`<p><b>${esc(v.label)} · ${esc(v.state)}</b><br>${esc(v.reason)}</p>`).join('')}</article>`
 }
+function archiveSection(r){
+ const a=r.archiveReview
+ if(!a)return ''
+ const messages={empty:'没有同类的已存报告，本次未调整。',none:'没有符合加分条件的历史记录，本次未调整。',unavailable:'安全档案读取失败，本次未使用历史记录。'}
+ const match=a.status==='matched'
+ return `<article>${title('folder-open','安全档案比对')}
+ ${match?`<p>同一发件邮箱再次出现以下风险</p><b>${esc(a.category)}</b>
+ <p><span>历史报告</span> · ${esc(a.time)} · ${esc(a.previousScore)}/100</p>
+ <p><span>本次风险分</span> <strong>${esc(a.before)} → ${esc(r.score)}</strong> (+${r.score-a.before})</p>`:`<p>${messages[a.status]}</p>`}
+ <small>仅在此浏览器比对。不同原文、同类录用信、相同发件邮箱和相同风险同时满足，且旧报告在档案调整前至少为 60 分，才上调最多 5 分，不叠加。邮箱可能被冒用。</small></article>`
+}
 function show(r){
  document.body.className=''
  scrollTo(0,0)
@@ -57,7 +68,7 @@ function show(r){
  <article>${title('search','关键核验发现','发现 '+issues.length+' 项疑点')}
  ${issues.map(([tag,t,v,severity,weight],i)=>`<div class="finding"><span>${icon(['map-pin','briefcase-business','coins','users'][i]||'flag')}${esc(tag)}</span>${icon('triangle-alert')}<div><b>权重 ${esc(weight)} · ${esc(t)}：</b>${esc(v)}</div></div>`).join('')||'未识别明显风险，仍需核实原始资料。'}</article>
  </div>
- <div class="stack">${verification(r)}${r.context?`<article>${title("user-round","画像评分依据")}基础判断 ${r.baseScore} 分 · 结合场景 ${r.score} 分<p>${r.context.map(esc).join("；")||"没有匹配的风险场景"}</p></article>`:""}<article id="detail"></article>${regionSection(r)}
+ <div class="stack">${archiveSection(r)}${verification(r)}${r.context?`<article>${title("user-round","画像评分依据")}基础判断 ${r.baseScore} 分 · 结合场景 ${r.archiveReview?.before??r.score} 分<p>${r.context.map(esc).join("；")||"没有匹配的风险场景"}</p></article>`:""}<article id="detail"></article>${regionSection(r)}
  <footer><button onclick="start()">${icon('search')}继续核验</button><button onclick="window.print()">${icon('download')}导出报告</button><button onclick="share()">${icon('share-2')}分享给家人</button><button class="primary" onclick="archive()">${icon('folder')}${saved.has(r)?'移出安全档案':'加入安全档案'}</button></footer></div></div>`
  if(r.place)lookupRegion(main.querySelector(".region form"))
  document.querySelector('#detail').innerHTML=title('clipboard-check','下一步核验建议')+'<ul>'+r.checks.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'+(r.tips?.length?'<hr><h3>结合你的求职画像</h3><ul>'+r.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+refs
@@ -252,11 +263,11 @@ form.onsubmit=async e=>{
      }
    }
    if(!data)throw Error('报告传输中断，请重试')
-   stage(3,'报告生成完成')
-   await new Promise(resolve=>setTimeout(resolve,450))
+   stage(3,'正在本机比对安全档案')
    data.original=field.value
-   const {applyContext}=await import('/logic.mjs')
+   const {applyContext,applyArchive}=await import('/logic.mjs')
    if(mode.value==="job")applyContext(data,choices.map(s=>s.value))
+   applyArchive(data,await vault.load().catch(()=>null))
    data.tips=mode.value==='job'?personalTips():[]
    data.time=new Date().toLocaleString('zh-CN',{hour12:false})
    reports.unshift(data)
