@@ -10,6 +10,20 @@ const files = new Map([['/','index.html'],['/style.css','style.css'],['/app.js',
 files.set('/logic.mjs','logic.mjs')
 files.set('/pdf.mjs','node_modules/pdfjs-dist/build/pdf.min.mjs')
 files.set('/pdf.worker.mjs','node_modules/pdfjs-dist/build/pdf.worker.min.mjs')
+// A service-wide cap bounds usage even if a proxy supplies unreliable client IDs.
+const requests=new Map()
+let minute=-1,total=0
+function allowRequest(req){
+  if(process.env.RENDER!=='true')return true
+  const now=Math.floor(Date.now()/60000)
+  if(now!==minute){requests.clear();minute=now;total=0}
+  const client=String(req.headers['x-forwarded-for']||req.socket.remoteAddress).split(',').at(-1).trim()
+  const count=requests.get(client)||0
+  if(count>=6||total>=30)return false
+  requests.set(client,count+1)
+  total++
+  return true
+}
 http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store')
   const fail=(code,msg)=>res.writeHead(code,{'Content-Type':'text/plain;charset=utf-8'}).end(msg)
@@ -21,7 +35,7 @@ http.createServer(async(req,res)=>{
       const examples=JSON.parse(await readFile(new URL('./examples.json',import.meta.url),'utf8'))
       for(const r of examples){
         r.caseCount=caseCount()
-        r.officialCases=await findOfficialCases(r.issues,async()=>({ok:false}))
+        r.officialCases=await findOfficialCases(r.issues)
       }
       return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(examples))
     }
@@ -32,7 +46,9 @@ http.createServer(async(req,res)=>{
       return res.end(data)
     }
     if(req.method!=='POST'||!['/analyze','/destination'].includes(req.url))return fail(404,'Not found')
-    if(!['http://127.0.0.1:3180','http://localhost:3180'].includes(req.headers.origin)||req.headers['content-type']!=='application/json')return fail(403,'请通过本机页面提交')
+    const allowed=process.env.RENDER_EXTERNAL_URL?[process.env.RENDER_EXTERNAL_URL]:['http://127.0.0.1:3180','http://localhost:3180']
+    if(!allowed.includes(req.headers.origin)||req.headers['content-type']!=='application/json')return fail(403,'请从本站页面提交')
+    if(!allowRequest(req))return fail(429,'查询过于频繁，请一分钟后再试')
     let body=''
     req.setEncoding('utf8')
     for await(const chunk of req){body+=chunk;if(body.length>60000)return fail(413,'文本过长')}
@@ -44,7 +60,7 @@ http.createServer(async(req,res)=>{
     }
     const {input,email,lookup=true,mode}=JSON.parse(body)
     if(typeof input!=='string'||!input.trim()||input.length>12000)return fail(400,'请输入 1–12000 字')
-    if(!process.env.DEEPSEEK_API_KEY)return fail(503,'请在 .env 配置 DEEPSEEK_API_KEY 并重启')
+    if(!process.env.DEEPSEEK_API_KEY)return fail(503,'分析服务尚未配置')
     const sender=checkSender(input,email)
     if(!sender)return fail(400,'请检查发件人邮箱格式')
     const result=await analyze(input,sender,mode==='study'?'study':'job')
@@ -59,4 +75,4 @@ http.createServer(async(req,res)=>{
     if(res.headersSent)return res.end(JSON.stringify({error:"资料查询失败，请重试"})+"\n")
     fail(502,({'401':'密钥无效','402':'余额不足','429':'请求过于频繁'})[e.message]||'分析失败，请检查网络或稍后重试')
   }
-}).listen(3180,'127.0.0.1',()=>console.log('http://127.0.0.1:3180'))
+}).listen(Number(process.env.PORT||3180),process.env.RENDER==='true'?'0.0.0.0':'127.0.0.1')

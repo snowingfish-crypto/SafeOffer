@@ -167,3 +167,25 @@ progress{display:block;width:100%;height:14px;margin-top:15px;accent-color:#2768
 .examples b{color:#1656c6;font-size:16px}
 #jobProfile[hidden]{display:none}
 @media(max-width:500px){.region form{flex-wrap:wrap}.region input{flex-basis:36%}.examples{grid-template-columns:1fr}}
+
+.history>div{overflow-x:auto}
+.history table{width:100%;text-align:left;border-spacing:0 4px;font-size:14px;line-height:1.55}
+.history :is(th,td){padding:7px 6px;vertical-align:middle;border-bottom:1px solid #e7edf7}
+.history thead{background:#f1f5fc;color:#42526a;white-space:nowrap}
+.history tr>:first-child{border-radius:8px 0 0 8px;padding-left:12px}
+.history tr>:last-child{border-radius:0 8px 8px 0}
+.history tbody tr:first-child,.history tbody tr:hover{background:#e4efff}
+.history tbody th{min-width:128px}
+.history strong{font-size:17px;color:#bc5415}
+.history tr:first-child strong{color:#bd2929}
+.history td span{display:inline-block;background:#fff1ed;color:#a42f24;padding:1px 5px;border-radius:5px;margin:2px;font-size:13px}
+.history button{color:#125dcf;white-space:nowrap}
+.history small{font-size:13px}
+@media(max-width:720px){
+.history table,.history tbody{display:block}
+.history thead{display:none}
+.history tr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;border-radius:8px;border-bottom:1px solid #dee7f4;padding:6px 0}
+.history tr :is(th,td){padding:4px;border:0}
+.history td:nth-child(4){grid-column:1/3}
+.history tbody th{min-width:0}
+}

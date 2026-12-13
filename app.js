@@ -6,16 +6,19 @@ const refs=`<h3>${icon('link')}参考来源</h3><a target="_blank" rel="noreferr
 const reports=[], saved=new Set()
 let report
 function officialCaseSection(matches,count){
- const entries=matches.map(({source,kind,title:name,date,url,summary,tags,excerpt})=>`
-  <li>
-   <a href="${esc(url)}" target="_blank" rel="noreferrer">${esc(name)}${icon('external-link')}</a>
-   <small>${esc(source)} · ${esc(kind)} · ${esc(date)}</small>
-   <p>${esc(summary)}</p>
-   <p>与本次疑点匹配 · ${tags.map(esc).join('、')}</p>
-   ${excerpt?`<blockquote lang="${source==='中国就业网'?'zh-CN':'en'}">${esc(excerpt)}</blockquote>`:'<small>本次未取到原文片段，可点击标题查看来源。</small>'}
-  </li>`).join('')
- return `<article>${title('layers','相似案例与官方预警','SQLite · '+count+' 条资料中匹配 '+matches.length+' 条')}
-  ${entries?`<ul class="official-cases">${entries}</ul><small>相似手法仅供参考，未用于评分或核实发件方身份。</small>`:'<p>当前疑点未命中资料库中的风险标签。无匹配不代表安全。</p>'}</article>`
+ const rows=matches.map((m,i)=>`<tr><td>${i+1}</td><th scope="row">${esc(m.title)}</th><td><strong>${m.similarity}%</strong></td>
+ <td>${m.tags.slice(0,3).map(t=>'<span>'+esc(t)+'</span>').join('')}</td>
+ <td><button onclick="caseDetail(${i})" aria-label="查看案例 ${esc(m.title)}">查看案例 ›</button></td></tr>`).join('')
+ return `<article class="history">${title('layers','相似诈骗案例','历史库共 '+count+' 起 · 匹配 '+matches.length+' 起')}
+ ${rows?'<div><table><thead><tr><th>#</th><th>案例名称</th><th>相似度</th><th>关键特征</th><th>详情</th></tr></thead><tbody>'+rows+'</tbody></table></div><small>相似度按风险特征重合度计算，不代表诈骗概率。</small>':'当前案件库没有足够相似的记录，仍需独立核实。'}</article>`
+}
+function caseDetail(i){
+ const m=report.officialCases[i]
+ popup(esc(m.title),`<small>${esc(m.source)} · ${esc(m.date)}</small><h3>案件经过</h3><p>${esc(m.summary)}</p>
+ <h3>相似点 · ${m.similarity}%</h3><ul>${m.tags.map((tag,k)=>'<li><b>'+esc(tag)+'</b> — '+esc(m.evidence[k])+'</li>').join('')}</ul>
+ ${m.other.length?'<p>仅历史案件中标记的特征：'+m.other.map(esc).join('、')+'</p>':''}
+ <small>核心手法权重 3，背景特征权重 1。两倍共有权重除以两边特征总权重，四舍五入到百分比。案例名为简述。</small>
+ <a target="_blank" rel="noreferrer" href="${esc(m.url)}">查看官方原文 ↗</a>`)
 }
 function verification(r){
  if(!r.company)return ''
@@ -133,7 +136,7 @@ const topics=[
  ['calculator','薪资与工时','对照时薪、每周工时和承诺年薪，找出金额换算疑点。'],
  ['wallet','入职费用','检查押金、培训贷款、指定采购和礼品卡付款要求。'],
  ['fingerprint','个人资料','区分防骗提醒与实际索取身份证件、银行卡或账户权限的请求。'],
- ['book-open','官方案例与预警','根据发现的疑点匹配公开材料，提供摘要及原文链接，供你独立核对。']
+ ['book-open','相似诈骗案例','按风险特征匹配历史案件，查看案件经过、相似点与官方出处。']
 ]
 document.querySelector('#topics').innerHTML=topics.map(([i,t,d])=>`<div>${icon(i)}<div><b>${t}</b><br>${d}</div></div>`).join('')
 const questions=[
