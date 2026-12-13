@@ -8,29 +8,56 @@
 <button aria-label="本地会话" onclick="notice()"><span class="avatar">S</span><i data-lucide="chevron-down"></i></button>
 </nav></header>
 <section id="landing">
-  <p>One step closer to your dream job.</p>
-  <h1>SafeOffer</h1>
-  <svg class="crest" viewBox="0 0 320 240" aria-hidden="true">
-    <defs>
-      <linearGradient id="rim" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#9ecbff"/><stop offset="1" stop-color="#5969ef"/></linearGradient>
-      <linearGradient id="face" x2=".35" y2="1"><stop stop-color="#58bdff"/><stop offset=".48" stop-color="#356dff"/><stop offset="1" stop-color="#4432cf"/></linearGradient>
-      <path id="shield" d="M160 14 Q198 44 253 52 Q254 181 160 222 Q66 181 67 52 Q122 44 160 14Z"/>
-      <path id="star" d="M0 -16 Q2 -2 14 0 Q2 2 0 16 Q-2 2 -14 0 Q-2 -2 0 -16"/>
-    </defs>
-    <ellipse cx="160" cy="121" rx="151" ry="49" transform="rotate(-16 160 121)" fill="none" stroke="#9dcaff" stroke-width="1.6"/>
-    <use href="#shield" fill="url(#rim)" stroke="white" stroke-width="3"/>
-    <use href="#shield" fill="url(#face)" transform="translate(16 12) scale(.9)" stroke="#4365eb" stroke-width="2"/>
-    <path d="M160 28 Q130 51 80 62 Q82 165 160 206Z" fill="#fff" opacity=".13"/>
-    <path d="M120 116 L148 144 202 87" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <use href="#star" fill="#598dff" x="274" y="44"/><use href="#star" fill="#64c8fc" x="37" y="101"/>
-    <circle cx="273" cy="136" r="6" fill="#6dafff"/><circle cx="66" cy="183" r="4" fill="#7c91ff"/>
-  </svg>
+ <div class="wordmark"><i data-lucide="shield-check"></i> SafeOffer</div>
+ <h1>Is your job offer <em>safe?</em></h1>
+ <p>在回复招聘方之前，先检查这份 Offer。</p>
+ <div class="scan">
+  <div class="gauge"><b>—</b><small>/ 100</small></div>
+  <strong>等待核验</strong>
   <button class="analyse" onclick="start()"><i data-lucide="search"></i>Analyse your job offer<i data-lucide="arrow-right"></i></button>
-  <div class="divider">or</div>
-  <button class="upload" onclick="document.querySelector('#pdf').click()"><i data-lucide="file-text"></i>Upload PDF<i data-lucide="upload"></i></button>
   <button class="example" onclick="show(demo)">查看示例报告 <i data-lucide="chevron-right"></i></button>
+  <div class="trust"><span>无需注册</span><span>支持中英文</span><span>文本或 PDF</span></div>
+ </div>
+ <section class="guide">
+  <h2>我们会检查什么？</h2>
+  <p>从邮件抬头到合同条款，逐项对照招聘方的承诺。</p>
+  <div id="topics"></div>
+  <h2>如何读懂风险分？</h2>
+  <p>每项一般疑点加 6 分，实质矛盾加 18 分，高危信号加 60 分，总分最高 100 分。点击报告中的信息图标可以再查看规则。</p>
+  <div class="scale"><b>0–29　低风险</b><b>30–59　中风险</b><b>60–100　高风险</b></div>
+  <p>分数表示文本中发现的疑点，不等于诈骗概率。比如，免费邮箱本身只增加 6 分，但若对方还要求发送礼品卡兑换码，就应优先核实付款要求。</p>
+  <h2>常见问题</h2>
+  <details><summary>需要提供个人信息吗？</summary>每项画像都可选“不愿透露”。画像在浏览器内生成提示，不参与风险评分。</details>
+  <details><summary>扫描版合同能识别吗？</summary>目前支持 10 MB、30 页以内的文字版 PDF。图片或扫描件请先转成文字，再粘贴需要核验的段落。</details>
+  <details><summary>低分代表公司真实可靠吗？</summary>不能据此确认。系统无法验证发件人是否为公司员工，建议通过独立找到的官方招聘渠道确认职位和联系人。</details>
+  <details><summary>报告和原文保存在哪里？</summary>历史记录与安全档案只在当前页面保留。刷新前可通过“导出报告”打印或保存 PDF。</details>
+  <aside><i data-lucide="lock-keyhole"></i><div><b>提交前请先脱敏</b><br>PDF 在浏览器中提取文字。点击开始核验后，文本框中的内容会发送给 DeepSeek。请删除证件号码、住址、银行账号等私人信息。</div></aside>
+  <button class="analyse" onclick="start()">开始核验 <i data-lucide="arrow-right"></i></button>
+ </section>
 </section>
-<input hidden type="file" id="pdf" accept=".pdf,application/pdf">
+<section id="workspace">
+ <button type="button" id="back" onclick="home()"><i data-lucide="arrow-left"></i>SafeOffer 首页</button>
+ <form id="analysis">
+  <fieldset>
+   <h1><i data-lucide="user-round"></i>你的求职画像</h1>
+   <p>每项均可选择“不愿透露”。回答仅用于本机生成核验提示，不影响评分。</p>
+   <div id="profile"></div>
+   <hr>
+   <h2><i data-lucide="clipboard-list"></i>Analyse your job offer</h2>
+   <p>粘贴中英文招聘原文，或从 PDF 提取文字。</p>
+   <label for="email">发件人邮箱（选填）</label>
+   <input type="email" id="email" maxlength="254" placeholder="留空则从 From / 发件人字段识别">
+   <label for="offer">招聘原文</label>
+   <textarea id="offer" maxlength="12000" placeholder="粘贴招聘邮件、职位描述或合同条款…"></textarea>
+   <div class="or">或</div>
+   <button type="button" id="upload" onclick="document.querySelector('#pdf').click()"><i data-lucide="file-up"></i>上传 PDF 合同<small>文字版 · 不超过 10 MB 和 30 页</small></button>
+   <input hidden type="file" id="pdf" accept=".pdf,application/pdf">
+   <p>提交时原文将发送给 DeepSeek。请检查提取结果，并删除证件号码、住址和银行账号。</p>
+   <div role="status"></div>
+   <button id="submit"><i data-lucide="search"></i>开始核验</button>
+  </fieldset>
+ </form>
+</section>
 <main></main>
 <dialog><button aria-label="关闭" class="close" onclick="modal.close()"><i data-lucide="x"></i></button><section></section></dialog>
 <script src="/icons.js"></script><script src="/app.js"></script></html>

@@ -25,7 +25,8 @@ function officialCaseSection(matches){
   ${entries?`<ul class="official-cases">${entries}</ul><small>相似手法仅供参考，未用于评分或核实招聘方身份。</small>`:'<p>在当前官方来源中未匹配到相关案例。</p>'}</article>`
 }
 function show(r){
- document.body.classList.remove('home')
+ document.body.className=''
+ scrollTo(0,0)
  report=r
  modal.close()
  const {score,info,issues,demo:sample}=r
@@ -50,7 +51,7 @@ function show(r){
  <div class="stack"><article id="detail"></article>
  <footer><button onclick="start()">${icon('search')}继续核验</button><button onclick="window.print()">${icon('download')}导出报告</button><button onclick="share()">${icon('share-2')}分享给家人</button><button class="primary" onclick="archive()">${icon('folder')}${saved.has(r)?'移出安全档案':'加入安全档案'}</button></footer></div></div>`
  if(sample)detail(0)
- else document.querySelector('#detail').innerHTML=title('clipboard-check','下一步核验建议')+'<ul>'+r.checks.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'+refs
+ else document.querySelector('#detail').innerHTML=title('clipboard-check','下一步核验建议')+'<ul>'+r.checks.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'+(r.tips?.length?'<hr><h3>结合你的求职画像</h3><ul>'+r.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+refs
  lucide.createIcons()
 }
 function detail(i,jump=false){
@@ -77,29 +78,74 @@ async function share(){
  const text=(report.demo?'【模拟示例】':'')+'SafeOffer 求职核验 · '+report.score+'/100\n'+report.issues.map(a=>a[1]).join('、')+'\n请一起核实招聘方身份。'
  try{await navigator.clipboard.writeText(text);popup('分享摘要已复制','请确认内容后粘贴给家人。<p>'+esc(text)+'</p>')}catch{popup('请复制分享摘要',esc(text))}
 }
+const topics=[
+ ['mail','发件人身份','识别邮件头里的发件地址，提示常见免费邮箱及疑似仿冒域名。'],
+ ['calendar-days','时间与面试流程','核对申请截止日、入职日期，以及“免面试”和面试安排是否冲突。'],
+ ['map-pin','地点与职责','对比远程办公、到岗地点、临时出境要求和实际工作内容。'],
+ ['calculator','薪资与工时','对照时薪、每周工时和承诺年薪，找出金额换算疑点。'],
+ ['wallet','入职费用','检查押金、培训贷款、指定采购和礼品卡付款要求。'],
+ ['fingerprint','个人资料','区分防骗提醒与实际索取身份证件、银行卡或账户权限的请求。'],
+ ['book-open','官方案例与预警','根据发现的疑点匹配公开材料，提供摘要及原文链接，供你独立核对。']
+]
+document.querySelector('#topics').innerHTML=topics.map(([i,t,d])=>`<div>${icon(i)}<div><b>${t}</b><br>${d}</div></div>`).join('')
+const questions=[
+ ['年龄段','未满 18 岁','18–24 岁','25–34 岁','35–44 岁','45–54 岁','55 岁及以上'],
+ ['性别','女','男','非二元'],
+ ['最高学历','初中及以下','高中 / 中专','大专','本科','硕士','博士'],
+ ['所在国家或地区','中国大陆','中国香港','中国澳门','中国台湾','美国','加拿大','英国','澳大利亚','新加坡','日本','韩国','印度','马来西亚','泰国','德国','法国'],
+ ['求职阶段','在校实习','应届求职','在职跳槽','待业求职','自由职业'],
+ ['工作安排','本地工作','远程工作','异地搬迁','跨境工作','尚未确定']
+]
+const form=document.querySelector('#analysis')
+const profile=document.querySelector('#profile')
+profile.innerHTML=questions.map(([label,...options],i)=>`<div><label for="q${i}">${label}</label>
+ <select id="q${i}">${['不愿透露',...options,'其他'].map(s=>'<option>'+s+'</option>').join('')}</select>
+ <input hidden disabled maxlength="60" required pattern=".*\\S.*" aria-label="其他${label}" placeholder="请填写${label}"></div>`).join('')
+const choices=[...profile.querySelectorAll('select')]
+for(const select of choices)select.onchange=()=>{
+ const custom=select.nextElementSibling
+ custom.disabled=custom.hidden=select.value!=='其他'
+ if(!custom.hidden)custom.focus()
+ else custom.value=''
+}
+function personalTips(){
+ const [age,,education,country,stage,work]=choices.map(s=>s.value==='其他'?s.nextElementSibling.value.trim():s.value)
+ const tips=[]
+ if(age==='未满 18 岁')tips.push('签约或赴约前，请让监护人一起核对岗位和用工要求。')
+ if(education!=='不愿透露')tips.push('对照招聘公告确认学历要求及验证渠道，询问是否需要付费认证。')
+ if(country!=='不愿透露')tips.push('从你所在的'+country+'出发，核对签约主体与实际用工地点，确认适用的工作许可要求。')
+ if(['在校实习','应届求职'].includes(stage))tips.push('请学校就业中心协助核实招聘方，尤其留意收费内推和培训贷款。')
+ if(work==='远程工作')tips.push('确认设备由谁提供，警惕先垫付采购款再报销的安排。')
+ if(['跨境工作','异地搬迁'].includes(work))tips.push('出发前取得书面办公地址，确认行程安排、住宿和证件保管方式。')
+ return tips
+}
+const email=form.querySelector('#email'),field=form.querySelector('textarea'),statusBox=form.querySelector('[role=status]')
+const controls=form.querySelector('fieldset'),back=document.querySelector('#back')
+function busy(on){controls.disabled=back.disabled=on}
 function start(){
- popup('新建风险核验','<p>招聘原文将发送至 DeepSeek，请先隐去证件号和银行账号。PDF 仅在本机提取文字。</p><label for="email">发件人邮箱（选填）</label><input type="email" id="email" maxlength="254" placeholder="留空则从 From / 发件人字段识别"><textarea maxlength="12000" placeholder="在此粘贴中英文招聘原文…"></textarea><p role="status"></p><button class="primary" id="submit">开始核验</button>')
- const email=modal.querySelector('#email')
- const field=modal.querySelector('textarea'),status=modal.querySelector('[role=status]')
- field.focus()
- modal.querySelector('#submit').onclick=async function(){
-   if(!field.value.trim()){status.textContent='请输入招聘信息';return}
-   if(!email.reportValidity())return
-   if(field.value.length>12000){status.textContent='请将原文精简至 12000 字以内';return}
-   this.disabled=field.disabled=email.disabled=true
-   status.textContent='DeepSeek 正在分析，请稍候…'
-   try{
-     const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:field.value,email:email.value})})
-     if(!res.ok)throw Error(await res.text())
-     const data=await res.json()
-     data.time=new Date().toLocaleString('zh-CN',{hour12:false})
-     reports.unshift(data)
-     if(modal.open&&field.isConnected){show(data);scrollTo(0,0)}
-   }catch(e){status.textContent=e.message}finally{this.disabled=field.disabled=email.disabled=false}
- }
+ document.body.className='editing'
+ lucide.createIcons()
+ scrollTo(0,0)
+}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ if(!field.value.trim()){statusBox.textContent='请输入招聘信息';field.focus();return}
+ if(field.value.length>12000){statusBox.textContent='请将原文精简至 12000 字以内';return}
+ busy(true)
+ statusBox.textContent='DeepSeek 正在分析，请稍候…'
+ try{
+   const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:field.value,email:email.value})})
+   if(!res.ok)throw Error(await res.text())
+   const data=await res.json()
+   data.tips=personalTips()
+   data.time=new Date().toLocaleString('zh-CN',{hour12:false})
+   reports.unshift(data)
+   field.value=email.value=statusBox.textContent=''
+   show(data)
+ }catch(e){statusBox.textContent=e.message}finally{busy(false)}
 }
 function home(){
- document.body.classList.add('home')
+ document.body.className='home'
  lucide.createIcons()
  scrollTo(0,0)
 }
@@ -107,10 +153,9 @@ document.querySelector('#pdf').onchange=async function(){
  const file=this.files[0]
  if(!file)return
  this.value=''
- start()
- const field=modal.querySelector('textarea'),status=modal.querySelector('[role=status]'),submit=modal.querySelector('#submit')
+ const status=statusBox
  if(file.size>10485760){status.textContent='请选择小于 10 MB 的 PDF';return}
- submit.disabled=field.disabled=true
+ busy(true)
  status.textContent='正在本机读取 PDF…'
  let task
  try{
@@ -125,9 +170,11 @@ document.querySelector('#pdf').onchange=async function(){
      const {items}=await page.getTextContent()
      pages.push(items.map(t=>t.str+(t.hasEOL?'\n':'')).join(''))
    }
-   field.value=pages.join('\n').trim()
+   const extracted=pages.join('\n').trim()
+   if(!extracted){status.textContent='扫描件请手动粘贴文字。';return}
+   field.value=[field.value,extracted].filter(Boolean).join('\n')
    status.textContent=field.value?'已提取 '+field.value.length+' 字，请检查原文和发件人后提交。':'未提取到文字，扫描件请手动粘贴。'
  }catch{status.textContent='PDF 无法读取，请使用未加密的文字版 PDF 或直接粘贴。'}
- finally{submit.disabled=field.disabled=false;await task?.destroy()}
+ finally{busy(false);await task?.destroy()}
 }
 home()
